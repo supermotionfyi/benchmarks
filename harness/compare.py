@@ -122,8 +122,8 @@ def pair_metrics(ffmpeg: str, first: str, second: str, frames: list[int], fps, w
         if os.path.exists(path):
             os.remove(path)
     graph = (
-        f"[0:v]select='{expression}',setpts=N/({fps}*TB)[a];"
-        f"[1:v]select='{expression}',setpts=N/({fps}*TB)[b];"
+        f"[0:v]select='{expression}',settb=1/{fps},setpts=N[a];"
+        f"[1:v]select='{expression}',settb=1/{fps},setpts=N[b];"
         "[a]split[a1][a2];[b]split[b1][b2];"
         f"[a1][b1]ssim=shortest=1:stats_file={ssim_log}[s];"
         f"[a2][b2]psnr=shortest=1:stats_file={psnr_log}[p]"

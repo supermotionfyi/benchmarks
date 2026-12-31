@@ -1,7 +1,7 @@
 # Super Motion 0.2.3: notes for the benchmark
 
-Super Motion 0.2.3, commit `79060aac` of github.com/SuperNSH/supermotion, built from source by
-`setup.sh`. Every flag below names the documentation page it comes from: `skill` is the guide
+Super Motion 0.2.3, commit `dcedc414` of github.com/SuperNSH/supermotion, the ready-made build that
+`setup.sh` downloads. Every flag below names the documentation page it comes from: `skill` is the guide
 `supermotion skill` prints (`skills/supermotion/SKILL.md` in the source), `reference/<page>.md`
 are its reference pages, and `render --help` is the command's own text. Positions and colours
 marked "measured" were read off stills rendered here to check the picture; nothing was timed on
@@ -20,47 +20,17 @@ the development machine, and no speed claim below comes from it.
 
 ## Setup cost
 
-`setup.sh` does, in order, from nothing on Ubuntu 24.04:
+`setup.sh` does what a user does: it downloads the ready-made program, checks its SHA-256 and puts it
+in `bin`. A video is a TSX file the program reads, so there is no compile step. It also:
 
-1. Installs the Linux build libraries through apt, each package checked with `dpkg-query` first so
-   a machine that has some of them only gets the rest: supermotion's release-workflow list
-   (`clang lld llvm libclang-dev pkg-config libfontconfig1-dev libfreetype-dev libgl-dev
-   libegl-dev libgles-dev libwayland-dev libx11-dev libvulkan-dev libzstd-dev`) plus
-   `build-essential ca-certificates curl git python3 xz-utils` and `mesa-vulkan-drivers`, whose
-   software Vulkan adapter runs shader passes on a machine without a GPU.
-2. Installs Rust `1.101.0` with rustup `1.29.4` into `.rustup` and `.cargo` of this folder (the
-   toolchain supermotion's own release workflow builds with; both downloads checked by SHA-256).
-   Nothing is installed globally.
-3. Checks ffmpeg. supermotion refuses one older than 9.1 (nsh-media `MIN_FFMPEG`, an error), and
-   Ubuntu 24.04 ships 6.1: the benchmark machine has 6.1.1. So setup.sh downloads the BtbN ffmpeg
-   9.1 build that supermotion's CI installs, pinned in `supermotion.lock` and checked by SHA-256
-   (a 65 MB download), and unpacks its three programs and licence into `./ffmpeg` (about 200 MB).
-   `render.sh` points `FFMPEG` and `FFPROBE` at them. The download is part of setup.sh's time.
-   With a 9.1 or newer on PATH nothing is downloaded.
-4. Copies `assets/` from the repository into the folder (36 MB): the bundler refuses a file
-   outside the project folder, through a symlink too ("a link in the app to a file outside it
-   is refused"), so the scenes import `./assets/clip.mp4` and the like.
-5. Fetches the source at the pinned commit into `build/src` (a shallow fetch of that one commit)
-   and runs `cargo build --release --locked -p supermotion`: the build of `bench/README.md` with
-   the `--locked` the README's "From source" uses. No compiler cache wrapper, no target folder
-   outside `build/`: a clean build every time. The binary goes to `$SUPERMOTION_BIN`, or
-   `bin/supermotion`, and `.built` records the commit; a second run stops there unless `--force`.
+- installs the few Linux libraries the program needs, through apt, when they are missing;
+- downloads the ffmpeg 9.1 build that supermotion's CI installs, pinned in `supermotion.lock`, when the
+  one on PATH is older than 9.1 (Ubuntu 24.04 ships 6.1, which supermotion refuses);
+- copies `assets/` into this folder, because the bundler refuses files outside the project.
 
-Folders that count towards disk space (sizes from a build on the development machine, for order
-of magnitude; the table's figures are the coordinator's to take on the benchmark machine):
-
-| folder | what it holds | size |
-|---|---|---|
-| `.rustup` | the Rust toolchain 1.101.0, minimal profile | about 0.45 GB |
-| `.cargo` | the cargo registry: every crate of `Cargo.lock`, sources and build output | about 0.7 GB |
-| `build/src` | the source checkout | 53 MB |
-| `build/target` | the release build output, 2.6 GB of it build-script output (Skia, QuickJS) | 2.8 GB |
-| `bin/supermotion` | the binary | 105 MB |
-| `ffmpeg` | ffmpeg, ffprobe, ffplay, the licence: only when step 3 downloaded them | about 200 MB |
-| `assets` | the copied benchmark assets | 36 MB |
-| `.supermotion/cache` | empty unless a render used `--cache` | 0 |
-
-A user of a released supermotion binary skips steps 1, 2 and 5 and keeps only the binary.
+There is no versioned release yet, so the program is the `latest` build of commit `dcedc414`, whose
+version reads 0.2.3. That build is replaced on every push. If it has moved on, `setup.sh` says so and
+installs the newer one; `setup.sh --from-source` builds the locked commit with Rust instead.
 
 `rebuild.sh [scene]` is the one-line-change figure. A scene is TSX and is not compiled into the
 binary: every render first bundles the entry to QuickJS bytecode and mounts it (README: "A render

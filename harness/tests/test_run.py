@@ -37,6 +37,39 @@ def load_records(session):
     return records
 
 
+class OneAtATime(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.root)
+
+    def write_stat(self, busy, idle):
+        S.write_file(os.path.join(self.root, "stat"), f"cpu {busy} 0 0 {idle} 0 0 0 0 0 0\n")
+
+    def test_second_benchmark_is_refused_until_the_first_ends(self):
+        lock = os.path.join(self.root, "lock")
+        with run.only_one_benchmark(lock):
+            with self.assertRaisesRegex(C.HarnessError, "already running"):
+                with run.only_one_benchmark(lock):
+                    self.fail("two benchmarks at once")
+        with run.only_one_benchmark(lock):
+            pass
+
+    def test_busy_machine_stops_the_run_and_a_quiet_one_does_not(self):
+        original = (run.time.sleep, run.gpu_busy_percent)
+        self.addCleanup(lambda: (setattr(run.time, "sleep", original[0]), setattr(run, "gpu_busy_percent", original[1])))
+        run.gpu_busy_percent = lambda: None
+        self.write_stat(100, 100)
+        run.time.sleep = lambda _: self.write_stat(180, 120)
+        with self.assertRaisesRegex(C.HarnessError, "not quiet"):
+            run.wait_until_quiet(self.root, timeout_s=0)
+        self.write_stat(100, 100)
+        run.time.sleep = lambda _: self.write_stat(101, 199)
+        self.assertEqual(run.wait_until_quiet(self.root, timeout_s=0)["cpu_busy_share"], 0.01)
+
+    def test_machine_without_proc_stat_is_not_checked(self):
+        self.assertIsNone(run.wait_until_quiet(self.root))
+
+
 class PlanAndScenes(unittest.TestCase):
     def test_plan_order_is_seeded_and_covers_every_job_once_per_phase(self):
         jobs = ["a__title__default", "b__title__default", "c__title__default"]

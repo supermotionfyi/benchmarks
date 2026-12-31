@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import ctypes
+import fcntl
 import hashlib
 import json
 import os
@@ -32,6 +34,10 @@ COMPILE_PROCESS_NAMES = frozenset(
 )
 OBSERVED_PROCESS_LIMIT = 60
 LEFTOVER_GRACE_S = 5.0
+QUIET_CPU_SHARE = 0.10
+QUIET_GPU_PERCENT = 10
+QUIET_TIMEOUT_S = 120.0
+LOCK_FILE = "video-benchmark.lock"
 SWEEP_SCENES = ("cards", "effects", "footage")
 SWEEP_REPEATS = 2
 SWEEP_TRACK = "tuned"
@@ -387,6 +393,64 @@ class MemorySampler:
             "series_downsampled": downsample(self.samples, C.SERIES_DOWNSAMPLE_POINTS),
             "note": note,
         }
+
+
+@contextlib.contextmanager
+def only_one_benchmark(lock_path: str | None = None):
+    lock_path = lock_path or os.path.join(tempfile.gettempdir(), LOCK_FILE)
+    with open(lock_path, "a", encoding="utf-8") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            raise C.HarnessError(f"another benchmark is already running on this machine (lock: {lock_path}); runs are never made in parallel") from None
+        yield
+
+
+def cpu_ticks(proc_root: str) -> tuple[int, int] | None:
+    raw = read_small(os.path.join(proc_root, "stat"))
+    fields = raw.split(b"\n", 1)[0].split() if raw else []
+    if len(fields) < 6 or fields[0] != b"cpu":
+        return None
+    values = [int(value) for value in fields[1:9]]
+    return sum(values), values[3] + values[4]
+
+
+def cpu_busy_share(proc_root: str, interval_s: float) -> float | None:
+    before = cpu_ticks(proc_root)
+    if before is None:
+        return None
+    time.sleep(interval_s)
+    after = cpu_ticks(proc_root)
+    if after is None or after[0] <= before[0]:
+        return 0.0
+    total = after[0] - before[0]
+    return round((total - (after[1] - before[1])) / total, 4)
+
+
+def gpu_busy_percent() -> int | None:
+    try:
+        result = subprocess.run(
+            ["nvidia-smi", "--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=20
+        )
+        return max(int(line) for line in result.stdout.split()) if result.returncode == 0 else None
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return None
+
+
+def wait_until_quiet(proc_root: str, timeout_s: float = QUIET_TIMEOUT_S, interval_s: float = 1.0) -> dict | None:
+    started = time.monotonic()
+    while True:
+        cpu = cpu_busy_share(proc_root, interval_s)
+        if cpu is None:
+            return None
+        gpu = gpu_busy_percent()
+        waited = round(time.monotonic() - started, 1)
+        if cpu <= QUIET_CPU_SHARE and (gpu is None or gpu <= QUIET_GPU_PERCENT):
+            return {"cpu_busy_share": cpu, "gpu_busy_percent": gpu, "waited_s": waited}
+        if waited >= timeout_s:
+            raise C.HarnessError(
+                f"the machine is not quiet after {waited:.0f} s (CPU {cpu:.0%} busy, GPU {gpu if gpu is not None else '?'}% busy); stop the other work, then continue with --resume"
+            )
 
 
 def enable_subreaper() -> bool:
@@ -1037,6 +1101,7 @@ def render_stage(
     scene = scenes[job["scene"]]
     argv, note = launch_argv(tool["render"], "render.sh")
     argv = argv + [job["scene"], job["track"], output_path]
+    quiet = wait_until_quiet(proc_root or default_proc_root())
     try:
         loadavg = list(os.getloadavg())
     except OSError:
@@ -1082,6 +1147,7 @@ def render_stage(
         "memory": render["memory"],
         "leftovers": render["leftovers"],
         "loadavg_before": loadavg,
+        "quiet_before": quiet,
         "log": C.display_path(log_path, repo_root),
         "metrics": metrics,
         "compile_s": compile_s,
@@ -2065,8 +2131,10 @@ def main(argv=None) -> int:
     if not argv or (argv[0] not in ("measure", "setup", "sweep", "info", "validate") and not argv[0].startswith("-")):
         argv = ["measure"] + argv
     args = parser.parse_args(argv)
+    runs_renders = args.func in (cmd_measure, cmd_sweep, cmd_setup) and not getattr(args, "dry_run", False)
     try:
-        return args.func(args)
+        with only_one_benchmark() if runs_renders else contextlib.nullcontext():
+            return args.func(args)
     except C.HarnessError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

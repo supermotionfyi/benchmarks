@@ -1,10 +1,15 @@
 # supermotion.lock: every version setup.sh installs, pinned. setup.sh reads this file.
-# Super Motion 0.2.3 is built from its source, because the benchmark names the commit.
+# The ready-made build of this commit, taken from the `latest` release. Its version reads 0.2.3.
 SUPERMOTION_VERSION=0.2.3
-SUPERMOTION_COMMIT=79060aac0f752b62832a3da8a2a9d357aa9fcd71
+SUPERMOTION_COMMIT=dcedc41434dc0d9b7cec32a56d794dd8df903306
 SUPERMOTION_REPO=https://github.com/SuperNSH/supermotion
+SUPERMOTION_RELEASE=latest
+RELEASE_SHA256_x86_64_unknown_linux_gnu=7ce9b6a90b6ba49960ef654b0f00f337a14c7e5e0c67dc5a562a61e758b58571
+RELEASE_SHA256_aarch64_unknown_linux_gnu=294117ddfd031e4d42925009982b5236c2636404d4be4805ccb1cd6ab53a1614
+RELEASE_SHA256_x86_64_apple_darwin=5b415174e8e215d2758eea53ac71e0abf916a9cc9e2f01ec653ee05cc96d02c5
+RELEASE_SHA256_aarch64_apple_darwin=8b18a3961c3e3e394f63fe9a89c2fa002a7cdda5e78c3f470ccd4b9d6f3c3a70
 
-# Rust toolchain, the one supermotion's own CI builds with, installed by rustup into .rustup.
+# Only for setup.sh --from-source: the Rust toolchain, the one supermotion's own CI builds with, installed by rustup into .rustup.
 RUST_TOOLCHAIN=1.101.0
 RUSTUP_VERSION=1.29.4
 RUSTUP_SHA256_x86_64_unknown_linux_gnu=dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13

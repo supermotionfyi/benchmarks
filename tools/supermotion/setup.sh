@@ -1,16 +1,17 @@
 #!/bin/sh
-# setup.sh builds Super Motion 0.2.3 from its source at the pinned commit (supermotion.lock),
-# from nothing, on Ubuntu 24.04. It also runs on macOS, for checking.
+# setup.sh installs Super Motion the way a user does: it downloads the ready-made program and checks
+# its SHA-256. Scenes are TSX files the program reads, so nothing is compiled.
 #
-# Everything it installs stays in this folder, so its disk space can be measured: the Rust
-# toolchain (.rustup), the cargo registry (.cargo), the source checkout and build output (build),
-# the binary (bin, or $SUPERMOTION_BIN) and, when the ffmpeg on PATH is missing or older than
-# 9.1, an ffmpeg 9.1 build (ffmpeg). The compiler's Linux libraries are the one thing installed
-# through apt, each package checked before it is installed. Nothing is shared with another
-# build: no compiler cache wrapper, no target folder outside build/.
+# There is no versioned release yet, so this takes the `latest` build, which is replaced on every
+# push. If it has moved on since supermotion.lock was written, the newer build is installed and its
+# SHA-256 is printed. --from-source builds the locked commit instead, for an exact repeat.
+#
+# Everything stays in this folder: the program (bin, or $SUPERMOTION_BIN) and, when the ffmpeg on
+# PATH is missing or older than 9.1, an ffmpeg 9.1 build (ffmpeg).
 #
 #   SUPERMOTION_BIN   where the binary goes (default: bin/supermotion next to this script)
-#   --force          rebuild even when the binary already comes from the pinned commit
+#   --from-source     build the locked commit with Rust (.rustup, .cargo and build in this folder)
+#   --force           install again even when the program is already there
 set -eu
 
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -19,14 +20,21 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 BIN=${SUPERMOTION_BIN:-$HERE/bin/supermotion}
 STAMP=$HERE/.built
 FORCE=0
-if [ "${1:-}" = "--force" ]; then FORCE=1; fi
+MODE=release
+for arg in "$@"; do
+    case "$arg" in
+        --force) FORCE=1 ;;
+        --from-source) MODE=source ;;
+        *) printf 'setup: unknown option %s\n' "$arg" >&2; exit 2 ;;
+    esac
+done
 
 START=$(date +%s)
 log() { printf 'setup: [%4d s] %s\n' "$(( $(date +%s) - START ))" "$*"; }
 fail() { printf 'setup: %s\n' "$*" >&2; exit 1; }
 
-if [ "$FORCE" -eq 0 ] && [ -x "$BIN" ] && [ -f "$STAMP" ] && [ "$(cat "$STAMP")" = "$SUPERMOTION_COMMIT" ]; then
-    log "$BIN is already built from $SUPERMOTION_COMMIT: $("$BIN" --version)"
+if [ "$FORCE" -eq 0 ] && [ -x "$BIN" ] && [ -f "$STAMP" ] && grep -q "^$MODE " "$STAMP"; then
+    log "$BIN is already installed ($(cat "$STAMP")): $("$BIN" --version)"
     log "next: render.sh <scene> <default|tuned|tuned-any-encoder> <output.mp4>"
     exit 0
 fi
@@ -36,11 +44,13 @@ sha256_of() {
     else shasum -a 256 "$1" | cut -d' ' -f1; fi
 }
 
-# --- the libraries the build links on Linux ---------------------------------------------------
-# supermotion's release workflow installs these; each is checked with dpkg first, so a machine
+# --- the libraries the program needs on Linux, or the build links ---------------------------------------------------
+# For --from-source these are the ones supermotion's release workflow installs; each is checked with dpkg first, so a machine
 # that has some of them only gets the rest. mesa-vulkan-drivers is not in that list: its
 # software Vulkan adapter runs shader passes on a machine without a GPU.
-APT_PACKAGES="build-essential ca-certificates curl git python3 xz-utils pkg-config \
+APT_PACKAGES="ca-certificates curl xz-utils libfontconfig1 libfreetype6 libvulkan1"
+ls /usr/share/vulkan/icd.d/*.json /etc/vulkan/icd.d/*.json >/dev/null 2>&1 || APT_PACKAGES="$APT_PACKAGES mesa-vulkan-drivers"
+[ "$MODE" = release ] || APT_PACKAGES="build-essential ca-certificates curl git python3 xz-utils pkg-config \
 clang lld llvm libclang-dev libfontconfig1-dev libfreetype-dev libgl-dev libegl-dev \
 libgles-dev libwayland-dev libx11-dev libvulkan-dev libzstd-dev mesa-vulkan-drivers"
 
@@ -63,6 +73,7 @@ if [ "$(uname -s)" = Linux ] && command -v apt-get >/dev/null 2>&1; then
     fi
 fi
 
+if [ "$MODE" = source ]; then
 # --- the Rust toolchain, inside the folder ---------------------------------------------------
 export RUSTUP_HOME=$HERE/.rustup
 export CARGO_HOME=$HERE/.cargo
@@ -96,6 +107,7 @@ fi
 RUSTC=$CARGO_HOME/bin/rustc
 CARGO=$CARGO_HOME/bin/cargo
 log "$("$RUSTC" --version) and $("$CARGO" --version), host $HOST"
+fi
 
 # --- ffmpeg 9.1 or newer, which supermotion needs at run time -------------------------------
 # supermotion refuses an older one, and Ubuntu 24.04 ships 6.1. The pinned build of
@@ -143,6 +155,34 @@ if [ ! -f "$HERE/assets/captions.json" ] || ! cmp -s "$HERE/assets/clip.mp4" "$R
     cp "$REPO_ASSETS/clip.mp4" "$REPO_ASSETS/tone.wav" "$REPO_ASSETS/captions.json" "$HERE/assets/"
 fi
 
+mkdir -p "$(dirname "$BIN")"
+if [ "$MODE" = release ]; then
+# --- the ready-made program ---------------------------------------------------------------------
+case "$(uname -s)-$(uname -m)" in
+    Darwin-arm64 | Darwin-aarch64) TRIPLE=aarch64-apple-darwin ;;
+    Darwin-x86_64) TRIPLE=x86_64-apple-darwin ;;
+    Linux-x86_64 | Linux-amd64) TRIPLE=x86_64-unknown-linux-gnu ;;
+    Linux-aarch64 | Linux-arm64) TRIPLE=aarch64-unknown-linux-gnu ;;
+    *) fail "no ready-made supermotion for $(uname -s) $(uname -m); use --from-source" ;;
+esac
+archive="supermotion-$SUPERMOTION_RELEASE-$TRIPLE.tar.gz"
+url="$SUPERMOTION_REPO/releases/download/$SUPERMOTION_RELEASE/$archive"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+log "downloading $url"
+curl -fsSL --retry 3 -o "$tmp/$archive" "$url"
+curl -fsSL --retry 3 -o "$tmp/$archive.sha256" "$url.sha256"
+actual=$(sha256_of "$tmp/$archive")
+[ "$actual" = "$(awk 'NR == 1 { print $1 }' "$tmp/$archive.sha256")" ] || fail "$archive does not match its published SHA-256"
+eval "locked=\$RELEASE_SHA256_$(printf '%s' "$TRIPLE" | tr '-' '_')"
+if [ "$actual" = "$locked" ]; then log "this is the build named in supermotion.lock (commit $SUPERMOTION_COMMIT)"
+else log "WARNING: newer than the build in supermotion.lock; results may differ (SHA-256 $actual)"; fi
+tar -xzf "$tmp/$archive" -C "$tmp" supermotion
+cp "$tmp/supermotion" "$BIN"
+chmod 755 "$BIN"
+printf 'release %s\n' "$actual" >"$STAMP"
+log "installed $("$BIN" --version) at $BIN"
+else
 # --- the source, at the pinned commit, and a clean release build ----------------------------
 SRC=$HERE/build/src
 TARGET=$HERE/build/target
@@ -164,8 +204,9 @@ export CARGO_TARGET_DIR=$TARGET
 
 mkdir -p "$(dirname "$BIN")"
 cp "$TARGET/release/supermotion" "$BIN"
-printf '%s\n' "$SUPERMOTION_COMMIT" >"$STAMP"
+printf 'source %s\n' "$SUPERMOTION_COMMIT" >"$STAMP"
 log "built $("$BIN" --version) at $BIN"
+fi
 
 # --- what this folder now holds ---------------------------------------------------------------
 cd "$HERE"

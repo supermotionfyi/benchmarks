@@ -62,6 +62,23 @@ class Parsing(unittest.TestCase):
 
 
 @unittest.skipUnless(S.have_ffmpeg(), "ffmpeg and ffprobe are needed")
+@unittest.skipUnless(S.have_ffmpeg(), "ffmpeg is missing")
+class DifferentTimeBases(unittest.TestCase):
+    def test_same_pictures_match_whatever_the_file_time_base(self):
+        workdir = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, workdir)
+        paths = []
+        for scale in ("90000", "15360"):
+            paths.append(os.path.join(workdir, f"{scale}.mp4"))
+            subprocess.run(
+                ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=64x64:rate=30:duration=2", "-pix_fmt", "yuv420p", "-video_track_timescale", scale, paths[-1]],
+                check=True,
+            )
+        result = compare.pair_metrics("ffmpeg", *paths, [0, 7, 30, 59], 30, workdir, 60)
+        self.assertEqual(result["frames_compared"], 4)
+        self.assertGreater(result["ssim"]["min"], 0.99)
+
+
 class WithFfmpeg(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
