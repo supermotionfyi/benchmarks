@@ -70,6 +70,34 @@ An FFrames video is a Rust program, so it needs a Rust toolchain and a compile b
 
 The rendered videos are not in the repository because of their size. Their SHA-256 sums are in the run files.
 
+## Demos
+
+Three larger pieces: a robot arm, vector artwork in 3D and a shader. All three are FFrames' own demos, rebuilt in the other tools ([rules and differences](demos/README.md)). Same machine and method, median of 3 runs.
+
+**Tuned**
+
+| Demo | Frames | Super Motion (next version) | FFrames | HyperFrames | Remotion |
+|---|---:|---:|---:|---:|---:|
+| arm | 2216 | 58.04 | **46.25** | 78.09 | 78.77 |
+| svg-in-3d | 240 | 5.48 | **4.55** | 13.26 | 15.67 |
+| neon-triangle | 360 | 6.72 | **5.63** | 13.87 | 12.57 |
+
+**Default**
+
+| Demo | Frames | Super Motion (next version) | FFrames | HyperFrames | Remotion |
+|---|---:|---:|---:|---:|---:|
+| arm | 2216 | 55.75 | **46.37** | 78.93 | 97.65 |
+| svg-in-3d | 240 | 5.14 | **4.65** | 14.51 | 35.11 |
+| neon-triangle | 360 | 6.48 | **5.54** | 14.82 | 30.63 |
+
+- FFrames is fastest in all three, and Super Motion is second. Before its first render, FFrames also compiles each demo, which took 102 to 132 s and is not in these times. The other tools have no compile step.
+- In the arm, tuned, FFrames uses the most memory: 6.8 GiB at its peak. Super Motion uses 2.3 GiB, HyperFrames 3.3 GiB and Remotion 3.2 GiB.
+- The Super Motion column is unreleased work: 0.2.3 with [this patch](tools/supermotion/next.patch). It ran about four hours after the others, on the same machine. Released 0.2.3, tuned, took 132.46 s, 12.84 s and 6.64 s, and one of its three measured arm renders failed.
+- Two scene files changed between those runs. The 3D demos now use 4x antialiasing like the other tools, where they drew four times the pixels before, and the arm keeps its particle data in `computed`. That slightly shortens the blur on the sparks in 47 of the 2216 frames.
+- Super Motion's tuned setting came from one sweep pass and turned out slightly slower than its default.
+
+Raw data: [all four tools, with Super Motion 0.2.3](results/demos/c84544c9ddb2-2026-12-31-1524/benchmark/report/report.md), [Super Motion's next version](results/demos/c84544c9ddb2-2026-12-31-1934/benchmark/report/report.md) and [FFrames' compile times](results/demos/c84544c9ddb2-2026-12-31-1524/benchmark/report/compile.md).
+
 ## Run it yourself
 
 On Ubuntu 24.04 with Node.js 22.19 or newer, ffmpeg and an NVIDIA GPU:
@@ -82,10 +110,10 @@ bash reproduce.sh
 
 It installs all four tools, runs everything one render at a time and writes a report to `results/`. On the machine above it took about two and a half hours.
 
-Three larger pieces, a robot arm, vector artwork in 3D and a shader, are in [demos/](demos/). They have their own command, and their results are not published yet:
+The three [demos](#demos) have their own command. `SUPERMOTION_NEXT=1` compiles the Super Motion version their results use:
 
 ```sh
-bash reproduce-demos.sh
+SUPERMOTION_NEXT=1 bash reproduce-demos.sh
 ```
 
 Tool versions are pinned, by lockfile or by commit and SHA-256. The exception is Super Motion's ready-made program: it comes from the `latest` build, which changes over time. The script warns if that is no longer the build measured here (`dcedc414`). To compile that exact commit instead, put `SUPERMOTION_FROM_SOURCE=1` in front of either command.

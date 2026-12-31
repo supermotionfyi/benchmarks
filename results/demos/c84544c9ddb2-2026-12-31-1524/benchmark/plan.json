@@ -1,0 +1,861 @@
+{
+  "harness_version": "1.0.0",
+  "session": "benchmark",
+  "created": "2026-12-31T15:50:32.501+00:00",
+  "argv": "harness/run.py measure --repo-root <repo> --results-dir <repo>/results/c84544c9ddb2-2026-12-31-1524 --name benchmark --tools supermotion,remotion,hyperframes,fframes --scenes arm,svg-in-3d,neon-triangle --tracks default,tuned --seed 42 --runs 3",
+  "repo_root": "<repo>",
+  "git_commit": "76bfc04eb62dc587e52d2d13ef96d3d00bf911c2",
+  "seed": 42,
+  "measured_runs": 3,
+  "timeout_s": 1200,
+  "clean_timeout_s": 300,
+  "sample_interval_ms": 50,
+  "ffprobe_frame_count_method": "packets",
+  "keep_outputs": "cold",
+  "subreaper": true,
+  "proc_root": "/proc",
+  "platform_supported": true,
+  "memory_note": "Peak memory is the sum over the whole process tree, sampled every 50 ms. The main figure is proportional set size (PSS) from /proc/*/smaps_rollup, which splits shared pages between the processes that map them.",
+  "machine": {
+    "captured": "2026-12-31T15:50:32.155+00:00",
+    "system": "Linux",
+    "kernel": "6.6.159+",
+    "kernel_version": "#1 SMP Thu Oct 22 03:07:54 UTC 2026",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu_count": 12,
+    "memory_proc_root": "/proc",
+    "os_release": {
+      "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+      "NAME": "Ubuntu",
+      "VERSION_ID": "24.04",
+      "VERSION": "24.04.5 LTS (Noble Numbat)",
+      "VERSION_CODENAME": "noble",
+      "ID": "ubuntu",
+      "ID_LIKE": "debian",
+      "HOME_URL": "https://www.ubuntu.com/",
+      "SUPPORT_URL": "https://help.ubuntu.com/",
+      "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+      "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+      "UBUNTU_CODENAME": "noble",
+      "LOGO": "ubuntu-logo"
+    },
+    "mem_total_bytes": 179370455040,
+    "swap_total_bytes": 0,
+    "mem_available_bytes": 175773491200,
+    "kernel_cmdline": "BOOT_IMAGE=/syslinux/vmlinuz.A init=/usr/lib/systemd/systemd rootwait ro noresume loglevel=7 console=tty1 console=ttyS0,115200 security=apparmor virtio_net.napi_tx=1 nmi_watchdog=0 csm.disabled=1 loadpin.exclude=kernel-module,firmware modules-load=loadpin_trigger firmware_class.path=/var/lib/nvidia/firmware module.sig_enforce=1 dm_verity.error_behavior=3 dm_verity.max_bios=-1 dm_verity.dev_wait=1 i915.modeset=1 cros_efi root=/dev/dm-0 \"dm-mod.create=vroot,,,ro,0 4077568 verity 0 PARTUUID=70218158-69FE-8F4C-9A72-ECD227D09A0C PARTUUID=70218158-69FE-8F4C-9A72-ECD227D09A0C 4096 4096 509696 509696 sha256 911aa67cfd2a44dfe71b69b098a9f44473baec611c2b44608f5844a51ded1f29 bacbc179d4582e283b30d9c50f48d4bad9a88472a486afd89c117810dd64d799\" mitigations=off retbleed=off psi=1",
+    "cpu_governor": null,
+    "cpu_governor_driver": null,
+    "lscpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "12",
+      "Model name": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "CPU family": "6",
+      "Model": "85",
+      "Thread(s) per core": "2",
+      "Core(s) per socket": "6",
+      "Socket(s)": "1",
+      "Stepping": "7",
+      "avx2": true,
+      "avx512f": true,
+      "Hypervisor vendor": "KVM",
+      "L1d cache": "192 KiB (6 instances)",
+      "L1i cache": "192 KiB (6 instances)",
+      "L2 cache": "6 MiB (6 instances)",
+      "L3 cache": "38.5 MiB (1 instance)",
+      "NUMA node(s)": "1"
+    },
+    "nvidia_smi": [
+      "NVIDIA A100-SXM4-80GB, 580.82.07, 81920 MiB"
+    ],
+    "loadavg": [
+      6.6689453125,
+      6.8779296875,
+      8.63330078125
+    ],
+    "fingerprint": "0a8f7919835b16a2"
+  },
+  "versions": {
+    "ffmpeg": {
+      "argv": [
+        "ffmpeg",
+        "-version"
+      ],
+      "path": "/usr/bin/ffmpeg",
+      "returncode": 0,
+      "output": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers\nbuilt with gcc 13 (Ubuntu 13.2.0-23ubuntu3)\nconfiguration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared\nlibavutil      58. 29.100 / 58. 29.100\nlibavcodec     60. 31.102 / 60. 31.102\nlibavformat    60. 16.100 / 60. 16.100\nlibavdevice    60.  3.100 / 60.  3.100\nlibavfilter     9. 12.100 /  9. 12.100\nlibswscale      7.  5.100 /  7.  5.100\nlibswresample   4. 12.100 /  4. 12.100\nlibpostproc    57.  3.100 / 57.  3.100",
+      "first_line": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+      "configuration": "configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared"
+    },
+    "ffprobe": {
+      "argv": [
+        "ffprobe",
+        "-version"
+      ],
+      "path": "/usr/bin/ffprobe",
+      "returncode": 0,
+      "output": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers\nbuilt with gcc 13 (Ubuntu 13.2.0-23ubuntu3)\nconfiguration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared\nlibavutil      58. 29.100 / 58. 29.100\nlibavcodec     60. 31.102 / 60. 31.102\nlibavformat    60. 16.100 / 60. 16.100\nlibavdevice    60.  3.100 / 60.  3.100\nlibavfilter     9. 12.100 /  9. 12.100\nlibswscale      7.  5.100 /  7.  5.100\nlibswresample   4. 12.100 /  4. 12.100\nlibpostproc    57.  3.100 / 57.  3.100",
+      "first_line": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
+      "configuration": "configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared"
+    },
+    "others": {
+      "node": {
+        "path": "/content/bench/node/bin/node",
+        "output": "v24.24.0"
+      },
+      "npm": {
+        "path": "/content/bench/node/bin/npm",
+        "output": "11.21.3"
+      },
+      "git": {
+        "path": "/usr/bin/git",
+        "output": "git version 2.43.0"
+      }
+    },
+    "tools": {
+      "fframes": {
+        "hashes": {
+          "clean.sh": "d20d8fbd2a42bda0f288d386b7114138e8cde8eaf6f1c993ea8fd4a18853088f",
+          "render.sh": "7629bf4c301b25d9c999bc84cb0aff90d42eb3ed8b6a444c2dea9a4ca90c34f9",
+          "setup.sh": "ce8459d80f3fde105fec7c1ef0aa2a90872c5ba411744964154b67a0e7871c36"
+        },
+        "lockfiles": [],
+        "versions_sh": null
+      },
+      "hyperframes": {
+        "hashes": {
+          "clean.sh": "483de4d0a457490f50ab7df324ffe1243393133164afa7a82102273ce2ccd1b7",
+          "render.sh": "8f74dad7ba6d1c6291646ae3a584f2c0bc318d98e105d717a224ef5fe1fed44a",
+          "setup.sh": "695434642615545614b6498feb4d67a9976f1b928bb90fde921b11a41edafac5",
+          "sweep.json": "2513675fae1b4931e9d82b5e02729894be5601242e85c56b5eb3ca6be85fa876"
+        },
+        "lockfiles": [],
+        "versions_sh": null
+      },
+      "remotion": {
+        "hashes": {
+          "clean.sh": "89fe8f309a8d9210e735260a6f07749eb0812fbf6b641ab3f8e70395d1afc346",
+          "render.sh": "089bceb3f3c6a9f4cfda6287dc574904e721a628a0610096138f135d6d4ee8e6",
+          "setup.sh": "1794c846830c8e36ba350aa6669a2fd1d13b422282eb65a61b20b45c871b6655",
+          "sweep.json": "d9d849bfc598aa8cd6185a480a8fd91c6a8650c955e0a14b091e51486b35f1f4"
+        },
+        "lockfiles": [],
+        "versions_sh": null
+      },
+      "supermotion": {
+        "hashes": {
+          "clean.sh": "2262156eb348dc037f90f350010c800151428b53d12d9d41354571ddd29ac8cb",
+          "render.sh": "e21e4a3ac5026dba28c3c8e9d57238faa74621bc4fc372f72e295535c547a65a",
+          "setup.sh": "7a6fd24b5514ea791e808b551254c7828e9459c2e54b67d0b78673460b5f0c69",
+          "sweep.json": "2ed5bd60de6b559c35b5d81d7b9efbd23d85edebbdc4d81cf62bf910135f3228"
+        },
+        "lockfiles": [],
+        "versions_sh": null
+      }
+    },
+    "git": {
+      "commit": "76bfc04eb62dc587e52d2d13ef96d3d00bf911c2",
+      "dirty_tool_files": []
+    },
+    "env": {
+      "PATH": "/content/bench/node/bin:/opt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin",
+      "LANG": "en_US.UTF-8",
+      "LC_ALL": "en_US.UTF-8",
+      "SHELL": "/bin/bash",
+      "TERM": "xterm-color"
+    }
+  },
+  "scenes": {
+    "arm": {
+      "name": "arm",
+      "frames": 2216,
+      "audio": true,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "file": "scenes/arm.md",
+      "sha256": "7ca09fa578f8d752f330c89f910c58f985e2af19cab5f535ba3f53b9754409b3"
+    },
+    "neon-triangle": {
+      "name": "neon-triangle",
+      "frames": 360,
+      "audio": false,
+      "width": 1920,
+      "height": 1080,
+      "fps": 60,
+      "file": "scenes/neon-triangle.md",
+      "sha256": "04d5eab7348e7a18c3ee7f8af534d2441da22775e32c0d7f0c8e0bf775295fd3"
+    },
+    "svg-in-3d": {
+      "name": "svg-in-3d",
+      "frames": 240,
+      "audio": false,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "file": "scenes/svg-in-3d.md",
+      "sha256": "6a50493d0d5bab857feb88936f82cbcdb1f3bd3a2c1c0286479891b4c61f117a"
+    }
+  },
+  "expected": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "pixel_format": "yuv420p",
+    "video_codec": "h264",
+    "profile": "High",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "duration_tolerance_frames": 2,
+    "x264": {
+      "rc": "crf",
+      "crf": "18.0",
+      "preset": "medium",
+      "preset_options": {
+        "ref": "3",
+        "bframes": "3",
+        "b_adapt": "1",
+        "rc_lookahead": "40",
+        "me": "hex",
+        "subme": "7",
+        "trellis": "1",
+        "weightp": "2",
+        "8x8dct": "1",
+        "mixed_ref": "1",
+        "mbtree": "1",
+        "deblock": "1:0:0"
+      }
+    },
+    "tracks_requiring_x264": [
+      "default",
+      "tuned"
+    ]
+  },
+  "tools": {
+    "fframes": {
+      "dir": "tools/fframes",
+      "hashes": {
+        "clean.sh": "d20d8fbd2a42bda0f288d386b7114138e8cde8eaf6f1c993ea8fd4a18853088f",
+        "render.sh": "7629bf4c301b25d9c999bc84cb0aff90d42eb3ed8b6a444c2dea9a4ca90c34f9",
+        "setup.sh": "ce8459d80f3fde105fec7c1ef0aa2a90872c5ba411744964154b67a0e7871c36"
+      },
+      "lockfiles": []
+    },
+    "hyperframes": {
+      "dir": "tools/hyperframes",
+      "hashes": {
+        "clean.sh": "483de4d0a457490f50ab7df324ffe1243393133164afa7a82102273ce2ccd1b7",
+        "render.sh": "8f74dad7ba6d1c6291646ae3a584f2c0bc318d98e105d717a224ef5fe1fed44a",
+        "setup.sh": "695434642615545614b6498feb4d67a9976f1b928bb90fde921b11a41edafac5",
+        "sweep.json": "2513675fae1b4931e9d82b5e02729894be5601242e85c56b5eb3ca6be85fa876"
+      },
+      "lockfiles": []
+    },
+    "remotion": {
+      "dir": "tools/remotion",
+      "hashes": {
+        "clean.sh": "89fe8f309a8d9210e735260a6f07749eb0812fbf6b641ab3f8e70395d1afc346",
+        "render.sh": "089bceb3f3c6a9f4cfda6287dc574904e721a628a0610096138f135d6d4ee8e6",
+        "setup.sh": "1794c846830c8e36ba350aa6669a2fd1d13b422282eb65a61b20b45c871b6655",
+        "sweep.json": "d9d849bfc598aa8cd6185a480a8fd91c6a8650c955e0a14b091e51486b35f1f4"
+      },
+      "lockfiles": []
+    },
+    "supermotion": {
+      "dir": "tools/supermotion",
+      "hashes": {
+        "clean.sh": "2262156eb348dc037f90f350010c800151428b53d12d9d41354571ddd29ac8cb",
+        "render.sh": "e21e4a3ac5026dba28c3c8e9d57238faa74621bc4fc372f72e295535c547a65a",
+        "setup.sh": "7a6fd24b5514ea791e808b551254c7828e9459c2e54b67d0b78673460b5f0c69",
+        "sweep.json": "2ed5bd60de6b559c35b5d81d7b9efbd23d85edebbdc4d81cf62bf910135f3228"
+      },
+      "lockfiles": []
+    }
+  },
+  "jobs": [
+    {
+      "id": "fframes__arm__default",
+      "tool": "fframes",
+      "scene": "arm",
+      "track": "default"
+    },
+    {
+      "id": "fframes__arm__tuned",
+      "tool": "fframes",
+      "scene": "arm",
+      "track": "tuned"
+    },
+    {
+      "id": "fframes__neon-triangle__default",
+      "tool": "fframes",
+      "scene": "neon-triangle",
+      "track": "default"
+    },
+    {
+      "id": "fframes__neon-triangle__tuned",
+      "tool": "fframes",
+      "scene": "neon-triangle",
+      "track": "tuned"
+    },
+    {
+      "id": "fframes__svg-in-3d__default",
+      "tool": "fframes",
+      "scene": "svg-in-3d",
+      "track": "default"
+    },
+    {
+      "id": "fframes__svg-in-3d__tuned",
+      "tool": "fframes",
+      "scene": "svg-in-3d",
+      "track": "tuned"
+    },
+    {
+      "id": "hyperframes__arm__default",
+      "tool": "hyperframes",
+      "scene": "arm",
+      "track": "default"
+    },
+    {
+      "id": "hyperframes__arm__tuned",
+      "tool": "hyperframes",
+      "scene": "arm",
+      "track": "tuned"
+    },
+    {
+      "id": "hyperframes__neon-triangle__default",
+      "tool": "hyperframes",
+      "scene": "neon-triangle",
+      "track": "default"
+    },
+    {
+      "id": "hyperframes__neon-triangle__tuned",
+      "tool": "hyperframes",
+      "scene": "neon-triangle",
+      "track": "tuned"
+    },
+    {
+      "id": "hyperframes__svg-in-3d__default",
+      "tool": "hyperframes",
+      "scene": "svg-in-3d",
+      "track": "default"
+    },
+    {
+      "id": "hyperframes__svg-in-3d__tuned",
+      "tool": "hyperframes",
+      "scene": "svg-in-3d",
+      "track": "tuned"
+    },
+    {
+      "id": "remotion__arm__default",
+      "tool": "remotion",
+      "scene": "arm",
+      "track": "default"
+    },
+    {
+      "id": "remotion__arm__tuned",
+      "tool": "remotion",
+      "scene": "arm",
+      "track": "tuned"
+    },
+    {
+      "id": "remotion__neon-triangle__default",
+      "tool": "remotion",
+      "scene": "neon-triangle",
+      "track": "default"
+    },
+    {
+      "id": "remotion__neon-triangle__tuned",
+      "tool": "remotion",
+      "scene": "neon-triangle",
+      "track": "tuned"
+    },
+    {
+      "id": "remotion__svg-in-3d__default",
+      "tool": "remotion",
+      "scene": "svg-in-3d",
+      "track": "default"
+    },
+    {
+      "id": "remotion__svg-in-3d__tuned",
+      "tool": "remotion",
+      "scene": "svg-in-3d",
+      "track": "tuned"
+    },
+    {
+      "id": "supermotion__arm__default",
+      "tool": "supermotion",
+      "scene": "arm",
+      "track": "default"
+    },
+    {
+      "id": "supermotion__arm__tuned",
+      "tool": "supermotion",
+      "scene": "arm",
+      "track": "tuned"
+    },
+    {
+      "id": "supermotion__neon-triangle__default",
+      "tool": "supermotion",
+      "scene": "neon-triangle",
+      "track": "default"
+    },
+    {
+      "id": "supermotion__neon-triangle__tuned",
+      "tool": "supermotion",
+      "scene": "neon-triangle",
+      "track": "tuned"
+    },
+    {
+      "id": "supermotion__svg-in-3d__default",
+      "tool": "supermotion",
+      "scene": "svg-in-3d",
+      "track": "default"
+    },
+    {
+      "id": "supermotion__svg-in-3d__tuned",
+      "tool": "supermotion",
+      "scene": "svg-in-3d",
+      "track": "tuned"
+    }
+  ],
+  "tracks": [
+    "default",
+    "tuned"
+  ],
+  "order": [
+    {
+      "phase": "cold",
+      "job": "remotion__neon-triangle__tuned"
+    },
+    {
+      "phase": "cold",
+      "job": "fframes__svg-in-3d__tuned"
+    },
+    {
+      "phase": "cold",
+      "job": "supermotion__arm__default"
+    },
+    {
+      "phase": "cold",
+      "job": "supermotion__svg-in-3d__tuned"
+    },
+    {
+      "phase": "cold",
+      "job": "remotion__arm__tuned"
+    },
+    {
+      "phase": "cold",
+      "job": "hyperframes__svg-in-3d__default"
+    },
+    {
+      "phase": "cold",
+      "job": "remotion__svg-in-3d__tuned"
+    },
+    {
+      "phase": "cold",
+      "job": "hyperframes__svg-in-3d__tuned"
+    },
+    {
+      "phase": "cold",
+      "job": "remotion__neon-triangle__default"
+    },
+    {
+      "phase": "cold",
+      "job": "remotion__svg-in-3d__default"
+    },
+    {
+      "phase": "cold",
+      "job": "fframes__arm__tuned"
+    },
+    {
+      "phase": "cold",
+      "job": "remotion__arm__default"
+    },
+    {
+      "phase": "cold",
+      "job": "supermotion__neon-triangle__tuned"
+    },
+    {
+      "phase": "cold",
+      "job": "hyperframes__arm__default"
+    },
+    {
+      "phase": "cold",
+      "job": "hyperframes__neon-triangle__tuned"
+    },
+    {
+      "phase": "cold",
+      "job": "fframes__neon-triangle__default"
+    },
+    {
+      "phase": "cold",
+      "job": "supermotion__svg-in-3d__default"
+    },
+    {
+      "phase": "cold",
+      "job": "fframes__svg-in-3d__default"
+    },
+    {
+      "phase": "cold",
+      "job": "supermotion__arm__tuned"
+    },
+    {
+      "phase": "cold",
+      "job": "hyperframes__arm__tuned"
+    },
+    {
+      "phase": "cold",
+      "job": "hyperframes__neon-triangle__default"
+    },
+    {
+      "phase": "cold",
+      "job": "fframes__arm__default"
+    },
+    {
+      "phase": "cold",
+      "job": "fframes__neon-triangle__tuned"
+    },
+    {
+      "phase": "cold",
+      "job": "supermotion__neon-triangle__default"
+    },
+    {
+      "phase": "run1",
+      "job": "hyperframes__neon-triangle__tuned"
+    },
+    {
+      "phase": "run1",
+      "job": "supermotion__svg-in-3d__tuned"
+    },
+    {
+      "phase": "run1",
+      "job": "hyperframes__arm__tuned"
+    },
+    {
+      "phase": "run1",
+      "job": "fframes__neon-triangle__tuned"
+    },
+    {
+      "phase": "run1",
+      "job": "supermotion__neon-triangle__tuned"
+    },
+    {
+      "phase": "run1",
+      "job": "fframes__neon-triangle__default"
+    },
+    {
+      "phase": "run1",
+      "job": "remotion__svg-in-3d__default"
+    },
+    {
+      "phase": "run1",
+      "job": "remotion__svg-in-3d__tuned"
+    },
+    {
+      "phase": "run1",
+      "job": "supermotion__arm__tuned"
+    },
+    {
+      "phase": "run1",
+      "job": "hyperframes__svg-in-3d__tuned"
+    },
+    {
+      "phase": "run1",
+      "job": "remotion__neon-triangle__tuned"
+    },
+    {
+      "phase": "run1",
+      "job": "remotion__neon-triangle__default"
+    },
+    {
+      "phase": "run1",
+      "job": "fframes__arm__tuned"
+    },
+    {
+      "phase": "run1",
+      "job": "supermotion__neon-triangle__default"
+    },
+    {
+      "phase": "run1",
+      "job": "remotion__arm__default"
+    },
+    {
+      "phase": "run1",
+      "job": "hyperframes__arm__default"
+    },
+    {
+      "phase": "run1",
+      "job": "fframes__svg-in-3d__default"
+    },
+    {
+      "phase": "run1",
+      "job": "supermotion__svg-in-3d__default"
+    },
+    {
+      "phase": "run1",
+      "job": "hyperframes__svg-in-3d__default"
+    },
+    {
+      "phase": "run1",
+      "job": "remotion__arm__tuned"
+    },
+    {
+      "phase": "run1",
+      "job": "fframes__svg-in-3d__tuned"
+    },
+    {
+      "phase": "run1",
+      "job": "fframes__arm__default"
+    },
+    {
+      "phase": "run1",
+      "job": "hyperframes__neon-triangle__default"
+    },
+    {
+      "phase": "run1",
+      "job": "supermotion__arm__default"
+    },
+    {
+      "phase": "run2",
+      "job": "fframes__arm__default"
+    },
+    {
+      "phase": "run2",
+      "job": "supermotion__arm__default"
+    },
+    {
+      "phase": "run2",
+      "job": "fframes__svg-in-3d__tuned"
+    },
+    {
+      "phase": "run2",
+      "job": "hyperframes__neon-triangle__default"
+    },
+    {
+      "phase": "run2",
+      "job": "hyperframes__arm__tuned"
+    },
+    {
+      "phase": "run2",
+      "job": "supermotion__neon-triangle__default"
+    },
+    {
+      "phase": "run2",
+      "job": "remotion__svg-in-3d__default"
+    },
+    {
+      "phase": "run2",
+      "job": "supermotion__neon-triangle__tuned"
+    },
+    {
+      "phase": "run2",
+      "job": "remotion__neon-triangle__default"
+    },
+    {
+      "phase": "run2",
+      "job": "remotion__arm__tuned"
+    },
+    {
+      "phase": "run2",
+      "job": "remotion__neon-triangle__tuned"
+    },
+    {
+      "phase": "run2",
+      "job": "fframes__svg-in-3d__default"
+    },
+    {
+      "phase": "run2",
+      "job": "supermotion__svg-in-3d__tuned"
+    },
+    {
+      "phase": "run2",
+      "job": "fframes__neon-triangle__tuned"
+    },
+    {
+      "phase": "run2",
+      "job": "hyperframes__svg-in-3d__default"
+    },
+    {
+      "phase": "run2",
+      "job": "fframes__arm__tuned"
+    },
+    {
+      "phase": "run2",
+      "job": "supermotion__svg-in-3d__default"
+    },
+    {
+      "phase": "run2",
+      "job": "hyperframes__arm__default"
+    },
+    {
+      "phase": "run2",
+      "job": "hyperframes__svg-in-3d__tuned"
+    },
+    {
+      "phase": "run2",
+      "job": "supermotion__arm__tuned"
+    },
+    {
+      "phase": "run2",
+      "job": "hyperframes__neon-triangle__tuned"
+    },
+    {
+      "phase": "run2",
+      "job": "remotion__svg-in-3d__tuned"
+    },
+    {
+      "phase": "run2",
+      "job": "fframes__neon-triangle__default"
+    },
+    {
+      "phase": "run2",
+      "job": "remotion__arm__default"
+    },
+    {
+      "phase": "run3",
+      "job": "remotion__arm__default"
+    },
+    {
+      "phase": "run3",
+      "job": "hyperframes__svg-in-3d__tuned"
+    },
+    {
+      "phase": "run3",
+      "job": "remotion__arm__tuned"
+    },
+    {
+      "phase": "run3",
+      "job": "hyperframes__neon-triangle__tuned"
+    },
+    {
+      "phase": "run3",
+      "job": "supermotion__arm__tuned"
+    },
+    {
+      "phase": "run3",
+      "job": "remotion__neon-triangle__default"
+    },
+    {
+      "phase": "run3",
+      "job": "fframes__arm__tuned"
+    },
+    {
+      "phase": "run3",
+      "job": "fframes__arm__default"
+    },
+    {
+      "phase": "run3",
+      "job": "remotion__neon-triangle__tuned"
+    },
+    {
+      "phase": "run3",
+      "job": "fframes__neon-triangle__tuned"
+    },
+    {
+      "phase": "run3",
+      "job": "supermotion__svg-in-3d__default"
+    },
+    {
+      "phase": "run3",
+      "job": "hyperframes__svg-in-3d__default"
+    },
+    {
+      "phase": "run3",
+      "job": "fframes__svg-in-3d__default"
+    },
+    {
+      "phase": "run3",
+      "job": "supermotion__svg-in-3d__tuned"
+    },
+    {
+      "phase": "run3",
+      "job": "remotion__svg-in-3d__default"
+    },
+    {
+      "phase": "run3",
+      "job": "supermotion__arm__default"
+    },
+    {
+      "phase": "run3",
+      "job": "hyperframes__arm__tuned"
+    },
+    {
+      "phase": "run3",
+      "job": "remotion__svg-in-3d__tuned"
+    },
+    {
+      "phase": "run3",
+      "job": "fframes__svg-in-3d__tuned"
+    },
+    {
+      "phase": "run3",
+      "job": "fframes__neon-triangle__default"
+    },
+    {
+      "phase": "run3",
+      "job": "supermotion__neon-triangle__default"
+    },
+    {
+      "phase": "run3",
+      "job": "hyperframes__neon-triangle__default"
+    },
+    {
+      "phase": "run3",
+      "job": "supermotion__neon-triangle__tuned"
+    },
+    {
+      "phase": "run3",
+      "job": "hyperframes__arm__default"
+    }
+  ],
+  "order_note": "every job runs once per phase; the order inside each phase is shuffled from the seed and fixed in this file",
+  "sweep": {
+    "hyperframes": {
+      "status": "ok",
+      "ignored": false,
+      "winner": {
+        "name": "workers-4",
+        "env": {
+          "HYPERFRAMES_WORKERS": "4"
+        },
+        "total_s": 105.7284,
+        "tied_with": []
+      },
+      "sweep_json_sha256": "2513675fae1b4931e9d82b5e02729894be5601242e85c56b5eb3ca6be85fa876",
+      "file": "results/c84544c9ddb2-2026-12-31-1524/benchmark/sweep/hyperframes.json"
+    },
+    "remotion": {
+      "status": "ok",
+      "ignored": false,
+      "winner": {
+        "name": "tabs-4",
+        "env": {
+          "REMOTION_CONCURRENCY": "4"
+        },
+        "total_s": 107.0337,
+        "tied_with": []
+      },
+      "sweep_json_sha256": "d9d849bfc598aa8cd6185a480a8fd91c6a8650c955e0a14b091e51486b35f1f4",
+      "file": "results/c84544c9ddb2-2026-12-31-1524/benchmark/sweep/remotion.json"
+    },
+    "supermotion": {
+      "status": "ok",
+      "ignored": false,
+      "winner": {
+        "name": "gpu-painters-12",
+        "env": {
+          "SUPERMOTION_RENDERER": "gpu",
+          "SUPERMOTION_CONCURRENCY": "12"
+        },
+        "total_s": 151.4035,
+        "tied_with": []
+      },
+      "sweep_json_sha256": "2ed5bd60de6b559c35b5d81d7b9efbd23d85edebbdc4d81cf62bf910135f3228",
+      "file": "results/c84544c9ddb2-2026-12-31-1524/benchmark/sweep/supermotion.json"
+    }
+  },
+  "sweep_note": "tuned runs get the env of the winning sweep entry; see sweep/<tool>.json for every entry",
+  "metric_protocol": "a line 'harness-metric: <name>=<seconds>' in the render log is recorded per run; compile_s fills the compile column",
+  "resume_events": []
+}

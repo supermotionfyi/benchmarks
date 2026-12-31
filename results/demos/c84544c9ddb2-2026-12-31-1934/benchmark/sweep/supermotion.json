@@ -1,0 +1,256 @@
+{
+  "tool": "supermotion",
+  "status": "ok",
+  "sweep_json": "tools/supermotion/sweep.json",
+  "sweep_json_sha256": "2ed5bd60de6b559c35b5d81d7b9efbd23d85edebbdc4d81cf62bf910135f3228",
+  "seed": 42,
+  "repeats": 1,
+  "track": "tuned",
+  "scenes": [
+    "arm",
+    "svg-in-3d",
+    "neon-triangle"
+  ],
+  "order": [
+    {
+      "entry": "gpu-painters-8",
+      "scene": "neon-triangle",
+      "repeat": 1,
+      "id": "gpu-painters-8__neon-triangle__r1"
+    },
+    {
+      "entry": "gpu-painters-default",
+      "scene": "svg-in-3d",
+      "repeat": 1,
+      "id": "gpu-painters-default__svg-in-3d__r1"
+    },
+    {
+      "entry": "gpu-painters-12",
+      "scene": "neon-triangle",
+      "repeat": 1,
+      "id": "gpu-painters-12__neon-triangle__r1"
+    },
+    {
+      "entry": "gpu-painters-8",
+      "scene": "arm",
+      "repeat": 1,
+      "id": "gpu-painters-8__arm__r1"
+    },
+    {
+      "entry": "gpu-painters-default",
+      "scene": "arm",
+      "repeat": 1,
+      "id": "gpu-painters-default__arm__r1"
+    },
+    {
+      "entry": "gpu-painters-12",
+      "scene": "svg-in-3d",
+      "repeat": 1,
+      "id": "gpu-painters-12__svg-in-3d__r1"
+    },
+    {
+      "entry": "gpu-painters-default",
+      "scene": "neon-triangle",
+      "repeat": 1,
+      "id": "gpu-painters-default__neon-triangle__r1"
+    },
+    {
+      "entry": "gpu-painters-12",
+      "scene": "arm",
+      "repeat": 1,
+      "id": "gpu-painters-12__arm__r1"
+    },
+    {
+      "entry": "gpu-painters-8",
+      "scene": "svg-in-3d",
+      "repeat": 1,
+      "id": "gpu-painters-8__svg-in-3d__r1"
+    }
+  ],
+  "runs": {
+    "gpu-painters-8__neon-triangle__r1": {
+      "status": "ok",
+      "wall_s": 6.653,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1934/benchmark/logs/supermotion__sweep__gpu-painters-8__neon-triangle__r1.render.log"
+    },
+    "gpu-painters-default__svg-in-3d__r1": {
+      "status": "ok",
+      "wall_s": 5.2586,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1934/benchmark/logs/supermotion__sweep__gpu-painters-default__svg-in-3d__r1.render.log"
+    },
+    "gpu-painters-12__neon-triangle__r1": {
+      "status": "ok",
+      "wall_s": 6.8725,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1934/benchmark/logs/supermotion__sweep__gpu-painters-12__neon-triangle__r1.render.log"
+    },
+    "gpu-painters-8__arm__r1": {
+      "status": "ok",
+      "wall_s": 57.0703,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1934/benchmark/logs/supermotion__sweep__gpu-painters-8__arm__r1.render.log"
+    },
+    "gpu-painters-default__arm__r1": {
+      "status": "ok",
+      "wall_s": 58.0463,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1934/benchmark/logs/supermotion__sweep__gpu-painters-default__arm__r1.render.log"
+    },
+    "gpu-painters-12__svg-in-3d__r1": {
+      "status": "ok",
+      "wall_s": 5.5212,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1934/benchmark/logs/supermotion__sweep__gpu-painters-12__svg-in-3d__r1.render.log"
+    },
+    "gpu-painters-default__neon-triangle__r1": {
+      "status": "ok",
+      "wall_s": 6.9566,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1934/benchmark/logs/supermotion__sweep__gpu-painters-default__neon-triangle__r1.render.log"
+    },
+    "gpu-painters-12__arm__r1": {
+      "status": "ok",
+      "wall_s": 57.1405,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1934/benchmark/logs/supermotion__sweep__gpu-painters-12__arm__r1.render.log"
+    },
+    "gpu-painters-8__svg-in-3d__r1": {
+      "status": "ok",
+      "wall_s": 5.5136,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1934/benchmark/logs/supermotion__sweep__gpu-painters-8__svg-in-3d__r1.render.log"
+    }
+  },
+  "entries": [
+    {
+      "name": "gpu-painters-default",
+      "env": {
+        "SUPERMOTION_RENDERER": "gpu"
+      },
+      "note": null,
+      "scenes": {
+        "arm": {
+          "median_s": 58.0463,
+          "walls_s": [
+            58.0463
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "svg-in-3d": {
+          "median_s": 5.2586,
+          "walls_s": [
+            5.2586
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "neon-triangle": {
+          "median_s": 6.9566,
+          "walls_s": [
+            6.9566
+          ],
+          "statuses": [
+            "ok"
+          ]
+        }
+      },
+      "total_s": 70.2615,
+      "valid": true
+    },
+    {
+      "name": "gpu-painters-8",
+      "env": {
+        "SUPERMOTION_RENDERER": "gpu",
+        "SUPERMOTION_CONCURRENCY": "8"
+      },
+      "note": null,
+      "scenes": {
+        "arm": {
+          "median_s": 57.0703,
+          "walls_s": [
+            57.0703
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "svg-in-3d": {
+          "median_s": 5.5136,
+          "walls_s": [
+            5.5136
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "neon-triangle": {
+          "median_s": 6.653,
+          "walls_s": [
+            6.653
+          ],
+          "statuses": [
+            "ok"
+          ]
+        }
+      },
+      "total_s": 69.2369,
+      "valid": true
+    },
+    {
+      "name": "gpu-painters-12",
+      "env": {
+        "SUPERMOTION_RENDERER": "gpu",
+        "SUPERMOTION_CONCURRENCY": "12"
+      },
+      "note": null,
+      "scenes": {
+        "arm": {
+          "median_s": 57.1405,
+          "walls_s": [
+            57.1405
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "svg-in-3d": {
+          "median_s": 5.5212,
+          "walls_s": [
+            5.5212
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "neon-triangle": {
+          "median_s": 6.8725,
+          "walls_s": [
+            6.8725
+          ],
+          "statuses": [
+            "ok"
+          ]
+        }
+      },
+      "total_s": 69.5342,
+      "valid": true
+    }
+  ],
+  "winner": {
+    "name": "gpu-painters-8",
+    "env": {
+      "SUPERMOTION_RENDERER": "gpu",
+      "SUPERMOTION_CONCURRENCY": "8"
+    },
+    "total_s": 69.2369,
+    "tied_with": []
+  },
+  "final": true,
+  "finished": "2026-12-31T19:38:24.279+00:00",
+  "note": "each entry renders every sweep scene twice after clean.sh with the entry's env on the tuned command; total_s is the sum of per-scene medians; the entry with the lowest total_s that produced a valid file every time wins"
+}

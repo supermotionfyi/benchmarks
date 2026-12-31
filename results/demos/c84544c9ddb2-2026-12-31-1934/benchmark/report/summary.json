@@ -1,0 +1,204 @@
+{
+  "sessions": [
+    "benchmark"
+  ],
+  "jobs": [
+    {
+      "session": "benchmark",
+      "job": "supermotion__arm__default",
+      "cold_wall_s": 56.3024,
+      "wall": {
+        "median": 55.7482,
+        "min": 55.6603,
+        "max": 57.5431,
+        "n": 3
+      },
+      "cpu": {
+        "median": 455.806,
+        "min": 454.8321,
+        "max": 461.0062,
+        "n": 3
+      },
+      "compile": {
+        "median": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      },
+      "memory_main": "pss",
+      "pss_mib": 2183.896484375,
+      "rss_mib": 2191.08203125,
+      "ok": 3,
+      "failed": 0,
+      "deviations": 0
+    },
+    {
+      "session": "benchmark",
+      "job": "supermotion__arm__tuned",
+      "cold_wall_s": 58.1413,
+      "wall": {
+        "median": 58.0384,
+        "min": 56.8332,
+        "max": 58.3163,
+        "n": 3
+      },
+      "cpu": {
+        "median": 458.3779,
+        "min": 457.4361,
+        "max": 467.0133,
+        "n": 3
+      },
+      "compile": {
+        "median": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      },
+      "memory_main": "pss",
+      "pss_mib": 2399.2958984375,
+      "rss_mib": 2406.19140625,
+      "ok": 3,
+      "failed": 0,
+      "deviations": 0
+    },
+    {
+      "session": "benchmark",
+      "job": "supermotion__neon-triangle__default",
+      "cold_wall_s": 6.5248,
+      "wall": {
+        "median": 6.4807,
+        "min": 6.4118,
+        "max": 6.5239,
+        "n": 3
+      },
+      "cpu": {
+        "median": 39.1635,
+        "min": 38.7091,
+        "max": 39.5878,
+        "n": 3
+      },
+      "compile": {
+        "median": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      },
+      "memory_main": "pss",
+      "pss_mib": 1505.62109375,
+      "rss_mib": 1512.51953125,
+      "ok": 3,
+      "failed": 0,
+      "deviations": 0
+    },
+    {
+      "session": "benchmark",
+      "job": "supermotion__neon-triangle__tuned",
+      "cold_wall_s": 6.7091,
+      "wall": {
+        "median": 6.721,
+        "min": 6.542,
+        "max": 6.7359,
+        "n": 3
+      },
+      "cpu": {
+        "median": 39.727,
+        "min": 39.3991,
+        "max": 40.1525,
+        "n": 3
+      },
+      "compile": {
+        "median": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      },
+      "memory_main": "pss",
+      "pss_mib": 1655.3984375,
+      "rss_mib": 1670.95703125,
+      "ok": 3,
+      "failed": 0,
+      "deviations": 0
+    },
+    {
+      "session": "benchmark",
+      "job": "supermotion__svg-in-3d__default",
+      "cold_wall_s": 5.4364,
+      "wall": {
+        "median": 5.1418,
+        "min": 5.093,
+        "max": 5.4852,
+        "n": 3
+      },
+      "cpu": {
+        "median": 28.583,
+        "min": 28.5405,
+        "max": 29.4873,
+        "n": 3
+      },
+      "compile": {
+        "median": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      },
+      "memory_main": "pss",
+      "pss_mib": 1588.5546875,
+      "rss_mib": 1595.17578125,
+      "ok": 3,
+      "failed": 0,
+      "deviations": 0
+    },
+    {
+      "session": "benchmark",
+      "job": "supermotion__svg-in-3d__tuned",
+      "cold_wall_s": 5.6156,
+      "wall": {
+        "median": 5.4817,
+        "min": 5.2906,
+        "max": 5.5703,
+        "n": 3
+      },
+      "cpu": {
+        "median": 29.385,
+        "min": 29.163,
+        "max": 29.8241,
+        "n": 3
+      },
+      "compile": {
+        "median": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      },
+      "memory_main": "pss",
+      "pss_mib": 1732.353515625,
+      "rss_mib": 1739.6875,
+      "ok": 3,
+      "failed": 0,
+      "deviations": 0
+    }
+  ],
+  "charts": [
+    "wall__arm__default.svg",
+    "memory__arm__default.svg",
+    "cpu__arm__default.svg",
+    "wall__neon-triangle__default.svg",
+    "memory__neon-triangle__default.svg",
+    "cpu__neon-triangle__default.svg",
+    "wall__svg-in-3d__default.svg",
+    "memory__svg-in-3d__default.svg",
+    "cpu__svg-in-3d__default.svg",
+    "total__default.svg",
+    "wall__arm__tuned.svg",
+    "memory__arm__tuned.svg",
+    "cpu__arm__tuned.svg",
+    "wall__neon-triangle__tuned.svg",
+    "memory__neon-triangle__tuned.svg",
+    "cpu__neon-triangle__tuned.svg",
+    "wall__svg-in-3d__tuned.svg",
+    "memory__svg-in-3d__tuned.svg",
+    "cpu__svg-in-3d__tuned.svg",
+    "total__tuned.svg",
+    "sweep__supermotion.svg"
+  ]
+}
