@@ -6,7 +6,7 @@ Committed before the first result. Any later change is listed at the bottom with
 How long does each tool take to turn the same picture into the same kind of file on the same machine, and what does it cost in memory?
 
 ## Scenes
-All 1920x1080, 30 fps. Exact values are in `scenes/*.md`. Each tool implements them the way its own documentation recommends.
+All 1920x1080, 30 fps. Exact values are in `scenes/*.md`. Each tool implements them the way its own documentation recommends, but the scene file decides the picture.
 
 | Scene | Frames | What it tests |
 |---|---:|---|
@@ -20,17 +20,17 @@ All 1920x1080, 30 fps. Exact values are in `scenes/*.md`. Each tool implements t
 - **default**: the documented render command, with only the size, codec and output path set.
 - **tuned**: the fastest documented settings we can find for that tool on this machine, including GPU and worker count. Each tool's maintainers would recognise the command.
 
-Both must produce H.264 High, yuv420p, 1920x1080, 30 fps, AAC audio where the scene has it. Software x264 at CRF 18, preset medium, wherever the tool can set it. If a tool cannot, the table says what it used. A second tuned run may use any encoder, and is reported apart.
+Both tracks must produce H.264 High, yuv420p, 1920x1080, 30 fps, AAC audio where the scene has it. Software x264 at CRF 18, preset medium, wherever the tool can set it. This holds for the tuned track too: tuning may change how frames are made, not the encoder settings. If a tool cannot set them, the table says what it used. A second tuned run may use any encoder, and is reported apart.
 
 ## What counts as the same picture
-Every output is compared with the other tools at 10 fixed frames, by SSIM and by eye. Text rasterisation differs, so this is a check for missing or simplified work, not a score. A scene that does not match is fixed or marked invalid, never timed quietly.
+Every output is compared with the other tools at 10 frames, `round(k * (frames - 1) / 9)` for k 0 to 9, by SSIM and by eye. Any pair below 0.95 SSIM is looked into and the reason published. Text rasterisation differs, so this is a check for missing or simplified work, not a score. A scene that does not match is fixed or marked invalid, never timed quietly.
 
 ## Measuring
 - One machine, one job at a time, nothing else running. Machine, driver and all versions are recorded.
 - Wall time of the whole command, from launch to closed file. Includes start-up and bundling.
 - First run is reported as cold. Then 5 measured runs, order shuffled between tools with a recorded seed. Median, minimum and maximum are published.
-- Caches a tool keeps between runs are cleared before every measured run. Installed packages, browsers and compiled binaries stay. FFrames compiles the video into a program, so its compile time is reported in its own column.
-- Peak memory is the sum over the whole process tree, sampled every 50 ms.
+- Caches a tool keeps between runs are cleared before every measured run. Installed packages, browsers and compiled binaries stay. FFrames compiles the video into a program, so its compile time is reported in its own column, next to totals with and without it. What each `clean.sh` deletes is listed in the results.
+- Peak memory is the sum over the whole process tree, sampled every 50 ms. The main figure is proportional set size (PSS), which splits shared pages between processes, so browser-based tools are not charged twice. Plain resident size is published too.
 - Every file is checked with ffprobe: frame count, size, pixel format, duration, audio.
 - Failures, crashes and unsupported scenes are published as such.
 
@@ -38,4 +38,4 @@ Every output is compared with the other tools at 10 fixed frames, by SSIM and by
 Super Motion's own project wrote this. To offset that, each other tool is set up by someone told to make that tool win, and corrections are welcome.
 
 ## Changes
-None yet.
+- 2026-12-31, before any timed run: a review of the scene files found wording two people could read differently (gradient direction, radians, text position, draw order, a jump in the effects gradient). Each was given one meaning in `scenes/`. The comparison frames and SSIM limit, the encoder rule for the tuned track, the FFrames totals and the PSS memory figure were also made explicit.
