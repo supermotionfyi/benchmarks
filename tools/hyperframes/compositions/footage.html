@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "InterScene";
+        src: url("assets/fonts/Inter-Regular.ttf");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "InterScene";
+        src: url("assets/fonts/Inter-Bold.ttf");
+        font-weight: 700;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      #footage {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+        font-family: "InterScene";
+        font-kerning: normal;
+        letter-spacing: 0;
+      }
+      #main {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      #pip {
+        position: absolute;
+        left: 1392px;
+        top: 762px;
+        width: 480px;
+        height: 270px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      }
+      #pip video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 20px;
+      }
+      #pip-border {
+        position: absolute;
+        inset: 0;
+        border-radius: 20px;
+        box-shadow: inset 0 0 0 4px #ffffff;
+        pointer-events: none;
+      }
+      #lower {
+        position: absolute;
+        left: 0;
+        top: 886px;
+        width: 760px;
+        height: 130px;
+        border-radius: 16px;
+        background: rgba(11, 16, 32, 0.85);
+        transform: translateX(-800px);
+      }
+      .line {
+        position: absolute;
+        white-space: nowrap;
+        line-height: normal;
+      }
+      #lower-title {
+        left: 32px;
+        font-size: 48px;
+        font-weight: 700;
+        color: #f8fafc;
+      }
+      #lower-frame {
+        left: 32px;
+        font-size: 30px;
+        font-weight: 400;
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="footage"
+      data-composition-id="footage"
+      data-start="0"
+      data-duration="10"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <video
+        id="main"
+        class="clip"
+        src="assets/clip.mp4"
+        muted
+        playsinline
+        data-start="0"
+        data-duration="10"
+        data-track-index="0"
+      ></video>
+      <div id="pip">
+        <video
+          id="pip-a"
+          class="clip"
+          src="assets/clip.mp4"
+          muted
+          playsinline
+          data-start="0"
+          data-duration="8"
+          data-media-start="2"
+          data-hf-media-start-basis="local"
+          data-track-index="1"
+        ></video>
+        <video
+          id="pip-b"
+          class="clip"
+          src="assets/clip.mp4"
+          muted
+          playsinline
+          data-start="8"
+          data-duration="2"
+          data-media-start="0"
+          data-hf-media-start-basis="local"
+          data-track-index="1"
+        ></video>
+        <div id="pip-border"></div>
+      </div>
+      <div id="lower">
+        <div id="lower-title" class="line">Picture in picture</div>
+        <div id="lower-frame" class="line">frame 000</div>
+      </div>
+    </div>
+    <script src="scene.js"></script>
+    <script>
+      const lower = document.getElementById("lower");
+      const lowerFrame = document.getElementById("lower-frame");
+      setBaseline(document.getElementById("lower-title"), 60, "700 48px InterScene");
+      setBaseline(lowerFrame, 104, "400 30px InterScene");
+
+      function renderAt(t) {
+        const f = frameOf(t);
+        lower.style.transform = `translateX(${-800 + 864 * ease((f - 15) / 24)}px)`;
+        lowerFrame.textContent = `frame ${String(f).padStart(3, "0")}`;
+      }
+
+      driveFrames("footage", renderAt);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "InterScene";
+        src: url("assets/fonts/Inter-SemiBold.ttf");
+        font-weight: 600;
+      }
+      @font-face {
+        font-family: "InterScene";
+        src: url("assets/fonts/Inter-Bold.ttf");
+        font-weight: 700;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      #long {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: linear-gradient(160deg, #0b1020, #312e81);
+        font-family: "InterScene";
+        font-kerning: normal;
+        letter-spacing: 0;
+      }
+      .bar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 44px;
+        height: 60px;
+        border-radius: 8px;
+      }
+      .line {
+        position: absolute;
+        white-space: nowrap;
+        line-height: normal;
+      }
+      #caption {
+        left: 0;
+        width: 1920px;
+        text-align: center;
+        font-size: 64px;
+        font-weight: 700;
+        color: #94a3b8;
+      }
+      #caption .current {
+        color: #ffd23f;
+      }
+      #clock {
+        left: 0;
+        width: 1856px;
+        text-align: right;
+        font-size: 36px;
+        font-weight: 600;
+        color: #f8fafc;
+      }
+      #progress {
+        position: absolute;
+        left: 0;
+        top: 1072px;
+        height: 8px;
+        width: 0;
+        background: #ffd23f;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="long"
+      data-composition-id="long"
+      data-start="0"
+      data-duration="60"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <div class="bar" style="left: 96px"></div>
+      <div class="bar" style="left: 169px"></div>
+      <div class="bar" style="left: 242px"></div>
+      <div class="bar" style="left: 315px"></div>
+      <div class="bar" style="left: 388px"></div>
+      <div class="bar" style="left: 461px"></div>
+      <div class="bar" style="left: 534px"></div>
+      <div class="bar" style="left: 607px"></div>
+      <div class="bar" style="left: 680px"></div>
+      <div class="bar" style="left: 753px"></div>
+      <div class="bar" style="left: 826px"></div>
+      <div class="bar" style="left: 899px"></div>
+      <div class="bar" style="left: 972px"></div>
+      <div class="bar" style="left: 1045px"></div>
+      <div class="bar" style="left: 1118px"></div>
+      <div class="bar" style="left: 1191px"></div>
+      <div class="bar" style="left: 1264px"></div>
+      <div class="bar" style="left: 1337px"></div>
+      <div class="bar" style="left: 1410px"></div>
+      <div class="bar" style="left: 1483px"></div>
+      <div class="bar" style="left: 1556px"></div>
+      <div class="bar" style="left: 1629px"></div>
+      <div class="bar" style="left: 1702px"></div>
+      <div class="bar" style="left: 1775px"></div>
+      <div id="caption" class="line"></div>
+      <div id="clock" class="line">00:00</div>
+      <div id="progress"></div>
+      <audio
+        id="tone"
+        src="assets/tone.wav"
+        data-start="0"
+        data-duration="60"
+        data-track-index="1"
+        data-volume="1"
+      ></audio>
+    </div>
+    <script src="scene.js"></script>
+    <script>
+      const bars = [...document.querySelectorAll(".bar")];
+      const caption = document.getElementById("caption");
+      const clock = document.getElementById("clock");
+      const progress = document.getElementById("progress");
+      const captionFont = "700 64px InterScene";
+      const clockFont = "600 36px InterScene";
+      let captions = [];
+      let shownCaption = null;
+      let shownWord = -1;
+
+      bars.forEach((bar, i) => {
+        bar.style.background = mix("#7C3AED", "#38BDF8", i / 23);
+      });
+      setBaseline(caption, 920, captionFont);
+      setBaseline(clock, 92, clockFont);
+
+      function loadCaptions() {
+        return fetch("assets/captions.json")
+          .then((response) => response.json())
+          .then((entries) => {
+            captions = entries;
+          });
+      }
+
+      function showCaption(entry, current) {
+        caption.replaceChildren();
+        entry.words.forEach((word, index) => {
+          if (index > 0) caption.append(" ");
+          const span = document.createElement("span");
+          span.textContent = word;
+          span.className = index === current ? "current" : "";
+          caption.append(span);
+        });
+        shownCaption = entry;
+        shownWord = current;
+      }
+
+      function renderAt(t) {
+        const f = frameOf(t);
+        bars.forEach((bar, i) => {
+          const height = 60 + 200 * (0.5 + 0.5 * Math.sin(f / 9 + i * 0.6)) * (0.5 + 0.5 * Math.sin(f / 47 + i));
+          bar.style.height = `${height}px`;
+          bar.style.transform = `translateY(${760 - height}px)`;
+        });
+        const entry = captions.find((c) => c.from <= f && f < c.to) ?? null;
+        const current = entry ? Math.floor(((f - entry.from) / (entry.to - entry.from)) * entry.words.length) : -1;
+        if (entry !== shownCaption || current !== shownWord) {
+          if (entry) showCaption(entry, current);
+          else caption.replaceChildren();
+          shownCaption = entry;
+          shownWord = current;
+        }
+        const seconds = Math.floor(f / 30);
+        clock.textContent = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+        progress.style.width = `${(1920 * f) / 1799}px`;
+      }
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      const captionsReady = loadCaptions();
+      window.__hf.buildReady.captions = captionsReady;
+      driveFrames("long", renderAt, captionsReady);
+    </script>
+  </body>
+</html>

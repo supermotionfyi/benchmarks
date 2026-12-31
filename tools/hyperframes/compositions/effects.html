@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "InterScene";
+        src: url("assets/fonts/Inter-Bold.ttf");
+        font-weight: 700;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      #effects {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #05060a;
+        font-family: "InterScene";
+        font-kerning: normal;
+        letter-spacing: 0;
+      }
+      .orb {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 520px;
+        height: 520px;
+        border-radius: 50%;
+        opacity: 0.7;
+        mix-blend-mode: screen;
+        filter: blur(120px);
+      }
+      #glass {
+        position: absolute;
+        left: 410px;
+        top: 310px;
+        width: 1100px;
+        height: 460px;
+        border-radius: 40px;
+        backdrop-filter: blur(48px);
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+      }
+      #word {
+        position: absolute;
+        left: 0;
+        width: 1920px;
+        white-space: nowrap;
+        text-align: center;
+        line-height: normal;
+        font-size: 220px;
+        font-weight: 700;
+        color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+        background-image: linear-gradient(90deg, #ffffff 0%, #a78bfa 33%, #38bdf8 66%, #ffffff 100%);
+        background-size: 2200px 100%;
+        background-repeat: repeat;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="effects"
+      data-composition-id="effects"
+      data-start="0"
+      data-duration="5"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <div class="orb" style="background: #7C3AED"></div>
+      <div class="orb" style="background: #38BDF8"></div>
+      <div class="orb" style="background: #F472B6"></div>
+      <div class="orb" style="background: #FFD23F"></div>
+      <div class="orb" style="background: #22C55E"></div>
+      <div class="orb" style="background: #F97316"></div>
+      <div class="orb" style="background: #6366F1"></div>
+      <div class="orb" style="background: #14B8A6"></div>
+      <div id="glass"></div>
+      <div id="word">Effects</div>
+    </div>
+    <script src="scene.js"></script>
+    <script>
+      const orbs = [...document.querySelectorAll(".orb")];
+      const word = document.getElementById("word");
+      setBaseline(word, 620, "700 220px InterScene");
+
+      function renderAt(t) {
+        const f = frameOf(t);
+        orbs.forEach((orb, i) => {
+          const cx = 960 + 620 * Math.cos(f / 40 + i * 0.785);
+          const cy = 540 + 300 * Math.sin(f / 31 + i * 0.785);
+          orb.style.transform = `translate(${cx - 260}px, ${cy - 260}px)`;
+        });
+        word.style.backgroundPosition = `${-((f * 8) % 2200)}px 0`;
+      }
+
+      driveFrames("effects", renderAt);
+    </script>
+  </body>
+</html>

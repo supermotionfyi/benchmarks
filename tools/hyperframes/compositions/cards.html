@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "InterScene";
+        src: url("assets/fonts/Inter-Bold.ttf");
+        font-weight: 700;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      #cards {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #040711, #1e1b4b);
+        font-family: "InterScene";
+        font-kerning: normal;
+        letter-spacing: 0;
+      }
+      .card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 160px;
+        height: 140px;
+        border-radius: 18px;
+        background: #0f172a;
+        box-shadow:
+          inset 0 0 0 1px #334155,
+          0 14px 28px rgba(0, 0, 0, 0.5);
+        opacity: 0;
+      }
+      .dot {
+        position: absolute;
+        left: 16px;
+        top: 16px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+      }
+      .num {
+        position: absolute;
+        left: 16px;
+        font-size: 34px;
+        font-weight: 700;
+        line-height: normal;
+        white-space: nowrap;
+        color: #f8fafc;
+      }
+      .track {
+        position: absolute;
+        left: 16px;
+        top: 112px;
+        width: 128px;
+        height: 6px;
+        border-radius: 3px;
+        background: #1e293b;
+        overflow: hidden;
+      }
+      .fill {
+        height: 100%;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="cards"
+      data-composition-id="cards"
+      data-start="0"
+      data-duration="5"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    ></div>
+    <script src="scene.js"></script>
+    <script>
+      const root = document.getElementById("cards");
+      const numberFont = "700 34px InterScene";
+      const cards = [];
+
+      for (let i = 0; i < 60; i++) {
+        const card = document.createElement("div");
+        card.className = "card";
+        const dot = document.createElement("div");
+        dot.className = "dot";
+        const num = document.createElement("div");
+        num.className = "num";
+        const track = document.createElement("div");
+        track.className = "track";
+        const fill = document.createElement("div");
+        fill.className = "fill";
+        track.append(fill);
+        card.append(dot, num, track);
+        root.append(card);
+        setBaseline(num, 84, numberFont);
+        cards.push({ card, dot, num, fill, column: i % 10, row: Math.floor(i / 10) });
+      }
+
+      function renderAt(t) {
+        const f = frameOf(t);
+        for (let i = 0; i < 60; i++) {
+          const { card, dot, num, fill, column, row } = cards[i];
+          const e = ease((f - i / 2) / 18);
+          const x = 120 + column * 186.7 - 80 + 6 * Math.cos((f + 3 * i) / 19);
+          const y = 110 + row * 172 - 70 + 10 * Math.sin((f + 5 * i) / 14) + 60 * (1 - e);
+          const rotation = 3.5 * Math.sin((f + 7 * i) / 20);
+          card.style.transform = `translate(${x}px, ${y}px) rotate(${rotation}deg)`;
+          card.style.opacity = e;
+          const colour = mix("#38BDF8", "#F472B6", 0.5 + 0.5 * Math.sin((f + 9 * i) / 15));
+          dot.style.background = colour;
+          fill.style.background = colour;
+          num.textContent = String(Math.floor(f * 2.4) + 17 * i);
+          fill.style.width = `${(128 * (25 + ((3 * f + 19 * i) % 75))) / 100}px`;
+        }
+      }
+
+      driveFrames("cards", renderAt);
+    </script>
+  </body>
+</html>

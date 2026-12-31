@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "InterScene";
+        src: url("assets/fonts/Inter-Regular.ttf");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "InterScene";
+        src: url("assets/fonts/Inter-SemiBold.ttf");
+        font-weight: 600;
+      }
+      @font-face {
+        font-family: "InterScene";
+        src: url("assets/fonts/Inter-Bold.ttf");
+        font-weight: 700;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0b1020;
+      }
+      #title {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0b1020;
+        font-family: "InterScene";
+        font-kerning: normal;
+        letter-spacing: 0;
+      }
+      #square {
+        position: absolute;
+        left: 850px;
+        top: 250px;
+        width: 220px;
+        height: 220px;
+        border-radius: 36px;
+        background: #7c3aed;
+      }
+      .line {
+        position: absolute;
+        left: 0;
+        width: 1920px;
+        white-space: nowrap;
+        text-align: center;
+        line-height: normal;
+        opacity: 0;
+      }
+      #hello {
+        font-size: 120px;
+        font-weight: 700;
+        color: #f8fafc;
+      }
+      #size {
+        font-size: 40px;
+        font-weight: 400;
+        color: #94a3b8;
+      }
+      #bar {
+        position: absolute;
+        left: 660px;
+        top: 800px;
+        width: 0;
+        height: 8px;
+        border-radius: 4px;
+        background: #38bdf8;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="title"
+      data-composition-id="title"
+      data-start="0"
+      data-duration="5"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <div id="square"></div>
+      <div id="hello" class="line">Hello from code</div>
+      <div id="size" class="line">1920 x 1080, 30 fps</div>
+      <div id="bar"></div>
+    </div>
+    <script src="scene.js"></script>
+    <script>
+      const square = document.getElementById("square");
+      const hello = document.getElementById("hello");
+      const size = document.getElementById("size");
+      const bar = document.getElementById("bar");
+      const helloFont = "700 120px InterScene";
+      const sizeFont = "400 40px InterScene";
+      let frame = 0;
+      setBaseline(hello, 660, helloFont, () => 40 * (1 - ease((frame - 6) / 20)));
+      setBaseline(size, 740, sizeFont);
+
+      function renderAt(t) {
+        frame = frameOf(t);
+        square.style.transform = `rotate(${frame * 1.2}deg) scale(${0.6 + 0.4 * ease(frame / 20)})`;
+        hello.style.opacity = clamp((frame - 6) / 14);
+        size.style.opacity = clamp((frame - 16) / 14);
+        bar.style.width = `${600 * clamp(frame / 149)}px`;
+      }
+
+      driveFrames("title", renderAt);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0b1020;
+      }
+      #index {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0b1020;
+        font-family: sans-serif;
+      }
+      #scenes {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 64px;
+        font-weight: 700;
+        color: #f8fafc;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="index"
+      data-composition-id="index"
+      data-start="0"
+      data-duration="1"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <div id="scenes" class="clip" data-start="0" data-duration="1">
+        compositions/title.html · cards.html · effects.html · footage.html · long.html
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["index"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
