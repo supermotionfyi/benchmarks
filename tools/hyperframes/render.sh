@@ -12,6 +12,10 @@ mkdir -p "$(dirname "$output")"
 output="$(cd "$(dirname "$output")" && pwd)/$(basename "$output")"
 
 cd "$(dirname "$0")"
+if [ ! -f assets/clip.mp4 ] || [ ! -d node_modules/hyperframes ]; then
+  echo "assets or node_modules are missing; run setup.sh first" >&2
+  exit 1
+fi
 export HYPERFRAMES_NO_TELEMETRY=1
 export HYPERFRAMES_NO_UPDATE_CHECK=1
 
