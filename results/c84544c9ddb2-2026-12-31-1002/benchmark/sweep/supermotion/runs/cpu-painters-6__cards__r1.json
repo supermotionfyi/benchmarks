@@ -1,0 +1,1168 @@
+{
+  "tool": "supermotion",
+  "entry": "cpu-painters-6",
+  "env": {
+    "SUPERMOTION_RENDERER": "cpu",
+    "SUPERMOTION_CONCURRENCY": "6"
+  },
+  "scene": "cards",
+  "track": "tuned",
+  "repeat": 1,
+  "status": "ok",
+  "final": true,
+  "started": "2026-12-31T10:57:10.731+00:00",
+  "clean": {
+    "returncode": 0,
+    "signal": null,
+    "error": null,
+    "wall_s": 0.2848,
+    "cpu_user_s": 0.0642,
+    "cpu_system_s": 0.2194,
+    "cpu_total_s": 0.2836,
+    "timed_out": false,
+    "timeout_s": 300,
+    "deleted": {
+      "deleted_files": 0,
+      "deleted_bytes": 0,
+      "deleted_by_top_level": {},
+      "deleted_examples": [],
+      "added_files": 0,
+      "added_bytes": 0,
+      "files_before": 24,
+      "files_after": 24
+    },
+    "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/supermotion__sweep__cpu-painters-6__cards__r1.clean.log",
+    "launch_note": null,
+    "missing": false
+  },
+  "render": {
+    "command": [
+      "<repo>/tools/supermotion/render.sh",
+      "cards",
+      "tuned",
+      "<repo>/results/c84544c9ddb2-2026-12-31-1002/benchmark/sweep/supermotion/outputs/cpu-painters-6__cards__r1.mp4"
+    ],
+    "launch_note": null,
+    "env_overrides": {
+      "SUPERMOTION_RENDERER": "cpu",
+      "SUPERMOTION_CONCURRENCY": "6"
+    },
+    "pid": 251961,
+    "returncode": 0,
+    "signal": null,
+    "error": null,
+    "wall_s": 5.8136,
+    "cpu_user_s": 50.2136,
+    "cpu_system_s": 1.1647,
+    "cpu_total_s": 51.3783,
+    "max_rss_single_process_bytes": 709394432,
+    "timed_out": false,
+    "timeout_s": 1200,
+    "memory": {
+      "available": true,
+      "proc_root": "/proc",
+      "page_size": 4096,
+      "sample_interval_ms": 50,
+      "samples": 116,
+      "sampled_duration_s": 5.823,
+      "effective_sample_interval_ms": 50.2,
+      "sampling_errors": 0,
+      "last_sampling_error": null,
+      "main_figure": "pss",
+      "pss_available": true,
+      "pss_samples": 116,
+      "pss_read_errors": {
+        "missing": 0,
+        "denied": 0,
+        "error": 0
+      },
+      "peak_rss_sum_bytes": 1290055680,
+      "peak_rss_sum_at_s": 4.575,
+      "peak_pss_sum_bytes": 1285648384,
+      "peak_pss_sum_at_s": 4.575,
+      "max_live_processes": 2,
+      "live_processes_at_rss_peak": 2,
+      "live_processes_at_pss_peak": 2,
+      "observed_processes": {
+        "MainThread": {
+          "processes": 48,
+          "first_at_s": 0.0,
+          "last_at_s": 5.823,
+          "seconds": 5.823
+        },
+        "chrome-headless": {
+          "processes": 466,
+          "first_at_s": 0.0,
+          "last_at_s": 5.823,
+          "seconds": 5.823
+        },
+        "chrome": {
+          "processes": 96,
+          "first_at_s": 0.0,
+          "last_at_s": 5.823,
+          "seconds": 5.823
+        },
+        "chrome_crashpad": {
+          "processes": 12,
+          "first_at_s": 0.0,
+          "last_at_s": 5.823,
+          "seconds": 5.823
+        },
+        "esbuild": {
+          "processes": 6,
+          "first_at_s": 0.0,
+          "last_at_s": 5.823,
+          "seconds": 5.823
+        },
+        "supermotion": {
+          "processes": 1,
+          "first_at_s": 0.0,
+          "last_at_s": 5.823,
+          "seconds": 5.823
+        },
+        "ffmpeg": {
+          "processes": 1,
+          "first_at_s": 0.5,
+          "last_at_s": 5.823,
+          "seconds": 5.323
+        }
+      },
+      "compile_observed_s": null,
+      "series_downsampled": [
+        [
+          0.0001609719984116964,
+          14548992,
+          12715008,
+          1
+        ],
+        [
+          0.05012465599793359,
+          78184448,
+          75395072,
+          1
+        ],
+        [
+          0.10012272599851713,
+          116195328,
+          112971776,
+          1
+        ],
+        [
+          0.15012069199656253,
+          94937088,
+          92143616,
+          1
+        ],
+        [
+          0.20012917299754918,
+          108769280,
+          105619456,
+          1
+        ],
+        [
+          0.2501173869968625,
+          121745408,
+          118501376,
+          1
+        ],
+        [
+          0.3001143179972132,
+          101502976,
+          98402304,
+          1
+        ],
+        [
+          0.3501267169995117,
+          174366720,
+          171273216,
+          1
+        ],
+        [
+          0.4001650299978792,
+          193245184,
+          190086144,
+          1
+        ],
+        [
+          0.450131841997063,
+          276242432,
+          276867072,
+          1
+        ],
+        [
+          0.5001626149969525,
+          486596608,
+          490366976,
+          2
+        ],
+        [
+          0.552213627997844,
+          624128000,
+          632064000,
+          2
+        ],
+        [
+          0.6015095549992111,
+          670842880,
+          665913344,
+          2
+        ],
+        [
+          0.6501595119989361,
+          687562752,
+          684685312,
+          2
+        ],
+        [
+          0.7001672509977652,
+          704225280,
+          699185152,
+          2
+        ],
+        [
+          0.7501553139991302,
+          717250560,
+          712206336,
+          2
+        ],
+        [
+          0.8001555379996717,
+          730271744,
+          725294080,
+          2
+        ],
+        [
+          0.8501654459978454,
+          745390080,
+          740335616,
+          2
+        ],
+        [
+          0.9001732090000587,
+          754216960,
+          749162496,
+          2
+        ],
+        [
+          0.9501731869968353,
+          765140992,
+          760086528,
+          2
+        ],
+        [
+          1.0001512379967608,
+          767238144,
+          762183680,
+          2
+        ],
+        [
+          1.0501521269980003,
+          826892288,
+          828616704,
+          2
+        ],
+        [
+          1.1001639159985643,
+          847077376,
+          842059776,
+          2
+        ],
+        [
+          1.1501728519979224,
+          849997824,
+          844869632,
+          2
+        ],
+        [
+          1.2001647319993936,
+          849997824,
+          844869632,
+          2
+        ],
+        [
+          1.2501613219974388,
+          903266304,
+          898072576,
+          2
+        ],
+        [
+          1.3001727979972202,
+          815558656,
+          810643456,
+          2
+        ],
+        [
+          1.35016943699884,
+          822161408,
+          817504256,
+          2
+        ],
+        [
+          1.4001727529976051,
+          860291072,
+          868937728,
+          2
+        ],
+        [
+          1.4501577919982083,
+          930709504,
+          926294016,
+          2
+        ],
+        [
+          1.5001646499986236,
+          945127424,
+          940847104,
+          2
+        ],
+        [
+          1.5501454599980207,
+          947355648,
+          943083520,
+          2
+        ],
+        [
+          1.6001478729995142,
+          949583872,
+          945192960,
+          2
+        ],
+        [
+          1.6501451279982575,
+          952205312,
+          948076544,
+          2
+        ],
+        [
+          1.7001469019996875,
+          954826752,
+          950620160,
+          2
+        ],
+        [
+          1.750149245999637,
+          957710336,
+          953384960,
+          2
+        ],
+        [
+          1.800160861999757,
+          960331776,
+          956104704,
+          2
+        ],
+        [
+          1.850145424999937,
+          969023488,
+          964577280,
+          2
+        ],
+        [
+          1.9001568949970533,
+          977342464,
+          973113344,
+          2
+        ],
+        [
+          1.9501568749983562,
+          1032798208,
+          1039579136,
+          2
+        ],
+        [
+          2.0005089409969514,
+          1085599744,
+          1082169344,
+          2
+        ],
+        [
+          2.0515082979982253,
+          1119158272,
+          1119479808,
+          2
+        ],
+        [
+          2.1001608409969776,
+          1177296896,
+          1175771136,
+          2
+        ],
+        [
+          2.151506342997891,
+          1200693248,
+          1197008896,
+          2
+        ],
+        [
+          2.201512104998983,
+          1222684672,
+          1225504768,
+          2
+        ],
+        [
+          2.25089898099759,
+          1237880832,
+          1233799168,
+          2
+        ],
+        [
+          2.3025085599983868,
+          1240641536,
+          1235171328,
+          2
+        ],
+        [
+          2.3537950679965434,
+          1243176960,
+          1238947840,
+          2
+        ],
+        [
+          2.4045122629977413,
+          1255174144,
+          1254107136,
+          2
+        ],
+        [
+          2.454230301998905,
+          1258999808,
+          1255217152,
+          2
+        ],
+        [
+          2.5065153439973074,
+          1260572672,
+          1256839168,
+          2
+        ],
+        [
+          2.5564930549990095,
+          1261621248,
+          1257887744,
+          2
+        ],
+        [
+          2.6056602749995363,
+          1262276608,
+          1258416128,
+          2
+        ],
+        [
+          2.656495979997999,
+          1263718400,
+          1260201984,
+          2
+        ],
+        [
+          2.706585403997451,
+          1264766976,
+          1261012992,
+          2
+        ],
+        [
+          2.7635393289965577,
+          1265422336,
+          1262135296,
+          2
+        ],
+        [
+          2.8175115449994337,
+          1266733056,
+          1262692352,
+          2
+        ],
+        [
+          2.864518197999132,
+          1267519488,
+          1263962112,
+          2
+        ],
+        [
+          2.916974902997026,
+          1268174848,
+          1264236544,
+          2
+        ],
+        [
+          2.9672695489971375,
+          1268699136,
+          1264662528,
+          2
+        ],
+        [
+          3.0215065459997277,
+          1269092352,
+          1265211392,
+          2
+        ],
+        [
+          3.067097096998623,
+          1269354496,
+          1265526784,
+          2
+        ],
+        [
+          3.11825486899761,
+          1272143872,
+          1268209664,
+          2
+        ],
+        [
+          3.1678737529982754,
+          1272406016,
+          1268779008,
+          2
+        ],
+        [
+          3.2180051619980077,
+          1273061376,
+          1269143552,
+          2
+        ],
+        [
+          3.2687476859973685,
+          1275457536,
+          1271629824,
+          2
+        ],
+        [
+          3.318129843999486,
+          1274916864,
+          1271015424,
+          2
+        ],
+        [
+          3.368382592998387,
+          1275703296,
+          1271990272,
+          2
+        ],
+        [
+          3.419724512998073,
+          1276751872,
+          1272764416,
+          2
+        ],
+        [
+          3.4705061609965924,
+          1279696896,
+          1275881472,
+          2
+        ],
+        [
+          3.5179913799984206,
+          1280745472,
+          1276860416,
+          2
+        ],
+        [
+          3.5729532899968035,
+          1281138688,
+          1277134848,
+          2
+        ],
+        [
+          3.6263572979987657,
+          1281531904,
+          1277499392,
+          2
+        ],
+        [
+          3.6730698209976254,
+          1283895296,
+          1279924224,
+          2
+        ],
+        [
+          3.725521061998734,
+          1284288512,
+          1280194560,
+          2
+        ],
+        [
+          3.775542905998009,
+          1284681728,
+          1280649216,
+          2
+        ],
+        [
+          3.8255015349968744,
+          1285074944,
+          1280953344,
+          2
+        ],
+        [
+          3.878083836996666,
+          1285206016,
+          1280912384,
+          2
+        ],
+        [
+          3.923090038999362,
+          1285206016,
+          1280936960,
+          2
+        ],
+        [
+          3.9734383830000297,
+          1288351744,
+          1284127744,
+          2
+        ],
+        [
+          4.023497102996771,
+          1288482816,
+          1284336640,
+          2
+        ],
+        [
+          4.073096142998111,
+          1288876032,
+          1284586496,
+          2
+        ],
+        [
+          4.12551750199782,
+          1288876032,
+          1284791296,
+          2
+        ],
+        [
+          4.173080474000017,
+          1288876032,
+          1284791296,
+          2
+        ],
+        [
+          4.223519295999722,
+          1288876032,
+          1284824064,
+          2
+        ],
+        [
+          4.2735264809998625,
+          1289138176,
+          1284967424,
+          2
+        ],
+        [
+          4.3234328479993565,
+          1289400320,
+          1285086208,
+          2
+        ],
+        [
+          4.374510180998186,
+          1289400320,
+          1285266432,
+          2
+        ],
+        [
+          4.423517639999773,
+          1289400320,
+          1285266432,
+          2
+        ],
+        [
+          4.473663835997286,
+          1289400320,
+          1285377024,
+          2
+        ],
+        [
+          4.525509279999824,
+          1289531392,
+          1285491712,
+          2
+        ],
+        [
+          4.574514939999062,
+          1290055680,
+          1285648384,
+          2
+        ],
+        [
+          4.625527032996615,
+          1290055680,
+          1261072384,
+          2
+        ],
+        [
+          4.673079786996823,
+          1265537024,
+          1261076480,
+          2
+        ],
+        [
+          4.72432935499819,
+          1265668096,
+          1261101056,
+          2
+        ],
+        [
+          4.7749755829972855,
+          1265668096,
+          1261215744,
+          2
+        ],
+        [
+          4.823355679996894,
+          1265668096,
+          1261358080,
+          2
+        ],
+        [
+          4.873336023996671,
+          1265668096,
+          1261292544,
+          2
+        ],
+        [
+          4.923536770998908,
+          1265668096,
+          1261292544,
+          2
+        ],
+        [
+          4.976498400999844,
+          1265668096,
+          1261292544,
+          2
+        ],
+        [
+          5.023169346997747,
+          1265668096,
+          1261292544,
+          2
+        ],
+        [
+          5.073101243997371,
+          1265668096,
+          1261292544,
+          2
+        ],
+        [
+          5.1231104269973,
+          1265668096,
+          1261292544,
+          2
+        ],
+        [
+          5.173089140997035,
+          1265668096,
+          1261292544,
+          2
+        ],
+        [
+          5.223095715999079,
+          1265668096,
+          1261292544,
+          2
+        ],
+        [
+          5.273101427999791,
+          1265668096,
+          1261292544,
+          2
+        ],
+        [
+          5.323085717998765,
+          1265668096,
+          1261292544,
+          2
+        ],
+        [
+          5.37310152200007,
+          1265668096,
+          1261296640,
+          2
+        ],
+        [
+          5.423112264998053,
+          1265668096,
+          1261296640,
+          2
+        ],
+        [
+          5.473093975997472,
+          1265668096,
+          1261296640,
+          2
+        ],
+        [
+          5.523105133997888,
+          1265668096,
+          1261296640,
+          2
+        ],
+        [
+          5.573090946996672,
+          1265668096,
+          1261296640,
+          2
+        ],
+        [
+          5.624029391998192,
+          1265668096,
+          1261296640,
+          2
+        ],
+        [
+          5.67307869599972,
+          1265668096,
+          1261296640,
+          2
+        ],
+        [
+          5.723074670997448,
+          1265668096,
+          1261296640,
+          2
+        ],
+        [
+          5.773118610999518,
+          1011064832,
+          735820800,
+          2
+        ]
+      ],
+      "note": "Peak memory is the sum over the whole process tree, sampled every 50 ms. The main figure is proportional set size (PSS) from /proc/*/smaps_rollup, which splits shared pages between the processes that map them."
+    },
+    "leftovers": {
+      "leftover_processes": [],
+      "leftover_cpu_user_s": 0.0,
+      "leftover_cpu_system_s": 0.0,
+      "leftover_sigterm": 0,
+      "leftover_sigkill": [],
+      "leftover_still_alive": []
+    },
+    "loadavg_before": [
+      12.2568359375,
+      10.45361328125,
+      9.9033203125
+    ],
+    "quiet_before": {
+      "cpu_busy_share": 0.035,
+      "gpu_busy_percent": 0,
+      "waited_s": 1.0
+    },
+    "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/supermotion__sweep__cpu-painters-6__cards__r1.render.log",
+    "metrics": {},
+    "compile_s": null,
+    "compile_source": null,
+    "output": {
+      "path": "results/c84544c9ddb2-2026-12-31-1002/benchmark/sweep/supermotion/outputs/cpu-painters-6__cards__r1.mp4",
+      "exists": true,
+      "size_bytes": 4299406,
+      "sha256": "3983975137b4f42f0bc9104cb370eeb4e0228009eb16b119bd5d92a6d35c0d52",
+      "mtime_epoch": 1798714637.824,
+      "kept": false
+    },
+    "ffprobe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "High",
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "width": 1920,
+          "height": 1080,
+          "coded_width": 1920,
+          "coded_height": 1080,
+          "closed_captions": 0,
+          "film_grain": 0,
+          "has_b_frames": 2,
+          "pix_fmt": "yuv420p",
+          "level": 40,
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "chroma_location": "left",
+          "field_order": "progressive",
+          "refs": 1,
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "30/1",
+          "avg_frame_rate": "30/1",
+          "time_base": "1/15360",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 76800,
+          "duration": "5.000000",
+          "bit_rate": "6811184",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "150",
+          "nb_read_packets": "150",
+          "extradata_size": 50,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler",
+            "vendor_id": "[0][0][0][0]",
+            "encoder": "Lavc63.24.101 libx264"
+          }
+        }
+      ],
+      "format": {
+        "filename": "<repo>/results/c84544c9ddb2-2026-12-31-1002/benchmark/sweep/supermotion/outputs/cpu-painters-6__cards__r1.mp4",
+        "nb_streams": 1,
+        "nb_programs": 0,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "format_long_name": "QuickTime / MOV",
+        "start_time": "0.000000",
+        "duration": "5.000000",
+        "size": "4299406",
+        "bit_rate": "6879049",
+        "probe_score": 100,
+        "tags": {
+          "major_brand": "isom",
+          "minor_version": "512",
+          "compatible_brands": "isomiso2avc1mp41",
+          "encoder": "Lavf63.16.100"
+        }
+      }
+    },
+    "encoder_settings": {
+      "raw": "x264 - core 165 - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=12 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=18.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00",
+      "options": {
+        "cabac": "1",
+        "ref": "3",
+        "deblock": "1:0:0",
+        "analyse": "0x3:0x113",
+        "me": "hex",
+        "subme": "7",
+        "psy": "1",
+        "psy_rd": "1.00:0.00",
+        "mixed_ref": "1",
+        "me_range": "16",
+        "chroma_me": "1",
+        "trellis": "1",
+        "8x8dct": "1",
+        "cqm": "0",
+        "deadzone": "21,11",
+        "fast_pskip": "1",
+        "chroma_qp_offset": "-2",
+        "threads": "12",
+        "lookahead_threads": "2",
+        "sliced_threads": "0",
+        "nr": "0",
+        "decimate": "1",
+        "interlaced": "0",
+        "bluray_compat": "0",
+        "constrained_intra": "0",
+        "bframes": "3",
+        "b_pyramid": "2",
+        "b_adapt": "1",
+        "b_bias": "0",
+        "direct": "1",
+        "weightb": "1",
+        "open_gop": "0",
+        "weightp": "2",
+        "keyint": "250",
+        "keyint_min": "25",
+        "scenecut": "40",
+        "intra_refresh": "0",
+        "rc_lookahead": "40",
+        "rc": "crf",
+        "mbtree": "1",
+        "crf": "18.0",
+        "qcomp": "0.60",
+        "qpmin": "0",
+        "qpmax": "69",
+        "qpstep": "4",
+        "ip_ratio": "1.40",
+        "aq": "1:1.00"
+      }
+    },
+    "checks": [
+      {
+        "name": "output_exists",
+        "severity": "fail",
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "name": "output_non_empty",
+        "severity": "fail",
+        "expected": true,
+        "actual": true,
+        "ok": true,
+        "note": "4299406 bytes"
+      },
+      {
+        "name": "output_written_by_this_run",
+        "severity": "fail",
+        "expected": true,
+        "actual": true,
+        "ok": true,
+        "note": "mtime 1798714637.824, launched 1798714632.045"
+      },
+      {
+        "name": "video_stream",
+        "severity": "fail",
+        "expected": true,
+        "actual": true,
+        "ok": true
+      },
+      {
+        "name": "width",
+        "severity": "fail",
+        "expected": 1920,
+        "actual": 1920,
+        "ok": true
+      },
+      {
+        "name": "height",
+        "severity": "fail",
+        "expected": 1080,
+        "actual": 1080,
+        "ok": true
+      },
+      {
+        "name": "pixel_format",
+        "severity": "fail",
+        "expected": "yuv420p",
+        "actual": "yuv420p",
+        "ok": true
+      },
+      {
+        "name": "frame_rate",
+        "severity": "fail",
+        "expected": 30,
+        "actual": {
+          "r_frame_rate": 30.0,
+          "avg_frame_rate": 30.0
+        },
+        "ok": true
+      },
+      {
+        "name": "frame_count",
+        "severity": "fail",
+        "expected": 150,
+        "actual": 150,
+        "ok": true,
+        "note": "nb_read_packets"
+      },
+      {
+        "name": "duration_s",
+        "severity": "fail",
+        "expected": 5.0,
+        "actual": 5.0,
+        "ok": true,
+        "note": "tolerance 2 frames"
+      },
+      {
+        "name": "video_stream_duration_s",
+        "severity": "info",
+        "expected": null,
+        "actual": 5.0,
+        "ok": true
+      },
+      {
+        "name": "video_start_time_s",
+        "severity": "info",
+        "expected": 0,
+        "actual": 0.0,
+        "ok": true
+      },
+      {
+        "name": "video_codec",
+        "severity": "warn",
+        "expected": "h264",
+        "actual": "h264",
+        "ok": true
+      },
+      {
+        "name": "profile",
+        "severity": "warn",
+        "expected": "High",
+        "actual": "High",
+        "ok": true
+      },
+      {
+        "name": "level",
+        "severity": "info",
+        "expected": null,
+        "actual": 40,
+        "ok": true
+      },
+      {
+        "name": "bit_rate_bps",
+        "severity": "info",
+        "expected": null,
+        "actual": "6879049",
+        "ok": true
+      },
+      {
+        "name": "audio_streams",
+        "severity": "info",
+        "expected": "not specified by the scene",
+        "actual": "none",
+        "ok": true
+      },
+      {
+        "name": "x264_rate_control",
+        "severity": "warn",
+        "expected": {
+          "rc": "crf",
+          "crf": "18.0"
+        },
+        "actual": {
+          "rc": "crf",
+          "crf": "18.0"
+        },
+        "ok": true
+      },
+      {
+        "name": "x264_preset_medium_options",
+        "severity": "warn",
+        "expected": "medium",
+        "actual": "medium",
+        "ok": true
+      },
+      {
+        "name": "color_tags",
+        "severity": "info",
+        "expected": "bt709 for all three",
+        "actual": {
+          "color_space": "bt709",
+          "color_primaries": "bt709",
+          "color_transfer": "bt709",
+          "color_range": "tv"
+        },
+        "ok": true
+      }
+    ],
+    "status": "ok",
+    "deviations": [],
+    "reason": null
+  },
+  "reason": null,
+  "deviations": [],
+  "finished": "2026-12-31T10:57:17.995+00:00"
+}

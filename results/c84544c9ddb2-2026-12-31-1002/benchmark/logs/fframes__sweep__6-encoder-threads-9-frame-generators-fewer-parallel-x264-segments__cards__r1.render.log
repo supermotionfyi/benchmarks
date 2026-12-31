@@ -1,0 +1,6 @@
+rendering 150 frames
+frames 15/150 (10%) 1.0s
+Failed vulkan call. Error: -4, QueueSubmit(queue, 1, &submitInfo, fence)
+Failed vulkan call. Error: -4, QueueSubmit(queue, 1, &submitInfo, fence)
+Failed vulkan call. Error: -4, QueueSubmit(queue, 1, &submitInfo, fence)
+<repo>/tools/fframes/render.sh: line 44: 163011 Segmentation fault      (core dumped) ./target/release/fframes-bench --scene "$scene" --track "$track" --assets "$(cd ../../assets && pwd)" ${renderer_args[@]+"${renderer_args[@]}"} render -o "$output"

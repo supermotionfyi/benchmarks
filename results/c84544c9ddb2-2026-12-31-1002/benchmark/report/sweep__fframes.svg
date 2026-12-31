@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="900" height="440" fill="#ffffff"/>
+<text x="84.0" y="26.0" font-size="16" text-anchor="start" fill="#111827" font-weight="bold" >Sweep / fframes</text>
+<text x="84.0" y="46.0" font-size="12" text-anchor="start" fill="#6B7280" font-weight="normal" >total wall time over cards, effects, footage, median of 2 runs per scene; only valid entries can win</text>
+<line x1="84" y1="340.0" x2="870" y2="340.0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="76.0" y="344.0" font-size="11" text-anchor="end" fill="#6B7280" font-weight="normal" >0</text>
+<line x1="84" y1="284.8" x2="870" y2="284.8" stroke="#E5E7EB" stroke-width="1"/>
+<text x="76.0" y="288.8" font-size="11" text-anchor="end" fill="#6B7280" font-weight="normal" >10</text>
+<line x1="84" y1="229.6" x2="870" y2="229.6" stroke="#E5E7EB" stroke-width="1"/>
+<text x="76.0" y="233.6" font-size="11" text-anchor="end" fill="#6B7280" font-weight="normal" >20</text>
+<line x1="84" y1="174.4" x2="870" y2="174.4" stroke="#E5E7EB" stroke-width="1"/>
+<text x="76.0" y="178.4" font-size="11" text-anchor="end" fill="#6B7280" font-weight="normal" >30</text>
+<line x1="84" y1="119.2" x2="870" y2="119.2" stroke="#E5E7EB" stroke-width="1"/>
+<text x="76.0" y="123.2" font-size="11" text-anchor="end" fill="#6B7280" font-weight="normal" >40</text>
+<line x1="84" y1="64.0" x2="870" y2="64.0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="76.0" y="68.0" font-size="11" text-anchor="end" fill="#6B7280" font-weight="normal" >50</text>
+<line x1="84" y1="340.0" x2="84" y2="64" stroke="#111827" stroke-width="1.2"/>
+<line x1="84" y1="340.0" x2="870" y2="340.0" stroke="#111827" stroke-width="1.2"/>
+<text x="18.0" y="202.0" font-size="12" text-anchor="middle" fill="#6B7280" font-weight="normal" transform="rotate(-90 18 202.0)">seconds</text>
+<rect x="803" y="18" width="12" height="12" fill="#DC2626" fill-opacity="1.0"/>
+<text x="820.0" y="28.0" font-size="11" text-anchor="start" fill="#6B7280" font-weight="normal" >total</text>
+<rect x="91.9" y="176.1" width="71.0" height="163.9" fill="#DC2626" fill-opacity="1" stroke="none" stroke-width="2"/>
+<text x="127.3" y="170.1" font-size="11" text-anchor="middle" fill="#111827" font-weight="normal" >29.69</text>
+<text x="133.1" y="362.0" font-size="12" text-anchor="middle" fill="#111827" font-weight="bold" >fframes&#x27; own defaults (MaxPerformance)</text>
+<rect x="190.1" y="177.7" width="71.0" height="162.3" fill="#DC2626" fill-opacity="1" stroke="none" stroke-width="2"/>
+<text x="225.6" y="171.7" font-size="11" text-anchor="middle" fill="#111827" font-weight="normal" >29.40</text>
+<text x="231.4" y="362.0" font-size="12" text-anchor="middle" fill="#111827" font-weight="bold" >one Skia GPU context instead of MaxPerformance (cores/3 = 4 on 12 cores)</text>
+<rect x="288.4" y="179.9" width="71.0" height="160.1" fill="#DC2626" fill-opacity="1" stroke="none" stroke-width="2"/>
+<text x="323.8" y="173.9" font-size="11" text-anchor="middle" fill="#111827" font-weight="normal" >29.01</text>
+<text x="329.6" y="362.0" font-size="12" text-anchor="middle" fill="#111827" font-weight="bold" >two Skia GPU contexts</text>
+<rect x="386.6" y="195.2" width="71.0" height="144.8" fill="#DC2626" fill-opacity="1" stroke="none" stroke-width="2"/>
+<text x="422.1" y="189.2" font-size="11" text-anchor="middle" fill="#111827" font-weight="normal" >26.24</text>
+<text x="427.9" y="362.0" font-size="12" text-anchor="middle" fill="#111827" font-weight="bold" >x264 sizes its own thread pool per segment instead of fframes&#x27; one thread (what a plain ffmpeg libx264 does)</text>
+<text x="520.3" y="310.0" font-size="18" text-anchor="middle" fill="#B91C1C" font-weight="bold" >✗</text>
+<text x="520.3" y="328.0" font-size="10" text-anchor="middle" fill="#B91C1C" font-weight="normal" >invalid</text>
+<text x="526.1" y="362.0" font-size="12" text-anchor="middle" fill="#111827" font-weight="bold" >6 encoder threads (9 frame generators, fewer parallel x264 segments)</text>
+<text x="526.1" y="396.0" font-size="10" text-anchor="middle" fill="#B91C1C" font-weight="normal" >invalid</text>
+<rect x="583.1" y="176.9" width="71.0" height="163.1" fill="#DC2626" fill-opacity="1" stroke="none" stroke-width="2"/>
+<text x="618.6" y="170.9" font-size="11" text-anchor="middle" fill="#111827" font-weight="normal" >29.54</text>
+<text x="624.4" y="362.0" font-size="12" text-anchor="middle" fill="#111827" font-weight="bold" >24 encoder threads (36 frame generators, more parallel x264 segments)</text>
+<rect x="681.4" y="177.9" width="71.0" height="162.1" fill="#DC2626" fill-opacity="1" stroke="none" stroke-width="2"/>
+<text x="716.8" y="171.9" font-size="11" text-anchor="middle" fill="#111827" font-weight="normal" >29.37</text>
+<text x="722.6" y="362.0" font-size="12" text-anchor="middle" fill="#111827" font-weight="bold" >convert frames to YUV on the CPU instead of the GPU</text>
+<rect x="779.6" y="120.9" width="71.0" height="219.1" fill="#DC2626" fill-opacity="1" stroke="none" stroke-width="2"/>
+<text x="815.1" y="114.9" font-size="11" text-anchor="middle" fill="#111827" font-weight="normal" >39.69</text>
+<text x="820.9" y="362.0" font-size="12" text-anchor="middle" fill="#111827" font-weight="bold" >Skia on the CPU instead of Vulkan on the A100</text>
+</svg>

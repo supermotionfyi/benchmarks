@@ -1,0 +1,956 @@
+{
+  "tool": "fframes",
+  "status": "ok",
+  "sweep_json": "tools/fframes/sweep.json",
+  "sweep_json_sha256": "b95195989fd2115072d2ed95a872779fda1bb476fd29eace307bd3833b2270d8",
+  "seed": 42,
+  "repeats": 2,
+  "track": "tuned",
+  "scenes": [
+    "cards",
+    "effects",
+    "footage"
+  ],
+  "order": [
+    {
+      "entry": "Skia on the CPU instead of Vulkan on the A100",
+      "scene": "cards",
+      "repeat": 1,
+      "id": "Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__cards__r1"
+    },
+    {
+      "entry": "24 encoder threads (36 frame generators, more parallel x264 segments)",
+      "scene": "cards",
+      "repeat": 1,
+      "id": "24-encoder-threads-36-frame-generators-more-parallel-x264-segments__cards__r1"
+    },
+    {
+      "entry": "two Skia GPU contexts",
+      "scene": "footage",
+      "repeat": 1,
+      "id": "two-Skia-GPU-contexts__footage__r1"
+    },
+    {
+      "entry": "one Skia GPU context instead of MaxPerformance (cores/3 = 4 on 12 cores)",
+      "scene": "footage",
+      "repeat": 1,
+      "id": "one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__footage__r1"
+    },
+    {
+      "entry": "one Skia GPU context instead of MaxPerformance (cores/3 = 4 on 12 cores)",
+      "scene": "cards",
+      "repeat": 1,
+      "id": "one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__cards__r1"
+    },
+    {
+      "entry": "convert frames to YUV on the CPU instead of the GPU",
+      "scene": "footage",
+      "repeat": 1,
+      "id": "convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__footage__r1"
+    },
+    {
+      "entry": "convert frames to YUV on the CPU instead of the GPU",
+      "scene": "effects",
+      "repeat": 1,
+      "id": "convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__effects__r1"
+    },
+    {
+      "entry": "24 encoder threads (36 frame generators, more parallel x264 segments)",
+      "scene": "effects",
+      "repeat": 2,
+      "id": "24-encoder-threads-36-frame-generators-more-parallel-x264-segments__effects__r2"
+    },
+    {
+      "entry": "6 encoder threads (9 frame generators, fewer parallel x264 segments)",
+      "scene": "cards",
+      "repeat": 1,
+      "id": "6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__cards__r1"
+    },
+    {
+      "entry": "convert frames to YUV on the CPU instead of the GPU",
+      "scene": "footage",
+      "repeat": 2,
+      "id": "convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__footage__r2"
+    },
+    {
+      "entry": "x264 sizes its own thread pool per segment instead of fframes' one thread (what a plain ffmpeg libx264 does)",
+      "scene": "effects",
+      "repeat": 2,
+      "id": "x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__effects__r2"
+    },
+    {
+      "entry": "one Skia GPU context instead of MaxPerformance (cores/3 = 4 on 12 cores)",
+      "scene": "footage",
+      "repeat": 2,
+      "id": "one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__footage__r2"
+    },
+    {
+      "entry": "one Skia GPU context instead of MaxPerformance (cores/3 = 4 on 12 cores)",
+      "scene": "cards",
+      "repeat": 2,
+      "id": "one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__cards__r2"
+    },
+    {
+      "entry": "6 encoder threads (9 frame generators, fewer parallel x264 segments)",
+      "scene": "cards",
+      "repeat": 2,
+      "id": "6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__cards__r2"
+    },
+    {
+      "entry": "fframes' own defaults (MaxPerformance)",
+      "scene": "effects",
+      "repeat": 1,
+      "id": "fframes-own-defaults-MaxPerformance__effects__r1"
+    },
+    {
+      "entry": "6 encoder threads (9 frame generators, fewer parallel x264 segments)",
+      "scene": "effects",
+      "repeat": 2,
+      "id": "6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__effects__r2"
+    },
+    {
+      "entry": "6 encoder threads (9 frame generators, fewer parallel x264 segments)",
+      "scene": "footage",
+      "repeat": 2,
+      "id": "6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__footage__r2"
+    },
+    {
+      "entry": "x264 sizes its own thread pool per segment instead of fframes' one thread (what a plain ffmpeg libx264 does)",
+      "scene": "footage",
+      "repeat": 2,
+      "id": "x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__footage__r2"
+    },
+    {
+      "entry": "convert frames to YUV on the CPU instead of the GPU",
+      "scene": "cards",
+      "repeat": 1,
+      "id": "convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__cards__r1"
+    },
+    {
+      "entry": "two Skia GPU contexts",
+      "scene": "cards",
+      "repeat": 2,
+      "id": "two-Skia-GPU-contexts__cards__r2"
+    },
+    {
+      "entry": "24 encoder threads (36 frame generators, more parallel x264 segments)",
+      "scene": "effects",
+      "repeat": 1,
+      "id": "24-encoder-threads-36-frame-generators-more-parallel-x264-segments__effects__r1"
+    },
+    {
+      "entry": "Skia on the CPU instead of Vulkan on the A100",
+      "scene": "footage",
+      "repeat": 1,
+      "id": "Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__footage__r1"
+    },
+    {
+      "entry": "two Skia GPU contexts",
+      "scene": "cards",
+      "repeat": 1,
+      "id": "two-Skia-GPU-contexts__cards__r1"
+    },
+    {
+      "entry": "6 encoder threads (9 frame generators, fewer parallel x264 segments)",
+      "scene": "footage",
+      "repeat": 1,
+      "id": "6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__footage__r1"
+    },
+    {
+      "entry": "two Skia GPU contexts",
+      "scene": "footage",
+      "repeat": 2,
+      "id": "two-Skia-GPU-contexts__footage__r2"
+    },
+    {
+      "entry": "Skia on the CPU instead of Vulkan on the A100",
+      "scene": "cards",
+      "repeat": 2,
+      "id": "Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__cards__r2"
+    },
+    {
+      "entry": "fframes' own defaults (MaxPerformance)",
+      "scene": "effects",
+      "repeat": 2,
+      "id": "fframes-own-defaults-MaxPerformance__effects__r2"
+    },
+    {
+      "entry": "convert frames to YUV on the CPU instead of the GPU",
+      "scene": "effects",
+      "repeat": 2,
+      "id": "convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__effects__r2"
+    },
+    {
+      "entry": "24 encoder threads (36 frame generators, more parallel x264 segments)",
+      "scene": "footage",
+      "repeat": 1,
+      "id": "24-encoder-threads-36-frame-generators-more-parallel-x264-segments__footage__r1"
+    },
+    {
+      "entry": "convert frames to YUV on the CPU instead of the GPU",
+      "scene": "cards",
+      "repeat": 2,
+      "id": "convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__cards__r2"
+    },
+    {
+      "entry": "24 encoder threads (36 frame generators, more parallel x264 segments)",
+      "scene": "cards",
+      "repeat": 2,
+      "id": "24-encoder-threads-36-frame-generators-more-parallel-x264-segments__cards__r2"
+    },
+    {
+      "entry": "fframes' own defaults (MaxPerformance)",
+      "scene": "footage",
+      "repeat": 2,
+      "id": "fframes-own-defaults-MaxPerformance__footage__r2"
+    },
+    {
+      "entry": "fframes' own defaults (MaxPerformance)",
+      "scene": "footage",
+      "repeat": 1,
+      "id": "fframes-own-defaults-MaxPerformance__footage__r1"
+    },
+    {
+      "entry": "x264 sizes its own thread pool per segment instead of fframes' one thread (what a plain ffmpeg libx264 does)",
+      "scene": "cards",
+      "repeat": 2,
+      "id": "x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__cards__r2"
+    },
+    {
+      "entry": "one Skia GPU context instead of MaxPerformance (cores/3 = 4 on 12 cores)",
+      "scene": "effects",
+      "repeat": 1,
+      "id": "one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__effects__r1"
+    },
+    {
+      "entry": "x264 sizes its own thread pool per segment instead of fframes' one thread (what a plain ffmpeg libx264 does)",
+      "scene": "footage",
+      "repeat": 1,
+      "id": "x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__footage__r1"
+    },
+    {
+      "entry": "fframes' own defaults (MaxPerformance)",
+      "scene": "cards",
+      "repeat": 2,
+      "id": "fframes-own-defaults-MaxPerformance__cards__r2"
+    },
+    {
+      "entry": "x264 sizes its own thread pool per segment instead of fframes' one thread (what a plain ffmpeg libx264 does)",
+      "scene": "cards",
+      "repeat": 1,
+      "id": "x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__cards__r1"
+    },
+    {
+      "entry": "6 encoder threads (9 frame generators, fewer parallel x264 segments)",
+      "scene": "effects",
+      "repeat": 1,
+      "id": "6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__effects__r1"
+    },
+    {
+      "entry": "24 encoder threads (36 frame generators, more parallel x264 segments)",
+      "scene": "footage",
+      "repeat": 2,
+      "id": "24-encoder-threads-36-frame-generators-more-parallel-x264-segments__footage__r2"
+    },
+    {
+      "entry": "one Skia GPU context instead of MaxPerformance (cores/3 = 4 on 12 cores)",
+      "scene": "effects",
+      "repeat": 2,
+      "id": "one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__effects__r2"
+    },
+    {
+      "entry": "fframes' own defaults (MaxPerformance)",
+      "scene": "cards",
+      "repeat": 1,
+      "id": "fframes-own-defaults-MaxPerformance__cards__r1"
+    },
+    {
+      "entry": "Skia on the CPU instead of Vulkan on the A100",
+      "scene": "effects",
+      "repeat": 2,
+      "id": "Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__effects__r2"
+    },
+    {
+      "entry": "two Skia GPU contexts",
+      "scene": "effects",
+      "repeat": 2,
+      "id": "two-Skia-GPU-contexts__effects__r2"
+    },
+    {
+      "entry": "Skia on the CPU instead of Vulkan on the A100",
+      "scene": "footage",
+      "repeat": 2,
+      "id": "Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__footage__r2"
+    },
+    {
+      "entry": "Skia on the CPU instead of Vulkan on the A100",
+      "scene": "effects",
+      "repeat": 1,
+      "id": "Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__effects__r1"
+    },
+    {
+      "entry": "two Skia GPU contexts",
+      "scene": "effects",
+      "repeat": 1,
+      "id": "two-Skia-GPU-contexts__effects__r1"
+    },
+    {
+      "entry": "x264 sizes its own thread pool per segment instead of fframes' one thread (what a plain ffmpeg libx264 does)",
+      "scene": "effects",
+      "repeat": 1,
+      "id": "x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__effects__r1"
+    }
+  ],
+  "runs": {
+    "Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__cards__r1": {
+      "status": "ok",
+      "wall_s": 9.768,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__cards__r1.render.log"
+    },
+    "24-encoder-threads-36-frame-generators-more-parallel-x264-segments__cards__r1": {
+      "status": "ok",
+      "wall_s": 7.955,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__24-encoder-threads-36-frame-generators-more-parallel-x264-segments__cards__r1.render.log"
+    },
+    "two-Skia-GPU-contexts__footage__r1": {
+      "status": "ok",
+      "wall_s": 15.661,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__two-Skia-GPU-contexts__footage__r1.render.log"
+    },
+    "one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__footage__r1": {
+      "status": "ok",
+      "wall_s": 15.075,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__footage__r1.render.log"
+    },
+    "one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__cards__r1": {
+      "status": "ok",
+      "wall_s": 7.8858,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__cards__r1.render.log"
+    },
+    "convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__footage__r1": {
+      "status": "ok",
+      "wall_s": 15.5968,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__footage__r1.render.log"
+    },
+    "convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__effects__r1": {
+      "status": "ok",
+      "wall_s": 6.6425,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__effects__r1.render.log"
+    },
+    "24-encoder-threads-36-frame-generators-more-parallel-x264-segments__effects__r2": {
+      "status": "ok",
+      "wall_s": 6.5471,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__24-encoder-threads-36-frame-generators-more-parallel-x264-segments__effects__r2.render.log"
+    },
+    "6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__cards__r1": {
+      "status": "failed",
+      "wall_s": 2.9996,
+      "reason": "exit code 139",
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__cards__r1.render.log"
+    },
+    "convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__footage__r2": {
+      "status": "ok",
+      "wall_s": 15.7015,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__footage__r2.render.log"
+    },
+    "x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__effects__r2": {
+      "status": "ok",
+      "wall_s": 5.8861,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__effects__r2.render.log"
+    },
+    "one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__footage__r2": {
+      "status": "ok",
+      "wall_s": 14.9903,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__footage__r2.render.log"
+    },
+    "one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__cards__r2": {
+      "status": "ok",
+      "wall_s": 7.6483,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__cards__r2.render.log"
+    },
+    "6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__cards__r2": {
+      "status": "ok",
+      "wall_s": 7.0675,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__cards__r2.render.log"
+    },
+    "fframes-own-defaults-MaxPerformance__effects__r1": {
+      "status": "ok",
+      "wall_s": 7.5626,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__fframes-own-defaults-MaxPerformance__effects__r1.render.log"
+    },
+    "6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__effects__r2": {
+      "status": "ok",
+      "wall_s": 6.3255,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__effects__r2.render.log"
+    },
+    "6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__footage__r2": {
+      "status": "ok",
+      "wall_s": 16.5362,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__footage__r2.render.log"
+    },
+    "x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__footage__r2": {
+      "status": "ok",
+      "wall_s": 14.1403,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__footage__r2.render.log"
+    },
+    "convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__cards__r1": {
+      "status": "ok",
+      "wall_s": 6.9995,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__cards__r1.render.log"
+    },
+    "two-Skia-GPU-contexts__cards__r2": {
+      "status": "ok",
+      "wall_s": 7.0684,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__two-Skia-GPU-contexts__cards__r2.render.log"
+    },
+    "24-encoder-threads-36-frame-generators-more-parallel-x264-segments__effects__r1": {
+      "status": "ok",
+      "wall_s": 6.5508,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__24-encoder-threads-36-frame-generators-more-parallel-x264-segments__effects__r1.render.log"
+    },
+    "Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__footage__r1": {
+      "status": "ok",
+      "wall_s": 14.0225,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__footage__r1.render.log"
+    },
+    "two-Skia-GPU-contexts__cards__r1": {
+      "status": "ok",
+      "wall_s": 7.2455,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__two-Skia-GPU-contexts__cards__r1.render.log"
+    },
+    "6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__footage__r1": {
+      "status": "ok",
+      "wall_s": 17.6588,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__footage__r1.render.log"
+    },
+    "two-Skia-GPU-contexts__footage__r2": {
+      "status": "ok",
+      "wall_s": 15.4393,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__two-Skia-GPU-contexts__footage__r2.render.log"
+    },
+    "Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__cards__r2": {
+      "status": "ok",
+      "wall_s": 9.4151,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__cards__r2.render.log"
+    },
+    "fframes-own-defaults-MaxPerformance__effects__r2": {
+      "status": "ok",
+      "wall_s": 7.3607,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__fframes-own-defaults-MaxPerformance__effects__r2.render.log"
+    },
+    "convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__effects__r2": {
+      "status": "ok",
+      "wall_s": 6.5732,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__effects__r2.render.log"
+    },
+    "24-encoder-threads-36-frame-generators-more-parallel-x264-segments__footage__r1": {
+      "status": "ok",
+      "wall_s": 15.2506,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__24-encoder-threads-36-frame-generators-more-parallel-x264-segments__footage__r1.render.log"
+    },
+    "convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__cards__r2": {
+      "status": "ok",
+      "wall_s": 7.2322,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__convert-frames-to-YUV-on-the-CPU-instead-of-the-GPU__cards__r2.render.log"
+    },
+    "24-encoder-threads-36-frame-generators-more-parallel-x264-segments__cards__r2": {
+      "status": "ok",
+      "wall_s": 7.0954,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__24-encoder-threads-36-frame-generators-more-parallel-x264-segments__cards__r2.render.log"
+    },
+    "fframes-own-defaults-MaxPerformance__footage__r2": {
+      "status": "ok",
+      "wall_s": 15.3848,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__fframes-own-defaults-MaxPerformance__footage__r2.render.log"
+    },
+    "fframes-own-defaults-MaxPerformance__footage__r1": {
+      "status": "ok",
+      "wall_s": 14.953,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__fframes-own-defaults-MaxPerformance__footage__r1.render.log"
+    },
+    "x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__cards__r2": {
+      "status": "ok",
+      "wall_s": 6.2143,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__cards__r2.render.log"
+    },
+    "one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__effects__r1": {
+      "status": "ok",
+      "wall_s": 6.4343,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__effects__r1.render.log"
+    },
+    "x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__footage__r1": {
+      "status": "ok",
+      "wall_s": 13.9839,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__footage__r1.render.log"
+    },
+    "fframes-own-defaults-MaxPerformance__cards__r2": {
+      "status": "ok",
+      "wall_s": 7.0439,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__fframes-own-defaults-MaxPerformance__cards__r2.render.log"
+    },
+    "x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__cards__r1": {
+      "status": "ok",
+      "wall_s": 6.2629,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__cards__r1.render.log"
+    },
+    "6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__effects__r1": {
+      "status": "ok",
+      "wall_s": 6.5624,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__6-encoder-threads-9-frame-generators-fewer-parallel-x264-segments__effects__r1.render.log"
+    },
+    "24-encoder-threads-36-frame-generators-more-parallel-x264-segments__footage__r2": {
+      "status": "ok",
+      "wall_s": 15.6811,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__24-encoder-threads-36-frame-generators-more-parallel-x264-segments__footage__r2.render.log"
+    },
+    "one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__effects__r2": {
+      "status": "ok",
+      "wall_s": 6.7711,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__one-Skia-GPU-context-instead-of-MaxPerformance-cores-3-4-on-12-cores__effects__r2.render.log"
+    },
+    "fframes-own-defaults-MaxPerformance__cards__r1": {
+      "status": "ok",
+      "wall_s": 7.0727,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__fframes-own-defaults-MaxPerformance__cards__r1.render.log"
+    },
+    "Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__effects__r2": {
+      "status": "ok",
+      "wall_s": 16.0818,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__effects__r2.render.log"
+    },
+    "two-Skia-GPU-contexts__effects__r2": {
+      "status": "ok",
+      "wall_s": 6.1521,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__two-Skia-GPU-contexts__effects__r2.render.log"
+    },
+    "Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__footage__r2": {
+      "status": "ok",
+      "wall_s": 13.8985,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__footage__r2.render.log"
+    },
+    "Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__effects__r1": {
+      "status": "ok",
+      "wall_s": 16.1966,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__Skia-on-the-CPU-instead-of-Vulkan-on-the-A100__effects__r1.render.log"
+    },
+    "two-Skia-GPU-contexts__effects__r1": {
+      "status": "ok",
+      "wall_s": 6.4461,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__two-Skia-GPU-contexts__effects__r1.render.log"
+    },
+    "x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__effects__r1": {
+      "status": "ok",
+      "wall_s": 5.9849,
+      "reason": null,
+      "log": "results/c84544c9ddb2-2026-12-31-1002/benchmark/logs/fframes__sweep__x264-sizes-its-own-thread-pool-per-segment-instead-of-fframes-one-thread-what-a-plain-ffmpeg-libx264-does__effects__r1.render.log"
+    }
+  },
+  "entries": [
+    {
+      "name": "fframes' own defaults (MaxPerformance)",
+      "env": {},
+      "note": null,
+      "scenes": {
+        "cards": {
+          "median_s": 7.0583,
+          "walls_s": [
+            7.0727,
+            7.0439
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        },
+        "effects": {
+          "median_s": 7.46165,
+          "walls_s": [
+            7.5626,
+            7.3607
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        },
+        "footage": {
+          "median_s": 15.1689,
+          "walls_s": [
+            14.953,
+            15.3848
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        }
+      },
+      "total_s": 29.688850000000002,
+      "valid": true
+    },
+    {
+      "name": "one Skia GPU context instead of MaxPerformance (cores/3 = 4 on 12 cores)",
+      "env": {
+        "FFRAMES_GPU_CONTEXTS": "1"
+      },
+      "note": null,
+      "scenes": {
+        "cards": {
+          "median_s": 7.767049999999999,
+          "walls_s": [
+            7.8858,
+            7.6483
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        },
+        "effects": {
+          "median_s": 6.6027000000000005,
+          "walls_s": [
+            6.4343,
+            6.7711
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        },
+        "footage": {
+          "median_s": 15.03265,
+          "walls_s": [
+            15.075,
+            14.9903
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        }
+      },
+      "total_s": 29.4024,
+      "valid": true
+    },
+    {
+      "name": "two Skia GPU contexts",
+      "env": {
+        "FFRAMES_GPU_CONTEXTS": "2"
+      },
+      "note": null,
+      "scenes": {
+        "cards": {
+          "median_s": 7.15695,
+          "walls_s": [
+            7.2455,
+            7.0684
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        },
+        "effects": {
+          "median_s": 6.2991,
+          "walls_s": [
+            6.4461,
+            6.1521
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        },
+        "footage": {
+          "median_s": 15.550149999999999,
+          "walls_s": [
+            15.661,
+            15.4393
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        }
+      },
+      "total_s": 29.0062,
+      "valid": true
+    },
+    {
+      "name": "x264 sizes its own thread pool per segment instead of fframes' one thread (what a plain ffmpeg libx264 does)",
+      "env": {
+        "FFRAMES_X264_THREADS": "0"
+      },
+      "note": null,
+      "scenes": {
+        "cards": {
+          "median_s": 6.2386,
+          "walls_s": [
+            6.2629,
+            6.2143
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        },
+        "effects": {
+          "median_s": 5.935499999999999,
+          "walls_s": [
+            5.9849,
+            5.8861
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        },
+        "footage": {
+          "median_s": 14.062100000000001,
+          "walls_s": [
+            13.9839,
+            14.1403
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        }
+      },
+      "total_s": 26.2362,
+      "valid": true
+    },
+    {
+      "name": "6 encoder threads (9 frame generators, fewer parallel x264 segments)",
+      "env": {
+        "FFRAMES_ENCODER_THREADS": "6"
+      },
+      "note": null,
+      "scenes": {
+        "cards": {
+          "median_s": null,
+          "walls_s": [
+            7.0675
+          ],
+          "statuses": [
+            "failed",
+            "ok"
+          ]
+        },
+        "effects": {
+          "median_s": 6.44395,
+          "walls_s": [
+            6.5624,
+            6.3255
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        },
+        "footage": {
+          "median_s": 17.0975,
+          "walls_s": [
+            17.6588,
+            16.5362
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        }
+      },
+      "total_s": null,
+      "valid": false
+    },
+    {
+      "name": "24 encoder threads (36 frame generators, more parallel x264 segments)",
+      "env": {
+        "FFRAMES_ENCODER_THREADS": "24"
+      },
+      "note": null,
+      "scenes": {
+        "cards": {
+          "median_s": 7.5252,
+          "walls_s": [
+            7.955,
+            7.0954
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        },
+        "effects": {
+          "median_s": 6.54895,
+          "walls_s": [
+            6.5508,
+            6.5471
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        },
+        "footage": {
+          "median_s": 15.46585,
+          "walls_s": [
+            15.2506,
+            15.6811
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        }
+      },
+      "total_s": 29.54,
+      "valid": true
+    },
+    {
+      "name": "convert frames to YUV on the CPU instead of the GPU",
+      "env": {
+        "FFRAMES_FRAME_EXPORT": "cpu"
+      },
+      "note": null,
+      "scenes": {
+        "cards": {
+          "median_s": 7.11585,
+          "walls_s": [
+            6.9995,
+            7.2322
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        },
+        "effects": {
+          "median_s": 6.60785,
+          "walls_s": [
+            6.6425,
+            6.5732
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        },
+        "footage": {
+          "median_s": 15.649149999999999,
+          "walls_s": [
+            15.5968,
+            15.7015
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        }
+      },
+      "total_s": 29.37285,
+      "valid": true
+    },
+    {
+      "name": "Skia on the CPU instead of Vulkan on the A100",
+      "env": {
+        "FFRAMES_RENDERER": "skia-cpu"
+      },
+      "note": null,
+      "scenes": {
+        "cards": {
+          "median_s": 9.591550000000002,
+          "walls_s": [
+            9.768,
+            9.4151
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        },
+        "effects": {
+          "median_s": 16.139200000000002,
+          "walls_s": [
+            16.1966,
+            16.0818
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        },
+        "footage": {
+          "median_s": 13.9605,
+          "walls_s": [
+            14.0225,
+            13.8985
+          ],
+          "statuses": [
+            "ok",
+            "ok"
+          ]
+        }
+      },
+      "total_s": 39.691250000000004,
+      "valid": true
+    }
+  ],
+  "winner": {
+    "name": "x264 sizes its own thread pool per segment instead of fframes' one thread (what a plain ffmpeg libx264 does)",
+    "env": {
+      "FFRAMES_X264_THREADS": "0"
+    },
+    "total_s": 26.2362,
+    "tied_with": []
+  },
+  "final": true,
+  "finished": "2026-12-31T10:16:35.630+00:00",
+  "note": "each entry renders every sweep scene twice after clean.sh with the entry's env on the tuned command; total_s is the sum of per-scene medians; the entry with the lowest total_s that produced a valid file every time wins"
+}

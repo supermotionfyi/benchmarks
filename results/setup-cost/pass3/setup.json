@@ -1,0 +1,262 @@
+{
+  "harness_version": "1.0.0",
+  "session": "pass3",
+  "created": "2026-12-31T12:43:09.689+00:00",
+  "argv": "harness/run.py setup --results-dir results/setup-cost --name pass3",
+  "install_timeout_s": 3600,
+  "rebuild_scenes": [
+    "title"
+  ],
+  "rebuild_track": "default",
+  "rebuild_change": "touch-script",
+  "isolate_setup_env": true,
+  "machine": {
+    "captured": "2026-12-31T12:43:09.359+00:00",
+    "system": "Linux",
+    "kernel": "6.6.159+",
+    "kernel_version": "#1 SMP Thu Oct 22 03:07:54 UTC 2026",
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "cpu_count": 12,
+    "memory_proc_root": "/proc",
+    "os_release": {
+      "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+      "NAME": "Ubuntu",
+      "VERSION_ID": "24.04",
+      "VERSION": "24.04.5 LTS (Noble Numbat)",
+      "VERSION_CODENAME": "noble",
+      "ID": "ubuntu",
+      "ID_LIKE": "debian",
+      "HOME_URL": "https://www.ubuntu.com/",
+      "SUPPORT_URL": "https://help.ubuntu.com/",
+      "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+      "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+      "UBUNTU_CODENAME": "noble",
+      "LOGO": "ubuntu-logo"
+    },
+    "mem_total_bytes": 179370455040,
+    "swap_total_bytes": 0,
+    "mem_available_bytes": 175977074688,
+    "kernel_cmdline": "BOOT_IMAGE=/syslinux/vmlinuz.A init=/usr/lib/systemd/systemd rootwait ro noresume loglevel=7 console=tty1 console=ttyS0,115200 security=apparmor virtio_net.napi_tx=1 nmi_watchdog=0 csm.disabled=1 loadpin.exclude=kernel-module,firmware modules-load=loadpin_trigger firmware_class.path=/var/lib/nvidia/firmware module.sig_enforce=1 dm_verity.error_behavior=3 dm_verity.max_bios=-1 dm_verity.dev_wait=1 i915.modeset=1 cros_efi root=/dev/dm-0 \"dm-mod.create=vroot,,,ro,0 4077568 verity 0 PARTUUID=70218158-69FE-8F4C-9A72-ECD227D09A0C PARTUUID=70218158-69FE-8F4C-9A72-ECD227D09A0C 4096 4096 509696 509696 sha256 911aa67cfd2a44dfe71b69b098a9f44473baec611c2b44608f5844a51ded1f29 bacbc179d4582e283b30d9c50f48d4bad9a88472a486afd89c117810dd64d799\" mitigations=off retbleed=off psi=1",
+    "cpu_governor": null,
+    "cpu_governor_driver": null,
+    "lscpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "12",
+      "Model name": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "CPU family": "6",
+      "Model": "85",
+      "Thread(s) per core": "2",
+      "Core(s) per socket": "6",
+      "Socket(s)": "1",
+      "Stepping": "7",
+      "avx2": true,
+      "avx512f": true,
+      "Hypervisor vendor": "KVM",
+      "L1d cache": "192 KiB (6 instances)",
+      "L1i cache": "192 KiB (6 instances)",
+      "L2 cache": "6 MiB (6 instances)",
+      "L3 cache": "38.5 MiB (1 instance)",
+      "NUMA node(s)": "1"
+    },
+    "nvidia_smi": [
+      "NVIDIA A100-SXM4-80GB, 580.82.07, 81920 MiB"
+    ],
+    "loadavg": [
+      4.4619140625,
+      5.794921875,
+      6.56982421875
+    ]
+  },
+  "versions": {
+    "ffmpeg": {
+      "argv": [
+        "ffmpeg",
+        "-version"
+      ],
+      "path": "/usr/bin/ffmpeg",
+      "returncode": 0,
+      "output": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers\nbuilt with gcc 13 (Ubuntu 13.2.0-23ubuntu3)\nconfiguration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared\nlibavutil      58. 29.100 / 58. 29.100\nlibavcodec     60. 31.102 / 60. 31.102\nlibavformat    60. 16.100 / 60. 16.100\nlibavdevice    60.  3.100 / 60.  3.100\nlibavfilter     9. 12.100 /  9. 12.100\nlibswscale      7.  5.100 /  7.  5.100\nlibswresample   4. 12.100 /  4. 12.100\nlibpostproc    57.  3.100 / 57.  3.100",
+      "first_line": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+      "configuration": "configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared"
+    },
+    "ffprobe": {
+      "argv": [
+        "ffprobe",
+        "-version"
+      ],
+      "path": "/usr/bin/ffprobe",
+      "returncode": 0,
+      "output": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers\nbuilt with gcc 13 (Ubuntu 13.2.0-23ubuntu3)\nconfiguration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared\nlibavutil      58. 29.100 / 58. 29.100\nlibavcodec     60. 31.102 / 60. 31.102\nlibavformat    60. 16.100 / 60. 16.100\nlibavdevice    60.  3.100 / 60.  3.100\nlibavfilter     9. 12.100 /  9. 12.100\nlibswscale      7.  5.100 /  7.  5.100\nlibswresample   4. 12.100 /  4. 12.100\nlibpostproc    57.  3.100 / 57.  3.100",
+      "first_line": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
+      "configuration": "configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared"
+    },
+    "others": {
+      "node": {
+        "path": "/content/bench/node/bin/node",
+        "output": "v24.24.0"
+      },
+      "npm": {
+        "path": "/content/bench/node/bin/npm",
+        "output": "11.21.3"
+      },
+      "git": {
+        "path": "/usr/bin/git",
+        "output": "git version 2.43.0"
+      }
+    },
+    "tools": {
+      "fframes": {
+        "hashes": {
+          "Cargo.lock": "0acca3d91e72728ff96fe633e8440fbc479c992b8bf303b165767207f3a89b98",
+          "NOTES.md": "38e32f84b101f6225eaa9cc11c1291e4d8b612358b620bafcba881202fd07ed6",
+          "clean.sh": "634fa8c323d82165ccce3b1781b98ce6a22961dcc2b3886368b133031ece8ecc",
+          "rebuild.sh": "8e75b4517979435a01215714a66e1273bd1582662ce77995df92fca4892b106a",
+          "render.sh": "8da85b961ac10383e5ffd32a2ddead82d76dc6ae616382215184a2cea8961feb",
+          "setup.sh": "68804eaa62f4b5cf31ac01334269a4925f8a90ba60bd051031a4fbe6fbc67f20",
+          "sweep.json": "b95195989fd2115072d2ed95a872779fda1bb476fd29eace307bd3833b2270d8",
+          "touch.sh": "a6646bac79803e058c87fa76215153226174dcf089844956545d0a97f8c9a0f6"
+        },
+        "lockfiles": [
+          "Cargo.lock"
+        ],
+        "versions_sh": null
+      },
+      "hyperframes": {
+        "hashes": {
+          "NOTES.md": "35a9e23c957e9cfb80fb368b095bd2525e74a59e0f409bee33a03fdf45534018",
+          "clean.sh": "b3078105ca3ddd65ecc0848c4cc5cac61161da4e653b4c99b60ca174d7e86567",
+          "package-lock.json": "b0177ffb2e194991731f9b3dea0048b63b5b33777954d2ee36b11e396d812abb",
+          "rebuild.sh": "22385d6d3d0b6f21eb2f353bb41cf8a93c18dff5d9d6089ffafc3258c74dedbd",
+          "render.sh": "8f51254c9566714acb17ddc4a54c54d9010f4646a9bbefd5ace33009b4ebf068",
+          "setup.sh": "4a56a7077caab35edfb6957e2e8904477dac040fc436e23f6d91bf3fd416e259",
+          "sweep.json": "ea2690e91593ec7f27e426f7a4e647e8ed2761c183f99f8b7b3b6adcfe4367a2"
+        },
+        "lockfiles": [
+          "package-lock.json"
+        ],
+        "versions_sh": null
+      },
+      "remotion": {
+        "hashes": {
+          "NOTES.md": "1743836ca75d353699b0fc60b9b0137b761b3ad6fcf93b7391cb97a7b7aaec50",
+          "clean.sh": "7d2b5afebf45f67591d47cfae87731846526efc5b1e945f1f8e9dbc112309987",
+          "package-lock.json": "00fd9814b1975c8bba2d764d3623119de45a8b3292f651b0f7f0b67566d9af4f",
+          "rebuild.sh": "a60df70f6020bceeaff76538b05f65d5597086db673dd7a340b52ef80192abcc",
+          "render.sh": "b7fdaa44ab544bbfb7adc64f830dc128442a9c761fab096f71fe8ae7cd8dbfcd",
+          "setup.sh": "a66f5b22271b6cdde1f65d836deabbd5594c6ae713b593ed05779ab3f6452a0b",
+          "sweep.json": "d99b8ff78c43faff36b3a20cac0f68c4dedd3d13715d05d8f5b108878daff9f6"
+        },
+        "lockfiles": [
+          "package-lock.json"
+        ],
+        "versions_sh": null
+      },
+      "supermotion": {
+        "hashes": {
+          "NOTES.md": "c161825cd530f0963d8792634be680680d880736b065040ee22d9b8b0dd223fb",
+          "clean.sh": "398079abf7eee0803a0d164ed18e56737338e78a4e897e745b192d5910307441",
+          "rebuild.sh": "5903ebf656eeaac32aae1936cf3261e6823fbce8e3701ad20dde4ae18de3e16d",
+          "render.sh": "9dc23ab0ceac4f7b3a5f210dd09f47c7bcc5ffc63e91142ce073cbb76de08408",
+          "setup.sh": "550f0d4f45f5f90af61cc35ba9faa9a0bb0896202f19c49d98d5a2d6009f65ae",
+          "sweep.json": "fc36d024b01789abbc91d164af1707acf8c5e65750333ce3068e9e4631e5a97e"
+        },
+        "lockfiles": [],
+        "versions_sh": null
+      }
+    },
+    "git": {
+      "commit": "44fef2e3100223c788a9e07d53b534ee9d6452f9",
+      "dirty_tool_files": []
+    },
+    "env": {
+      "PATH": "/content/bench/node/bin:/opt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/tools/node/bin:/tools/google-cloud-sdk/bin",
+      "LANG": "en_US.UTF-8",
+      "LC_ALL": "en_US.UTF-8",
+      "SHELL": "/bin/bash",
+      "TERM": "xterm-color"
+    }
+  },
+  "tools": {
+    "fframes": {
+      "hashes": {
+        "Cargo.lock": "0acca3d91e72728ff96fe633e8440fbc479c992b8bf303b165767207f3a89b98",
+        "NOTES.md": "38e32f84b101f6225eaa9cc11c1291e4d8b612358b620bafcba881202fd07ed6",
+        "clean.sh": "634fa8c323d82165ccce3b1781b98ce6a22961dcc2b3886368b133031ece8ecc",
+        "rebuild.sh": "8e75b4517979435a01215714a66e1273bd1582662ce77995df92fca4892b106a",
+        "render.sh": "8da85b961ac10383e5ffd32a2ddead82d76dc6ae616382215184a2cea8961feb",
+        "setup.sh": "68804eaa62f4b5cf31ac01334269a4925f8a90ba60bd051031a4fbe6fbc67f20",
+        "sweep.json": "b95195989fd2115072d2ed95a872779fda1bb476fd29eace307bd3833b2270d8",
+        "touch.sh": "a6646bac79803e058c87fa76215153226174dcf089844956545d0a97f8c9a0f6"
+      }
+    },
+    "hyperframes": {
+      "hashes": {
+        "NOTES.md": "35a9e23c957e9cfb80fb368b095bd2525e74a59e0f409bee33a03fdf45534018",
+        "clean.sh": "b3078105ca3ddd65ecc0848c4cc5cac61161da4e653b4c99b60ca174d7e86567",
+        "package-lock.json": "b0177ffb2e194991731f9b3dea0048b63b5b33777954d2ee36b11e396d812abb",
+        "rebuild.sh": "22385d6d3d0b6f21eb2f353bb41cf8a93c18dff5d9d6089ffafc3258c74dedbd",
+        "render.sh": "8f51254c9566714acb17ddc4a54c54d9010f4646a9bbefd5ace33009b4ebf068",
+        "setup.sh": "4a56a7077caab35edfb6957e2e8904477dac040fc436e23f6d91bf3fd416e259",
+        "sweep.json": "ea2690e91593ec7f27e426f7a4e647e8ed2761c183f99f8b7b3b6adcfe4367a2"
+      }
+    },
+    "remotion": {
+      "hashes": {
+        "NOTES.md": "1743836ca75d353699b0fc60b9b0137b761b3ad6fcf93b7391cb97a7b7aaec50",
+        "clean.sh": "7d2b5afebf45f67591d47cfae87731846526efc5b1e945f1f8e9dbc112309987",
+        "package-lock.json": "00fd9814b1975c8bba2d764d3623119de45a8b3292f651b0f7f0b67566d9af4f",
+        "rebuild.sh": "a60df70f6020bceeaff76538b05f65d5597086db673dd7a340b52ef80192abcc",
+        "render.sh": "b7fdaa44ab544bbfb7adc64f830dc128442a9c761fab096f71fe8ae7cd8dbfcd",
+        "setup.sh": "a66f5b22271b6cdde1f65d836deabbd5594c6ae713b593ed05779ab3f6452a0b",
+        "sweep.json": "d99b8ff78c43faff36b3a20cac0f68c4dedd3d13715d05d8f5b108878daff9f6"
+      }
+    },
+    "supermotion": {
+      "hashes": {
+        "NOTES.md": "c161825cd530f0963d8792634be680680d880736b065040ee22d9b8b0dd223fb",
+        "clean.sh": "398079abf7eee0803a0d164ed18e56737338e78a4e897e745b192d5910307441",
+        "rebuild.sh": "5903ebf656eeaac32aae1936cf3261e6823fbce8e3701ad20dde4ae18de3e16d",
+        "render.sh": "9dc23ab0ceac4f7b3a5f210dd09f47c7bcc5ffc63e91142ce073cbb76de08408",
+        "setup.sh": "550f0d4f45f5f90af61cc35ba9faa9a0bb0896202f19c49d98d5a2d6009f65ae",
+        "sweep.json": "fc36d024b01789abbc91d164af1707acf8c5e65750333ce3068e9e4631e5a97e"
+      }
+    }
+  },
+  "results": {
+    "fframes": {
+      "install_status": "ok",
+      "install_wall_s": 99.1561,
+      "disk_bytes_after_install": 3375235290,
+      "rebuild": {
+        "title": 0.9028
+      }
+    },
+    "hyperframes": {
+      "install_status": "ok",
+      "install_wall_s": 12.3003,
+      "disk_bytes_after_install": 485560032,
+      "rebuild": {
+        "title": null
+      }
+    },
+    "remotion": {
+      "install_status": "ok",
+      "install_wall_s": 12.4678,
+      "disk_bytes_after_install": 620860184,
+      "rebuild": {
+        "title": null
+      }
+    },
+    "supermotion": {
+      "install_status": "ok",
+      "install_wall_s": 9.5968,
+      "disk_bytes_after_install": 714935634,
+      "rebuild": {
+        "title": null
+      }
+    }
+  },
+  "final": true,
+  "finished": "2026-12-31T12:46:26.272+00:00"
+}
