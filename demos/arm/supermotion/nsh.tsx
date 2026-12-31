@@ -1,4 +1,4 @@
-import { mount } from "nsh";
+import { computed, mount } from "nsh";
 import {
   AbsoluteFill,
   Audio,
@@ -123,27 +123,12 @@ function LabSceneSlice(props: { t: () => number }) {
     return { pos, target, strength };
   };
 
-  let dustCacheT = Number.NaN;
-  let dustCache: PointCloud = EMPTY_POINTS;
-  const dustData = () => {
-    const cur = t();
-    if (cur === dustCacheT) return dustCache;
+  const dustData = computed(() => {
     const f = face();
     const beamStrength = f.beam * (f.eye / 7) * clamp(f.lid, 0, 1);
-    dustCache = dustPoints(cur, q(), beamStrength) ?? EMPTY_POINTS;
-    dustCacheT = cur;
-    return dustCache;
-  };
-
-  let sparkCacheT = Number.NaN;
-  let sparkCache: PointCloud = EMPTY_POINTS;
-  const sparkData = () => {
-    const cur = t();
-    if (cur === sparkCacheT) return sparkCache;
-    sparkCache = sparkPoints(cur) ?? EMPTY_POINTS;
-    sparkCacheT = cur;
-    return sparkCache;
-  };
+    return dustPoints(t(), q(), beamStrength) ?? EMPTY_POINTS;
+  });
+  const sparkData = computed(() => sparkPoints(t()) ?? EMPTY_POINTS);
 
   return (
     <Scene3D

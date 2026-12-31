@@ -11,6 +11,7 @@
 #
 #   SUPERMOTION_BIN   where the binary goes (default: bin/supermotion next to this script)
 #   SUPERMOTION_FROM_SOURCE=1   the same as --from-source, for reproduce.sh and reproduce-demos.sh
+#   SUPERMOTION_NEXT=1   build the locked commit with next.patch, the unreleased speed work the demo results use
 #   --from-source     build the locked commit with Rust (.rustup, .cargo and build in this folder)
 #   --force           install again even when the program is already there
 set -eu
@@ -23,6 +24,7 @@ STAMP=$HERE/.built
 FORCE=0
 MODE=release
 [ "${SUPERMOTION_FROM_SOURCE:-0}" != 1 ] || MODE=source
+[ "${SUPERMOTION_NEXT:-0}" != 1 ] || MODE=next
 for arg in "$@"; do
     case "$arg" in
         --force) FORCE=1 ;;
@@ -75,7 +77,7 @@ if [ "$(uname -s)" = Linux ] && command -v apt-get >/dev/null 2>&1; then
     fi
 fi
 
-if [ "$MODE" = source ]; then
+if [ "$MODE" != release ]; then
 # --- the Rust toolchain, inside the folder ---------------------------------------------------
 export RUSTUP_HOME=$HERE/.rustup
 export CARGO_HOME=$HERE/.cargo
@@ -198,6 +200,10 @@ git remote add origin "$SUPERMOTION_REPO"
 git fetch -q --depth 1 origin "$SUPERMOTION_COMMIT"
 git checkout -q --detach FETCH_HEAD
 [ "$(git rev-parse HEAD)" = "$SUPERMOTION_COMMIT" ] || fail "checkout is $(git rev-parse HEAD), not $SUPERMOTION_COMMIT"
+if [ "$MODE" = next ]; then
+    log "applying next.patch"
+    git apply "$HERE/next.patch"
+fi
 
 log "building with: cargo build --release --locked -p supermotion (output in $TARGET)"
 export CARGO_TARGET_DIR=$TARGET
@@ -206,7 +212,7 @@ export CARGO_TARGET_DIR=$TARGET
 
 mkdir -p "$(dirname "$BIN")"
 cp "$TARGET/release/supermotion" "$BIN"
-printf 'source %s\n' "$SUPERMOTION_COMMIT" >"$STAMP"
+printf '%s %s\n' "$MODE" "$SUPERMOTION_COMMIT" >"$STAMP"
 log "built $("$BIN" --version) at $BIN"
 fi
 

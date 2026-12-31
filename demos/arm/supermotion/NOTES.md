@@ -235,6 +235,10 @@ Remaining differences are the items below.
   Super Motion's `motionBlur` accumulates pre-tonemap linear HDR radiance over sub-frames
   before bloom, tone mapping and post. Sample count, offsets, shutter angle and window
   match; the remaining difference is the engine's accumulation/tone-mapping order.
+- **Spark blur.** Dust and sparks are held in `computed`, which lets the animation run on
+  several threads. Super Motion does not update a `computed` for each motion blur sample, so
+  the sparks are blurred less in 47 of the 2216 frames (924-970). The other frames match the
+  version without `computed` exactly.
 - **Particles.** Dust and sparks use the same seeded formulas, counts (up to 4000 dust
   candidates culled by the eye beam cone, 8-dot spark trails at 1.5/FPS), sizes, colours
   and additive blending, built as `Points3D` soft circular discs (billboard quads sorted
