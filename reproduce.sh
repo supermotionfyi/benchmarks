@@ -249,6 +249,7 @@ main() {
     [ -n "$tools" ] || fail "no tool matches"
     echo "tools: $tools"
     echo "results: $RESULTS"
+    [ "$DRY_RUN" = 1 ] || bash harness/gpu-driver.sh
     [ "$DRY_RUN" = 1 ] || record_machine
     if [ "$SKIP_SETUP" = 0 ]; then
         setup_in_place

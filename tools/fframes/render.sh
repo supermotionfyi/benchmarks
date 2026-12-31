@@ -21,6 +21,13 @@ esac
 
 cd "$(dirname "$0")"
 
+# fframes takes the first Vulkan device it is given, so a software driver must not be listed first.
+if [[ -z "${VK_DRIVER_FILES:-}" ]]; then
+  for icd in /usr/share/vulkan/icd.d/nvidia_icd.json /etc/vulkan/icd.d/nvidia_icd.json; do
+    if [[ -f "$icd" ]]; then export VK_DRIVER_FILES="$icd"; break; fi
+  done
+fi
+
 renderer_args=()
 case "${FFRAMES_RENDERER:-gpu}" in
   gpu) ;;

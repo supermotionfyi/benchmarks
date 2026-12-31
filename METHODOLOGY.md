@@ -27,6 +27,7 @@ Every output is compared with the other tools at 10 frames, `round(k * (frames -
 
 ## Measuring
 - One machine, one job at a time, nothing else running. Machine, driver and all versions are recorded.
+- Before anything else, `harness/gpu-driver.sh` registers the NVIDIA driver with EGL and Vulkan where the machine image forgot to. Without it Chrome and FFrames draw in software on Google Colab while Super Motion finds the GPU by itself.
 - Wall time of the whole command, from launch to closed file. Includes start-up and bundling.
 - First run is reported as cold. Then 5 measured runs, order shuffled between tools with a recorded seed. Median, minimum and maximum are published.
 - Caches a tool keeps between runs are cleared before every measured run if they hold anything made from a scene or its assets. What a tool has learned about the machine, such as a GPU check, stays, as do its own compiled code caches. Installed packages, browsers and compiled binaries stay. FFrames compiles the video into a program, so its compile time is reported in its own column, next to totals with and without it. What each `clean.sh` deletes is listed in the results.
@@ -42,3 +43,4 @@ Super Motion's own project wrote this. To offset that, each other tool is set up
 - 2026-12-31, before any timed run: a review of the scene files found wording two people could read differently (gradient direction, radians, text position, draw order, a jump in the effects gradient). Each was given one meaning in `scenes/`. The comparison frames and SSIM limit, the encoder rule for the tuned track, the FFrames totals and the PSS memory figure were also made explicit.
 - 2026-12-31, before any timed run: added the setup cost table (compile time, rebuild time, disk space).
 - 2026-12-31, before any timed run: caches that only describe the machine are kept, and tuned settings are chosen by a sweep on the benchmark machine. HyperFrames 0.10.84 has no x264 preset setting and uses `faster`, which is quicker than the `medium` used elsewhere; its rows will say so.
+- 2026-12-31, before any timed run: added the GPU driver step above, after a trial showed the browser-based tools were not reaching the GPU.
