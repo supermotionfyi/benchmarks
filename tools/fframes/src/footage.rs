@@ -13,17 +13,20 @@ const LOWER_THIRD_Y: f32 = 886.0;
 const LOWER_THIRD_START_X: f32 = -800.0;
 const CLIP_SECONDS: f64 = 10.0;
 const PIP_CLIP_START_SECONDS: f64 = 60.0 / FPS as f64;
+const PIP_WRAP_SECONDS: f64 = CLIP_SECONDS - PIP_CLIP_START_SECONDS;
 
 pub struct Footage<'a> {
     main: Clip<'a>,
     pip: Clip<'a>,
+    pip_wrapped: Clip<'a>,
 }
 
 impl Default for Footage<'_> {
     fn default() -> Self {
         Self {
             main: Clip::new("clip.mp4", 0.0..CLIP_SECONDS),
-            pip: Clip::new("clip.mp4", PIP_CLIP_START_SECONDS..CLIP_SECONDS).looping(),
+            pip: Clip::new("clip.mp4", PIP_CLIP_START_SECONDS..CLIP_SECONDS),
+            pip_wrapped: Clip::new("clip.mp4", 0.0..PIP_CLIP_START_SECONDS).at(PIP_WRAP_SECONDS as f32),
         }
     }
 }
@@ -32,7 +35,8 @@ impl Footage<'_> {
     pub fn render(&self, frame: Frame, ctx: &FFramesContext<'_, '_>) -> Svgr<'static> {
         let f = frame.index as f32;
         let main = self.main.image(&frame, ctx);
-        let pip = self.pip.image_at_width(&frame, ctx, PIP_WIDTH as u32);
+        let pip = if (frame.index as f64) < PIP_WRAP_SECONDS * FPS as f64 { &self.pip } else { &self.pip_wrapped }
+            .image_at_width(&frame, ctx, PIP_WIDTH as u32);
         let lower_third_x = LOWER_THIRD_START_X + (LOWER_THIRD_X - LOWER_THIRD_START_X) * ease((f - 15.0) / 24.0);
         let shadow_x = PIP_X - SHADOW_MARGIN;
         let shadow_y = PIP_Y + SHADOW_OFFSET_Y - SHADOW_MARGIN;
