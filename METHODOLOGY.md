@@ -30,6 +30,7 @@ Every output is compared with the other tools at 10 frames, `round(k * (frames -
 - Wall time of the whole command, from launch to closed file. Includes start-up and bundling.
 - First run is reported as cold. Then 5 measured runs, order shuffled between tools with a recorded seed. Median, minimum and maximum are published.
 - Caches a tool keeps between runs are cleared before every measured run. Installed packages, browsers and compiled binaries stay. FFrames compiles the video into a program, so its compile time is reported in its own column, next to totals with and without it. What each `clean.sh` deletes is listed in the results.
+- Setup cost has its own table, for every tool: install or compile time from an empty folder, time to rebuild after changing one line of a scene, and disk space used by packages, browsers, toolchains and build output. FFrames compiles each video project with Rust, so this is part of using it. Super Motion is also compiled from source here, because this version has no release to download; users of a released binary skip that step, and the table says so.
 - Peak memory is the sum over the whole process tree, sampled every 50 ms. The main figure is proportional set size (PSS), which splits shared pages between processes, so browser-based tools are not charged twice. Plain resident size is published too.
 - Every file is checked with ffprobe: frame count, size, pixel format, duration, audio.
 - Failures, crashes and unsupported scenes are published as such.
@@ -39,3 +40,4 @@ Super Motion's own project wrote this. To offset that, each other tool is set up
 
 ## Changes
 - 2026-12-31, before any timed run: a review of the scene files found wording two people could read differently (gradient direction, radians, text position, draw order, a jump in the effects gradient). Each was given one meaning in `scenes/`. The comparison frames and SSIM limit, the encoder rule for the tuned track, the FFrames totals and the PSS memory figure were also made explicit.
+- 2026-12-31, before any timed run: added the setup cost table (compile time, rebuild time, disk space).
