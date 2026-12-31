@@ -51,22 +51,22 @@ Peak memory in GiB, tuned, for the whole process tree.
 
 ### Setup cost
 
-Median of 3 installs from an empty folder and empty caches, downloads included. The disk figure includes about 40 MB of this benchmark's own assets for most tools.
+Median of 3 installs from an empty folder and empty caches, downloads included. Every tool needs ffmpeg, so it has its own column. This benchmark's test files are left out.
 
-| Tool | Install, first compile included (s) | Extra compile time after changing one line (s) | Disk after install (GB) |
-|---|---:|---:|---:|
-| Super Motion | 9.7 | no compile step | 0.71 |
-| FFrames | 99.7 | 0.86 | 3.38 |
-| HyperFrames | 12.2 | no compile step | 0.49 |
-| Remotion | 12.1 | no compile step | 0.62 |
+| Tool | Install, first compile included (s) | Extra compile time after changing one line (s) | Disk without ffmpeg (GB) | Its ffmpeg (GB) |
+|---|---:|---:|---:|---:|
+| Super Motion | 9.5 | no compile step | 0.13 | 0.36 |
+| FFrames | 99.7 | 0.86 | 2.03 | 1.34 |
+| HyperFrames | 12.2 | no compile step | 0.45 | uses the system's |
+| Remotion | 12.1 | no compile step | 0.56 | 0.03 |
 
-An FFrames video is a Rust program, so it needs a Rust toolchain and a compile before the first render. The others are installed ready-made and read the scene files. Super Motion's figure includes its own copy of ffmpeg; FFrames links ffmpeg in, Remotion brings its own, and HyperFrames uses the system's.
+An FFrames video is a Rust program, so it needs a Rust toolchain and a compile before the first render. The others are installed ready-made and read the scene files. Super Motion needs ffmpeg 9.1 or newer, and Ubuntu 24.04 has 6.1, so its setup downloads one; with 9.1 already installed it needs only the first figure. FFrames links ffmpeg into the video program, and its figure is the downloaded archives and the build folder of its ffmpeg crate. Remotion brings a small build of its own.
 
 ### Raw data
 
 - [Full report](results/c84544c9ddb2-2026-12-31-1002/benchmark/report/report.md): every scene, chart, sweep, encoder setting and run order.
 - [Picture comparison](results/c84544c9ddb2-2026-12-31-1002/benchmark/compare/compare.md): the same 10 frames from each tool, side by side. Every pair is above 0.95 SSIM.
-- [Setup cost, 3 passes](results/setup-cost/). These replace the setup table in the full report; [METHODOLOGY.md](METHODOLOGY.md#changes) says why.
+- [Setup cost, 3 passes](results/setup-cost/), with [newer passes for Super Motion](results/setup-cost-supermotion/) and [how the disk space was split](results/setup-cost-supermotion/disk-split.json). These replace the setup table in the full report; [METHODOLOGY.md](METHODOLOGY.md#changes) says why.
 
 The rendered videos are not in the repository because of their size. Their SHA-256 sums are in the run files.
 

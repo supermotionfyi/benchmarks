@@ -136,11 +136,11 @@ else
         curl -fsSL --retry 3 -o "$tmp/$archive" "$FFMPEG_BASE/releases/download/$FFMPEG_RELEASE/$archive"
         [ "$(sha256_of "$tmp/$archive")" = "$expected" ] || fail "$archive does not match its SHA-256"
         mkdir -p "$HERE/ffmpeg"
-        # Only the programs and the licence: the documentation is most of the archive.
+        # Only what supermotion runs, and the licence: ffplay alone is 180 MB.
         tar_wildcards=""
         if tar --version 2>/dev/null | grep -q GNU; then tar_wildcards=--wildcards; fi
         # shellcheck disable=SC2086
-        tar -xJf "$tmp/$archive" -C "$HERE/ffmpeg" --strip-components=1 $tar_wildcards '*/bin/*' '*/LICENSE.txt'
+        tar -xJf "$tmp/$archive" -C "$HERE/ffmpeg" --strip-components=1 $tar_wildcards '*/bin/ffmpeg' '*/bin/ffprobe' '*/LICENSE.txt'
     fi
 fi
 
