@@ -1,0 +1,253 @@
+{
+  "tool": "hyperframes",
+  "status": "ok",
+  "sweep_json": "tools/hyperframes/sweep.json",
+  "sweep_json_sha256": "2513675fae1b4931e9d82b5e02729894be5601242e85c56b5eb3ca6be85fa876",
+  "seed": 42,
+  "repeats": 1,
+  "track": "tuned",
+  "scenes": [
+    "arm",
+    "svg-in-3d",
+    "neon-triangle"
+  ],
+  "order": [
+    {
+      "entry": "workers-4",
+      "scene": "neon-triangle",
+      "repeat": 1,
+      "id": "workers-4__neon-triangle__r1"
+    },
+    {
+      "entry": "workers-4",
+      "scene": "svg-in-3d",
+      "repeat": 1,
+      "id": "workers-4__svg-in-3d__r1"
+    },
+    {
+      "entry": "workers-6",
+      "scene": "arm",
+      "repeat": 1,
+      "id": "workers-6__arm__r1"
+    },
+    {
+      "entry": "workers-4",
+      "scene": "arm",
+      "repeat": 1,
+      "id": "workers-4__arm__r1"
+    },
+    {
+      "entry": "workers-6",
+      "scene": "neon-triangle",
+      "repeat": 1,
+      "id": "workers-6__neon-triangle__r1"
+    },
+    {
+      "entry": "workers-8",
+      "scene": "svg-in-3d",
+      "repeat": 1,
+      "id": "workers-8__svg-in-3d__r1"
+    },
+    {
+      "entry": "workers-8",
+      "scene": "neon-triangle",
+      "repeat": 1,
+      "id": "workers-8__neon-triangle__r1"
+    },
+    {
+      "entry": "workers-8",
+      "scene": "arm",
+      "repeat": 1,
+      "id": "workers-8__arm__r1"
+    },
+    {
+      "entry": "workers-6",
+      "scene": "svg-in-3d",
+      "repeat": 1,
+      "id": "workers-6__svg-in-3d__r1"
+    }
+  ],
+  "runs": {
+    "workers-4__neon-triangle__r1": {
+      "status": "ok",
+      "wall_s": 13.8365,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/hyperframes__sweep__workers-4__neon-triangle__r1.render.log"
+    },
+    "workers-4__svg-in-3d__r1": {
+      "status": "ok",
+      "wall_s": 13.3774,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/hyperframes__sweep__workers-4__svg-in-3d__r1.render.log"
+    },
+    "workers-6__arm__r1": {
+      "status": "ok",
+      "wall_s": 80.8776,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/hyperframes__sweep__workers-6__arm__r1.render.log"
+    },
+    "workers-4__arm__r1": {
+      "status": "ok",
+      "wall_s": 79.3426,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/hyperframes__sweep__workers-4__arm__r1.render.log"
+    },
+    "workers-6__neon-triangle__r1": {
+      "status": "ok",
+      "wall_s": 14.7382,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/hyperframes__sweep__workers-6__neon-triangle__r1.render.log"
+    },
+    "workers-8__svg-in-3d__r1": {
+      "status": "ok",
+      "wall_s": 14.1293,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/hyperframes__sweep__workers-8__svg-in-3d__r1.render.log"
+    },
+    "workers-8__neon-triangle__r1": {
+      "status": "ok",
+      "wall_s": 14.5634,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/hyperframes__sweep__workers-8__neon-triangle__r1.render.log"
+    },
+    "workers-8__arm__r1": {
+      "status": "ok",
+      "wall_s": 80.8877,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/hyperframes__sweep__workers-8__arm__r1.render.log"
+    },
+    "workers-6__svg-in-3d__r1": {
+      "status": "ok",
+      "wall_s": 14.1056,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/hyperframes__sweep__workers-6__svg-in-3d__r1.render.log"
+    }
+  },
+  "entries": [
+    {
+      "name": "workers-4",
+      "env": {
+        "HYPERFRAMES_WORKERS": "4"
+      },
+      "note": null,
+      "scenes": {
+        "arm": {
+          "median_s": 79.3426,
+          "walls_s": [
+            79.3426
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "svg-in-3d": {
+          "median_s": 13.3774,
+          "walls_s": [
+            13.3774
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "neon-triangle": {
+          "median_s": 13.8365,
+          "walls_s": [
+            13.8365
+          ],
+          "statuses": [
+            "ok"
+          ]
+        }
+      },
+      "total_s": 106.5565,
+      "valid": true
+    },
+    {
+      "name": "workers-6",
+      "env": {
+        "HYPERFRAMES_WORKERS": "6"
+      },
+      "note": null,
+      "scenes": {
+        "arm": {
+          "median_s": 80.8776,
+          "walls_s": [
+            80.8776
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "svg-in-3d": {
+          "median_s": 14.1056,
+          "walls_s": [
+            14.1056
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "neon-triangle": {
+          "median_s": 14.7382,
+          "walls_s": [
+            14.7382
+          ],
+          "statuses": [
+            "ok"
+          ]
+        }
+      },
+      "total_s": 109.7214,
+      "valid": true
+    },
+    {
+      "name": "workers-8",
+      "env": {
+        "HYPERFRAMES_WORKERS": "8"
+      },
+      "note": null,
+      "scenes": {
+        "arm": {
+          "median_s": 80.8877,
+          "walls_s": [
+            80.8877
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "svg-in-3d": {
+          "median_s": 14.1293,
+          "walls_s": [
+            14.1293
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "neon-triangle": {
+          "median_s": 14.5634,
+          "walls_s": [
+            14.5634
+          ],
+          "statuses": [
+            "ok"
+          ]
+        }
+      },
+      "total_s": 109.5804,
+      "valid": true
+    }
+  ],
+  "winner": {
+    "name": "workers-4",
+    "env": {
+      "HYPERFRAMES_WORKERS": "4"
+    },
+    "total_s": 106.5565,
+    "tied_with": []
+  },
+  "final": true,
+  "finished": "2026-12-31T20:03:19.915+00:00",
+  "note": "each entry renders every sweep scene twice after clean.sh with the entry's env on the tuned command; total_s is the sum of per-scene medians; the entry with the lowest total_s that produced a valid file every time wins"
+}

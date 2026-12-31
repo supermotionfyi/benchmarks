@@ -1,0 +1,253 @@
+{
+  "tool": "remotion",
+  "status": "ok",
+  "sweep_json": "tools/remotion/sweep.json",
+  "sweep_json_sha256": "d9d849bfc598aa8cd6185a480a8fd91c6a8650c955e0a14b091e51486b35f1f4",
+  "seed": 42,
+  "repeats": 1,
+  "track": "tuned",
+  "scenes": [
+    "arm",
+    "svg-in-3d",
+    "neon-triangle"
+  ],
+  "order": [
+    {
+      "entry": "tabs-12",
+      "scene": "svg-in-3d",
+      "repeat": 1,
+      "id": "tabs-12__svg-in-3d__r1"
+    },
+    {
+      "entry": "tabs-4",
+      "scene": "arm",
+      "repeat": 1,
+      "id": "tabs-4__arm__r1"
+    },
+    {
+      "entry": "tabs-12",
+      "scene": "neon-triangle",
+      "repeat": 1,
+      "id": "tabs-12__neon-triangle__r1"
+    },
+    {
+      "entry": "tabs-6",
+      "scene": "neon-triangle",
+      "repeat": 1,
+      "id": "tabs-6__neon-triangle__r1"
+    },
+    {
+      "entry": "tabs-6",
+      "scene": "svg-in-3d",
+      "repeat": 1,
+      "id": "tabs-6__svg-in-3d__r1"
+    },
+    {
+      "entry": "tabs-12",
+      "scene": "arm",
+      "repeat": 1,
+      "id": "tabs-12__arm__r1"
+    },
+    {
+      "entry": "tabs-4",
+      "scene": "svg-in-3d",
+      "repeat": 1,
+      "id": "tabs-4__svg-in-3d__r1"
+    },
+    {
+      "entry": "tabs-4",
+      "scene": "neon-triangle",
+      "repeat": 1,
+      "id": "tabs-4__neon-triangle__r1"
+    },
+    {
+      "entry": "tabs-6",
+      "scene": "arm",
+      "repeat": 1,
+      "id": "tabs-6__arm__r1"
+    }
+  ],
+  "runs": {
+    "tabs-12__svg-in-3d__r1": {
+      "status": "ok",
+      "wall_s": 18.595,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/remotion__sweep__tabs-12__svg-in-3d__r1.render.log"
+    },
+    "tabs-4__arm__r1": {
+      "status": "ok",
+      "wall_s": 66.675,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/remotion__sweep__tabs-4__arm__r1.render.log"
+    },
+    "tabs-12__neon-triangle__r1": {
+      "status": "ok",
+      "wall_s": 10.6307,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/remotion__sweep__tabs-12__neon-triangle__r1.render.log"
+    },
+    "tabs-6__neon-triangle__r1": {
+      "status": "ok",
+      "wall_s": 10.4505,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/remotion__sweep__tabs-6__neon-triangle__r1.render.log"
+    },
+    "tabs-6__svg-in-3d__r1": {
+      "status": "ok",
+      "wall_s": 15.7034,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/remotion__sweep__tabs-6__svg-in-3d__r1.render.log"
+    },
+    "tabs-12__arm__r1": {
+      "status": "ok",
+      "wall_s": 68.0896,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/remotion__sweep__tabs-12__arm__r1.render.log"
+    },
+    "tabs-4__svg-in-3d__r1": {
+      "status": "ok",
+      "wall_s": 15.3956,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/remotion__sweep__tabs-4__svg-in-3d__r1.render.log"
+    },
+    "tabs-4__neon-triangle__r1": {
+      "status": "ok",
+      "wall_s": 11.7499,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/remotion__sweep__tabs-4__neon-triangle__r1.render.log"
+    },
+    "tabs-6__arm__r1": {
+      "status": "ok",
+      "wall_s": 63.6728,
+      "reason": null,
+      "log": "/content/fastres/c84544c9ddb2-fast/benchmark/logs/remotion__sweep__tabs-6__arm__r1.render.log"
+    }
+  },
+  "entries": [
+    {
+      "name": "tabs-4",
+      "env": {
+        "REMOTION_CONCURRENCY": "4"
+      },
+      "note": null,
+      "scenes": {
+        "arm": {
+          "median_s": 66.675,
+          "walls_s": [
+            66.675
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "svg-in-3d": {
+          "median_s": 15.3956,
+          "walls_s": [
+            15.3956
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "neon-triangle": {
+          "median_s": 11.7499,
+          "walls_s": [
+            11.7499
+          ],
+          "statuses": [
+            "ok"
+          ]
+        }
+      },
+      "total_s": 93.8205,
+      "valid": true
+    },
+    {
+      "name": "tabs-6",
+      "env": {
+        "REMOTION_CONCURRENCY": "6"
+      },
+      "note": null,
+      "scenes": {
+        "arm": {
+          "median_s": 63.6728,
+          "walls_s": [
+            63.6728
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "svg-in-3d": {
+          "median_s": 15.7034,
+          "walls_s": [
+            15.7034
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "neon-triangle": {
+          "median_s": 10.4505,
+          "walls_s": [
+            10.4505
+          ],
+          "statuses": [
+            "ok"
+          ]
+        }
+      },
+      "total_s": 89.8267,
+      "valid": true
+    },
+    {
+      "name": "tabs-12",
+      "env": {
+        "REMOTION_CONCURRENCY": "12"
+      },
+      "note": null,
+      "scenes": {
+        "arm": {
+          "median_s": 68.0896,
+          "walls_s": [
+            68.0896
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "svg-in-3d": {
+          "median_s": 18.595,
+          "walls_s": [
+            18.595
+          ],
+          "statuses": [
+            "ok"
+          ]
+        },
+        "neon-triangle": {
+          "median_s": 10.6307,
+          "walls_s": [
+            10.6307
+          ],
+          "statuses": [
+            "ok"
+          ]
+        }
+      },
+      "total_s": 97.31530000000001,
+      "valid": true
+    }
+  ],
+  "winner": {
+    "name": "tabs-6",
+    "env": {
+      "REMOTION_CONCURRENCY": "6"
+    },
+    "total_s": 89.8267,
+    "tied_with": []
+  },
+  "final": true,
+  "finished": "2026-12-31T20:08:11.963+00:00",
+  "note": "each entry renders every sweep scene twice after clean.sh with the entry's env on the tuned command; total_s is the sum of per-scene medians; the entry with the lowest total_s that produced a valid file every time wins"
+}

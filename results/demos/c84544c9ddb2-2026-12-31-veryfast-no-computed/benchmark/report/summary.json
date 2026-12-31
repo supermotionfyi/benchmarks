@@ -1,0 +1,43 @@
+{
+  "sessions": [
+    "benchmark"
+  ],
+  "jobs": [
+    {
+      "session": "benchmark",
+      "job": "supermotion__arm__tuned",
+      "cold_wall_s": 52.4127,
+      "wall": {
+        "median": 52.1738,
+        "min": 51.8604,
+        "max": 52.592,
+        "n": 3
+      },
+      "cpu": {
+        "median": 204.9229,
+        "min": 204.4668,
+        "max": 204.9464,
+        "n": 3
+      },
+      "compile": {
+        "median": null,
+        "min": null,
+        "max": null,
+        "n": 0
+      },
+      "memory_main": "pss",
+      "pss_mib": 1825.44140625,
+      "rss_mib": 1832.8984375,
+      "ok": 3,
+      "failed": 0,
+      "deviations": 1
+    }
+  ],
+  "charts": [
+    "wall__arm__tuned.svg",
+    "memory__arm__tuned.svg",
+    "cpu__arm__tuned.svg",
+    "total__tuned.svg",
+    "sweep__supermotion.svg"
+  ]
+}

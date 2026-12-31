@@ -1,0 +1,128 @@
+{
+  "tool": "supermotion",
+  "status": "ok",
+  "sweep_json": "tools/supermotion/sweep.json",
+  "sweep_json_sha256": "2ed5bd60de6b559c35b5d81d7b9efbd23d85edebbdc4d81cf62bf910135f3228",
+  "seed": 42,
+  "repeats": 1,
+  "track": "tuned",
+  "scenes": [
+    "arm"
+  ],
+  "order": [
+    {
+      "entry": "gpu-painters-default",
+      "scene": "arm",
+      "repeat": 1,
+      "id": "gpu-painters-default__arm__r1"
+    },
+    {
+      "entry": "gpu-painters-12",
+      "scene": "arm",
+      "repeat": 1,
+      "id": "gpu-painters-12__arm__r1"
+    },
+    {
+      "entry": "gpu-painters-8",
+      "scene": "arm",
+      "repeat": 1,
+      "id": "gpu-painters-8__arm__r1"
+    }
+  ],
+  "runs": {
+    "gpu-painters-default__arm__r1": {
+      "status": "ok",
+      "wall_s": 52.6261,
+      "reason": null,
+      "log": "/content/nocompres/c84544c9ddb2-nocomputed/benchmark/logs/supermotion__sweep__gpu-painters-default__arm__r1.render.log"
+    },
+    "gpu-painters-12__arm__r1": {
+      "status": "ok",
+      "wall_s": 52.3105,
+      "reason": null,
+      "log": "/content/nocompres/c84544c9ddb2-nocomputed/benchmark/logs/supermotion__sweep__gpu-painters-12__arm__r1.render.log"
+    },
+    "gpu-painters-8__arm__r1": {
+      "status": "ok",
+      "wall_s": 53.1899,
+      "reason": null,
+      "log": "/content/nocompres/c84544c9ddb2-nocomputed/benchmark/logs/supermotion__sweep__gpu-painters-8__arm__r1.render.log"
+    }
+  },
+  "entries": [
+    {
+      "name": "gpu-painters-default",
+      "env": {
+        "SUPERMOTION_RENDERER": "gpu"
+      },
+      "note": null,
+      "scenes": {
+        "arm": {
+          "median_s": 52.6261,
+          "walls_s": [
+            52.6261
+          ],
+          "statuses": [
+            "ok"
+          ]
+        }
+      },
+      "total_s": 52.6261,
+      "valid": true
+    },
+    {
+      "name": "gpu-painters-8",
+      "env": {
+        "SUPERMOTION_RENDERER": "gpu",
+        "SUPERMOTION_CONCURRENCY": "8"
+      },
+      "note": null,
+      "scenes": {
+        "arm": {
+          "median_s": 53.1899,
+          "walls_s": [
+            53.1899
+          ],
+          "statuses": [
+            "ok"
+          ]
+        }
+      },
+      "total_s": 53.1899,
+      "valid": true
+    },
+    {
+      "name": "gpu-painters-12",
+      "env": {
+        "SUPERMOTION_RENDERER": "gpu",
+        "SUPERMOTION_CONCURRENCY": "12"
+      },
+      "note": null,
+      "scenes": {
+        "arm": {
+          "median_s": 52.3105,
+          "walls_s": [
+            52.3105
+          ],
+          "statuses": [
+            "ok"
+          ]
+        }
+      },
+      "total_s": 52.3105,
+      "valid": true
+    }
+  ],
+  "winner": {
+    "name": "gpu-painters-12",
+    "env": {
+      "SUPERMOTION_RENDERER": "gpu",
+      "SUPERMOTION_CONCURRENCY": "12"
+    },
+    "total_s": 52.3105,
+    "tied_with": []
+  },
+  "final": true,
+  "finished": "2026-12-31T20:34:12.284+00:00",
+  "note": "each entry renders every sweep scene twice after clean.sh with the entry's env on the tuned command; total_s is the sum of per-scene medians; the entry with the lowest total_s that produced a valid file every time wins"
+}

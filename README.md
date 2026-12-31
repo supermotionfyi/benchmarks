@@ -90,13 +90,30 @@ Three larger pieces: a robot arm, vector artwork in 3D and a shader. All three a
 | svg-in-3d | 240 | 5.14 | **4.65** | 14.51 | 35.11 |
 | neon-triangle | 360 | 6.48 | **5.54** | 14.82 | 30.63 |
 
-- FFrames is fastest in all three, and Super Motion is second. Before its first render, FFrames also compiles each demo, which took 102 to 132 s and is not in these times. The other tools have no compile step.
+**Tuned, x264 preset `veryfast`**
+
+Preset `medium` above, `veryfast` here. HyperFrames cannot set the preset and uses `faster` in every table.
+
+| Demo | Frames | Super Motion (next version) | FFrames | HyperFrames | Remotion |
+|---|---:|---:|---:|---:|---:|
+| arm | 2216 | 38.05 | **21.85** | 78.86 | 63.34 |
+| svg-in-3d | 240 | 3.96 | **3.10** | 13.64 | 16.15 |
+| neon-triangle | 360 | 4.41 | **3.44** | 14.20 | 10.49 |
+
+Size of the arm video in MB:
+
+| Preset | Super Motion | FFrames | HyperFrames | Remotion |
+|---|---:|---:|---:|---:|
+| medium | 25.6 | 36.8 | 36.5 | 29.8 |
+| veryfast | 21.6 | 33.4 | 36.5 | 25.4 |
+
+- FFrames is fastest in every demo and table, and Super Motion is second. Before its first render, FFrames also compiles each demo, which took 102 to 132 s and is not in these times. The other tools have no compile step.
 - In the arm, tuned, FFrames uses the most memory: 6.8 GiB at its peak. Super Motion uses 2.3 GiB, HyperFrames 3.3 GiB and Remotion 3.2 GiB.
 - The Super Motion column is unreleased work: 0.2.3 with [this patch](tools/supermotion/next.patch). It ran about four hours after the others, on the same machine. Released 0.2.3, tuned, took 132.46 s, 12.84 s and 6.64 s, and one of its three measured arm renders failed.
-- Two scene files changed between those runs. The 3D demos now use 4x antialiasing like the other tools, where they drew four times the pixels before, and the arm keeps its particle data in `computed`. That slightly shortens the blur on the sparks in 47 of the 2216 frames.
+- Two scene files changed between those runs. The 3D demos now use 4x antialiasing like the other tools, where they drew four times the pixels before, and the arm keeps its particle data in `computed`. That lets Super Motion run the scene's code on several threads. It also slightly shortens the blur on the sparks in 47 of the 2216 frames. Without `computed`, the arm took 52.17 s with `veryfast`.
 - Super Motion's tuned setting came from one sweep pass and turned out slightly slower than its default.
 
-Raw data: [all four tools, with Super Motion 0.2.3](results/demos/c84544c9ddb2-2026-12-31-1524/benchmark/report/report.md), [Super Motion's next version](results/demos/c84544c9ddb2-2026-12-31-1934/benchmark/report/report.md) and [FFrames' compile times](results/demos/c84544c9ddb2-2026-12-31-1524/benchmark/report/compile.md).
+Raw data: [all four tools, with Super Motion 0.2.3](results/demos/c84544c9ddb2-2026-12-31-1524/benchmark/report/report.md), [Super Motion's next version](results/demos/c84544c9ddb2-2026-12-31-1934/benchmark/report/report.md), [`veryfast`](results/demos/c84544c9ddb2-2026-12-31-veryfast/benchmark/report/report.md), [`veryfast` without `computed`](results/demos/c84544c9ddb2-2026-12-31-veryfast-no-computed/benchmark/report/report.md) and [FFrames' compile times](results/demos/c84544c9ddb2-2026-12-31-1524/benchmark/report/compile.md).
 
 ## Run it yourself
 
@@ -114,6 +131,12 @@ The three [demos](#demos) have their own command. `SUPERMOTION_NEXT=1` compiles 
 
 ```sh
 SUPERMOTION_NEXT=1 bash reproduce-demos.sh
+```
+
+For the `veryfast` table:
+
+```sh
+DEMO_X264_PRESET=veryfast SUPERMOTION_NEXT=1 bash reproduce-demos.sh --tracks tuned
 ```
 
 Tool versions are pinned, by lockfile or by commit and SHA-256. The exception is Super Motion's ready-made program: it comes from the `latest` build, which changes over time. The script warns if that is no longer the build measured here (`dcedc414`). To compile that exact commit instead, put `SUPERMOTION_FROM_SOURCE=1` in front of either command.
