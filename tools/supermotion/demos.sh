@@ -75,7 +75,7 @@ fi
 # Software x264 at CRF 18, preset medium, yuv420p for default and tuned. Super
 # Motion's own default preset is veryfast and --hardware auto takes a hardware
 # encoder on Linux when there is one, so both are named.
-args=(--codec h264 --crf 18 --preset medium --pixel-format yuv420p --encoder ffmpeg --hardware software)
+args=(--codec h264 --crf 18 --preset "${DEMO_X264_PRESET:-medium}" --pixel-format yuv420p --encoder ffmpeg --hardware software)
 
 case "$track" in
   default) ;;

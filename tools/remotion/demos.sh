@@ -110,16 +110,22 @@ if [[ -z "${REMOTION_GL:-}" && ! -s "$pkg/node_modules/.remotion/gl-backend" ]];
   "$here/gpu-check.sh" "$pkg" >&2
 fi
 
+preset_flags=()
+if [[ -n "${DEMO_X264_PRESET:-}" ]]; then
+  preset_flags=(--x264-preset="$DEMO_X264_PRESET")
+fi
+
 cd "$pkg"
 echo "remotion demo $demo $track: package=$pkg concurrency=$concurrency bundler=${REMOTION_BUNDLER:-rspack} gl=${REMOTION_GL:-from demos.config.ts}" >&2
 
 case "$track" in
   default)
-    exec ./node_modules/.bin/remotion render --config="$here/demos.config.ts" "$entry" "$demo" "$out" --codec=h264
+    exec ./node_modules/.bin/remotion render --config="$here/demos.config.ts" "$entry" "$demo" "$out" --codec=h264 \
+      ${preset_flags[@]+"${preset_flags[@]}"}
     ;;
   tuned)
     exec ./node_modules/.bin/remotion render --config="$here/demos.config.ts" "$entry" "$demo" "$out" --codec=h264 \
-      --concurrency="$concurrency" ${bundler_flags[@]+"${bundler_flags[@]}"}
+      --concurrency="$concurrency" ${bundler_flags[@]+"${bundler_flags[@]}"} ${preset_flags[@]+"${preset_flags[@]}"}
     ;;
   tuned-any-encoder)
     exec ./node_modules/.bin/remotion render --config="$here/demos.config.ts" "$entry" "$demo" "$out" --codec=h264 \

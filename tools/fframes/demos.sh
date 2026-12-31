@@ -52,6 +52,15 @@ esac
 
 now() { python3 -c 'import time; print(time.time())'; }
 
+# The preset is compiled into the demo, so a new one rebuilds it, in the cold run of the harness.
+main_rs="$build_dir/examples/$demo/src/main.rs"
+preset="${DEMO_X264_PRESET:-medium}"
+grep -q '("preset", "[a-z]*")' "$main_rs" || { echo "demos.sh: no x264 preset in $main_rs" >&2; exit 1; }
+if ! grep -q "(\"preset\", \"$preset\")" "$main_rs"; then
+  sed -i.bak -E "s/\(\"preset\", \"[a-z]+\"\)/(\"preset\", \"$preset\")/" "$main_rs"
+  rm -f "$main_rs.bak"
+fi
+
 compile_start=$(now)
 (cd "$build_dir" && cargo build --release --locked --quiet)
 compile_end=$(now)
