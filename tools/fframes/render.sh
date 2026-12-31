@@ -20,6 +20,7 @@ case "$output" in
 esac
 
 cd "$(dirname "$0")"
+command -v cargo >/dev/null 2>&1 || source "${CARGO_HOME:-$HOME/.cargo}/env"
 
 # fframes takes the first Vulkan device it is given, so a software driver must not be listed first.
 if [[ -z "${VK_DRIVER_FILES:-}" ]]; then
