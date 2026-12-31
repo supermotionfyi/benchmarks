@@ -9,6 +9,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 
 TESTS_DIR = os.path.dirname(os.path.abspath(__file__))
 if TESTS_DIR not in sys.path:
@@ -132,6 +133,18 @@ class FakeProcMemory(unittest.TestCase):
                 {"pid": 201, "ppid": 200, "comm": "also-unrelated", "rss_pages": 9999, "pss_kb": 9999},
             ],
         )
+        # root can read a mode 0 file, so the denied process is refused here instead
+        denied = os.path.join(self.proc, "102", "smaps_rollup")
+        real_open = os.open
+
+        def refuse_denied(path, *args, **kwargs):
+            if path == denied and os.path.exists(denied):
+                raise PermissionError(13, "Permission denied", path)
+            return real_open(path, *args, **kwargs)
+
+        patcher = mock.patch.object(run.os, "open", refuse_denied)
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def test_process_tree_follows_ancestry_and_reparented_orphans(self):
         processes = run.list_processes(self.proc)
@@ -534,7 +547,7 @@ class SweepEndToEnd(unittest.TestCase):
         code, output, errors = self.run_cmd(["measure", "--repo-root", self.root, "--name", "defaultonly", "--tracks", "default", "--runs", "1", "--scenes", "cards", "--tools", "swept", "--timeout", "20"])
         self.assertTrue(os.path.isfile(os.path.join(self.results, "defaultonly", "plan.json")))
 
-    def test_invalid_sweep_file_is_recorded_and_blocks_tuned_runs(self):
+    def test_invalid_sweep_file_is_recorded_and_tuned_runs_use_the_tools_own_settings(self):
         S.write_sweep(os.path.join(self.root, "tools", "swept"), [{"name": f"e{i}", "env": {}} for i in range(9)])
         code, output, errors = self.sweep("bad")
         self.assertEqual(code, 1)
@@ -543,7 +556,10 @@ class SweepEndToEnd(unittest.TestCase):
         self.assertEqual(result["status"], "invalid")
         self.assertIn("at most 8", result["error"])
         code, output, errors = self.run_cmd(["measure", "--repo-root", self.root, "--name", "bad", "--tracks", "tuned", "--runs", "1", "--scenes", "cards", "--tools", "swept", "--timeout", "20"])
-        self.assertEqual(code, 2)
+        self.assertEqual(code, 0 if sys.platform.startswith("linux") else 2)
+        entry = load_records(os.path.join(self.results, "bad"))["swept__cards__tuned__cold"]["sweep_entry"]
+        self.assertEqual(entry["status"], "invalid")
+        self.assertIn("the tool's own settings", entry["note"])
 
     def test_sweep_file_rules(self):
         tool_dir = os.path.join(self.root, "tools", "swept")
