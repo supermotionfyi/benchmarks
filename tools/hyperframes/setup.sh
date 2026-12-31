@@ -7,11 +7,18 @@ if ! node -e 'const [major, minor] = process.versions.node.split(".").map(Number
   exit 1
 fi
 
-if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! command -v unzip >/dev/null; then
-  sudo apt-get update
-  sudo apt-get install -y --no-install-recommends ffmpeg unzip ca-certificates fontconfig \
-    libgbm1 libnss3 libatk-bridge2.0-0 libdrm2 libxcomposite1 libxdamage1 libxrandr2 \
-    libcups2 libasound2t64 libpangocairo-1.0-0 libxshmfence1 libgtk-3-0
+# ffmpeg may be present without the browser's libraries, so each package is checked on its own.
+if command -v dpkg-query >/dev/null; then
+  missing=()
+  for package in ffmpeg unzip ca-certificates fontconfig libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 \
+    libcups2t64 libdrm2 libxkbcommon0 libatspi2.0-0t64 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 \
+    libpango-1.0-0 libcairo2 libasound2t64; do
+    dpkg-query -W -f='${Status}' "$package" 2>/dev/null | grep -q "install ok installed" || missing+=("$package")
+  done
+  if [ "${#missing[@]}" -gt 0 ]; then
+    sudo apt-get update
+    sudo apt-get install -y --no-install-recommends "${missing[@]}"
+  fi
 fi
 
 npm ci --no-audit --no-fund
