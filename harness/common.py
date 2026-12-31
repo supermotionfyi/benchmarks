@@ -300,13 +300,19 @@ def parse_scenes(scenes_dir: str, only=None) -> dict[str, dict]:
             audio = False
         else:
             audio = None
+        scene_width, scene_height, scene_fps = width, height, fps
+        scene_size = COMMON_SIZE.search(text)
+        if scene_size:
+            scene_width, scene_height = int(scene_size.group(1)), int(scene_size.group(2))
+            scene_fps = float(scene_size.group(3))
+            scene_fps = int(scene_fps) if scene_fps.is_integer() else scene_fps
         scenes[name] = {
             "name": name,
             "frames": int(title.group(2)),
             "audio": audio,
-            "width": width,
-            "height": height,
-            "fps": fps,
+            "width": scene_width,
+            "height": scene_height,
+            "fps": scene_fps,
             "file": f"scenes/{entry}",
             "sha256": sha256_of_file(path),
         }

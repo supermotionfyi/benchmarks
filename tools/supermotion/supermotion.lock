@@ -20,7 +20,8 @@ RUSTUP_SHA256_aarch64_apple_darwin=217d1f3386b158fa54c14e234bf59b060abfb955d511e
 # ffmpeg 9.1 (BtbN build), the version supermotion's CI installs. setup.sh unpacks it into
 # ./ffmpeg only when the ffmpeg on PATH is missing or older than 9.1, which supermotion refuses.
 FFMPEG_BASE=https://github.com/FFmpeg-Builds/FFmpeg-Builds
-FFMPEG_RELEASE=autobuild-2026-12-30-12-43
-FFMPEG_BUILD=ffmpeg-n9.1-69-g8cae55430e
-FFMPEG_SHA256_x86_64=a4709c46df2f379c5b68270acc4646996ef55677ba2562d38f3d739913cd18ff
-FFMPEG_SHA256_aarch64=15e92fd67ac25d9eead2eeb9169b9652322c1393df8041b234e9317329e4ad98
+# A month-end build: BtbN keeps those for two years and deletes daily ones after 14 days.
+FFMPEG_RELEASE=autobuild-2026-11-30-12-45
+FFMPEG_BUILD=ffmpeg-n9.1-7-gb19b76de55
+FFMPEG_SHA256_x86_64=1baa4ab43583a6c9882e7c7e61ed3bf16f8f09254c9a4265d616c30fe1fdf173
+FFMPEG_SHA256_aarch64=4d1269102e02fc809d6564c8c914b955e8210c7cda4a0ae6abaa8601a6388c0f

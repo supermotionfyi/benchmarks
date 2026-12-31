@@ -10,6 +10,7 @@
 # PATH is missing or older than 9.1, an ffmpeg 9.1 build (ffmpeg).
 #
 #   SUPERMOTION_BIN   where the binary goes (default: bin/supermotion next to this script)
+#   SUPERMOTION_FROM_SOURCE=1   the same as --from-source, for reproduce.sh and reproduce-demos.sh
 #   --from-source     build the locked commit with Rust (.rustup, .cargo and build in this folder)
 #   --force           install again even when the program is already there
 set -eu
@@ -21,6 +22,7 @@ BIN=${SUPERMOTION_BIN:-$HERE/bin/supermotion}
 STAMP=$HERE/.built
 FORCE=0
 MODE=release
+[ "${SUPERMOTION_FROM_SOURCE:-0}" != 1 ] || MODE=source
 for arg in "$@"; do
     case "$arg" in
         --force) FORCE=1 ;;

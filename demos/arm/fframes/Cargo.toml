@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["examples/arm"]
+
+[workspace.dependencies]
+fframes = { version = "=1.5.1-rc.54" }
+fframes_skia_renderer = { version = "=1.5.1-rc.54" }
+fframes_native_player = { version = "=1.5.1-rc.54", default-features = false }
+
+[workspace.lints.rust]
+
+[workspace.lints.clippy]

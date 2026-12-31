@@ -88,6 +88,16 @@ class PlanAndScenes(unittest.TestCase):
         self.assertIs(scenes["footage"]["audio"], False)
         self.assertEqual((scenes["title"]["width"], scenes["title"]["height"], scenes["title"]["fps"]), (1920, 1080, 30))
 
+    def test_scene_files_can_override_common_size_and_fps(self):
+        root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, root)
+        S.write_file(os.path.join(root, "COMMON.md"), "# Shared\n\n1920x1080, 30 fps.\n")
+        S.write_file(os.path.join(root, "slow.md"), "# slow: 12 frames\n\n- 1920x1080, 60 fps.\n- Silent.\n")
+        S.write_file(os.path.join(root, "small.md"), "# small: 8 frames\n\n- 640x360, 24 fps.\n- Audio: tone.\n")
+        scenes = C.parse_scenes(root)
+        self.assertEqual((scenes["slow"]["width"], scenes["slow"]["height"], scenes["slow"]["fps"]), (1920, 1080, 60))
+        self.assertEqual((scenes["small"]["width"], scenes["small"]["height"], scenes["small"]["fps"]), (640, 360, 24))
+
     def test_scene_file_without_frame_count_is_an_error(self):
         root = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, root)

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>arm, HyperFrames</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three.module.js",
+          "three/addons/": "./assets/vendor/addons/"
+        }
+      }
+    </script>
+    <style>
+      @font-face {
+        font-family: "IBM Plex Mono";
+        src: url("assets/IBMPlexMono-Regular.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "IBM Plex Mono";
+        src: url("assets/IBMPlexMono-SemiBold.ttf") format("truetype");
+        font-weight: 600;
+        font-style: normal;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000000;
+      }
+      #arm {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000000;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #hud {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      #hud text {
+        white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="arm"
+      data-composition-id="arm"
+      data-start="0"
+      data-duration="36.933333"
+      data-width="1920"
+      data-height="1080"
+      data-fps="60"
+      data-no-timeline
+      data-fx-chain='{"version":1,"nodes":[{"type":"truepeak","id":"master-limiter","params":{"ceiling":-1.3,"lookahead":5,"release":80}}]}'
+    >
+      <canvas id="stage" class="clip" data-start="0" data-duration="36.933333" data-track-index="0"></canvas>
+      <svg id="hud" viewBox="0 0 1920 1080" width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+        <g id="marker" opacity="0" font-family="'IBM Plex Mono', monospace" fill="#ff4a00">
+          <path id="marker-path" d="" fill="none" stroke="#ff4a00" stroke-width="2.5" />
+          <text id="marker-label" font-weight="600" font-size="15" letter-spacing="2"></text>
+          <text id="marker-away" font-weight="400" font-size="13" letter-spacing="1.5"></text>
+        </g>
+        <g
+          id="ui"
+          opacity="0"
+          font-family="'IBM Plex Mono', monospace"
+          font-weight="600"
+          font-size="14"
+          letter-spacing="3"
+          fill="#1c1d20"
+        >
+          <text x="96" y="100">OD-ARM 7.2</text>
+          <text x="96" y="122" opacity="0.5">LAB 3  /  CELL R-07</text>
+          <text id="placed" x="1824" y="100" text-anchor="end">00 / 07</text>
+          <text x="1824" y="122" text-anchor="end" opacity="0.5">PIECES IN PLACE</text>
+          <g id="log" font-weight="400" font-size="15" letter-spacing="1.5">
+            <text id="log-0" x="96" y="904"></text>
+            <text id="log-1" x="96" y="928"></text>
+            <text id="log-2" x="96" y="952"></text>
+            <text id="log-3" x="96" y="976"></text>
+            <text id="log-4" x="96" y="1000"></text>
+          </g>
+        </g>
+        <g id="caption" opacity="0" font-family="'IBM Plex Mono', monospace" fill="#1c1d20">
+          <rect x="938" y="968" width="44" height="2" fill="#ff4a00" />
+          <text x="960" y="1004" text-anchor="middle" font-weight="400" font-size="13" letter-spacing="6" opacity="0.6">BUILT WITH FFRAMES-3D</text>
+        </g>
+        <rect id="fade" x="0" y="0" width="1920" height="1080" fill="#000000" opacity="1" />
+      </svg>
+      <audio id="bed-music" src="assets/music.wav" data-start="0" data-duration="36.933333" data-volume="1.333521"></audio>
+      <audio id="bed-room" src="assets/room.wav" data-start="0" data-duration="36.933333" data-volume="0.266073" data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0.0,"v":0.0},{"t":0.016667,"v":0.052336},{"t":0.033333,"v":0.104528},{"t":0.05,"v":0.156434},{"t":0.066667,"v":0.207912},{"t":0.083333,"v":0.258819},{"t":0.1,"v":0.309017},{"t":0.116667,"v":0.358368},{"t":0.133333,"v":0.406737},{"t":0.15,"v":0.45399},{"t":0.166667,"v":0.5},{"t":0.183333,"v":0.544639},{"t":0.2,"v":0.587785},{"t":0.216667,"v":0.62932},{"t":0.233333,"v":0.669131},{"t":0.25,"v":0.707107},{"t":0.266667,"v":0.743145},{"t":0.283333,"v":0.777146},{"t":0.3,"v":0.809017},{"t":0.316667,"v":0.838671},{"t":0.333333,"v":0.866025},{"t":0.35,"v":0.891007},{"t":0.366667,"v":0.913545},{"t":0.383333,"v":0.93358},{"t":0.4,"v":0.951057},{"t":0.416667,"v":0.965926},{"t":0.433333,"v":0.978148},{"t":0.45,"v":0.987688},{"t":0.466667,"v":0.994522},{"t":0.483333,"v":0.99863},{"t":0.5,"v":1.0}]}]}'></audio>
+      <audio id="bed-servos" src="assets/servos.wav" data-start="0" data-duration="36.933333" data-volume="0.595662"></audio>
+      <audio id="sfx-00" src="assets/boot.wav" data-start="0.75" data-duration="0.87" data-volume="0.334965" data-fade-out="0.005"></audio>
+      <audio id="sfx-01" src="assets/blink.wav" data-start="3.35" data-duration="0.05" data-volume="0.334965" data-fade-out="0.005"></audio>
+      <audio id="sfx-02" src="assets/lights.wav" data-start="3.8" data-duration="2" data-volume="1.333521" data-fade-out="0.005"></audio>
+      <audio id="sfx-03" src="assets/curious.wav" data-start="4.55" data-duration="0.55" data-volume="0.375837" data-fade-out="0.005"></audio>
+      <audio id="sfx-04" src="assets/blink.wav" data-start="5" data-duration="0.05" data-volume="0.334965" data-fade-out="0.005"></audio>
+      <audio id="sfx-05" src="assets/happy.wav" data-start="6.25" data-duration="0.4" data-volume="0.334965" data-fade-out="0.005"></audio>
+      <audio id="sfx-06" src="assets/grip.wav" data-start="7.437" data-duration="0.35" data-volume="0.668344" data-fade-out="0.005"></audio>
+      <audio id="sfx-07" src="assets/whoosh.wav" data-start="7.781" data-duration="0.5" data-volume="0.334965" data-fade-out="0.005"></audio>
+      <audio id="sfx-08" src="assets/place.wav" data-start="8.684" data-duration="0.6" data-volume="1.188502" data-fade-out="0.005"></audio>
+      <audio id="sfx-09" src="assets/grip.wav" data-start="9.722" data-duration="0.35" data-volume="0.668344" data-fade-out="0.005"></audio>
+      <audio id="sfx-10" src="assets/whoosh.wav" data-start="9.996" data-duration="0.5" data-volume="0.334965" data-fade-out="0.005"></audio>
+      <audio id="sfx-11" src="assets/place.wav" data-start="10.684" data-duration="0.6" data-volume="1.188502" data-fade-out="0.005"></audio>
+      <audio id="sfx-12" src="assets/grip.wav" data-start="11.5292" data-duration="0.35" data-volume="0.668344" data-fade-out="0.005"></audio>
+      <audio id="sfx-13" src="assets/whoosh.wav" data-start="11.7696" data-duration="0.5" data-volume="0.334965" data-fade-out="0.005"></audio>
+      <audio id="sfx-14" src="assets/place.wav" data-start="12.3544" data-duration="0.6" data-volume="1.188502" data-fade-out="0.005"></audio>
+      <audio id="sfx-15" src="assets/happy.wav" data-start="12.952" data-duration="0.4" data-volume="0.334965" data-fade-out="0.005"></audio>
+      <audio id="sfx-16" src="assets/grip.wav" data-start="13.672" data-duration="0.35" data-volume="0.668344" data-fade-out="0.005"></audio>
+      <audio id="sfx-17" src="assets/whoosh.wav" data-start="14.452" data-duration="0.5" data-volume="0.334965" data-fade-out="0.005"></audio>
+      <audio id="sfx-18" src="assets/grip.wav" data-start="14.872" data-duration="0.35" data-volume="0.668344" data-fade-out="0.005"></audio>
+      <audio id="sfx-19" src="assets/scratch.wav" data-start="14.922" data-duration="0.42" data-volume="1.333521" data-fade-out="0.005"></audio>
+      <audio id="sfx-20" src="assets/clatter.wav" data-start="15.39075" data-duration="0.5" data-volume="2.660725" data-fade-out="0.005"></audio>
+      <audio id="sfx-21" src="assets/clatter.wav" data-start="15.676167" data-duration="0.5" data-volume="0.744696" data-fade-out="0.005"></audio>
+      <audio id="sfx-22" src="assets/uhoh.wav" data-start="16.652" data-duration="0.659979" data-volume="0.473151" data-fade-out="0.005"></audio>
+      <audio id="sfx-23" src="assets/blink.wav" data-start="18.452" data-duration="0.05" data-volume="0.334965" data-fade-out="0.005"></audio>
+      <audio id="sfx-24" src="assets/sigh.wav" data-start="19.952" data-duration="1" data-volume="0.421697" data-fade-out="0.005"></audio>
+      <audio id="sfx-25" src="assets/grip.wav" data-start="23.102" data-duration="0.35" data-volume="0.668344" data-fade-out="0.005"></audio>
+      <audio id="sfx-26" src="assets/place.wav" data-start="25.252" data-duration="0.6" data-volume="1.188502" data-fade-out="0.005"></audio>
+      <audio id="sfx-27" src="assets/pat.wav" data-start="26.272" data-duration="0.15" data-volume="0.749894" data-fade-out="0.005"></audio>
+      <audio id="sfx-28" src="assets/pat.wav" data-start="26.512" data-duration="0.15" data-volume="0.749894" data-fade-out="0.005"></audio>
+      <audio id="sfx-29" src="assets/happy.wav" data-start="26.802" data-duration="0.4" data-volume="0.334965" data-fade-out="0.005"></audio>
+      <audio id="sfx-30" src="assets/grip.wav" data-start="27.4348" data-duration="0.35" data-volume="0.668344" data-fade-out="0.005"></audio>
+      <audio id="sfx-31" src="assets/whoosh.wav" data-start="27.6584" data-duration="0.5" data-volume="0.334965" data-fade-out="0.005"></audio>
+      <audio id="sfx-32" src="assets/place.wav" data-start="28.1916" data-duration="0.6" data-volume="1.188502" data-fade-out="0.005"></audio>
+      <audio id="sfx-33" src="assets/grip.wav" data-start="28.8852" data-duration="0.35" data-volume="0.668344" data-fade-out="0.005"></audio>
+      <audio id="sfx-34" src="assets/whoosh.wav" data-start="29.0976" data-duration="0.5" data-volume="0.334965" data-fade-out="0.005"></audio>
+      <audio id="sfx-35" src="assets/place.wav" data-start="29.5964" data-duration="0.6" data-volume="1.188502" data-fade-out="0.005"></audio>
+      <audio id="sfx-36" src="assets/grip.wav" data-start="30.2584" data-duration="0.35" data-volume="0.668344" data-fade-out="0.005"></audio>
+      <audio id="sfx-37" src="assets/whoosh.wav" data-start="30.4652" data-duration="0.5" data-volume="0.334965" data-fade-out="0.005"></audio>
+      <audio id="sfx-38" src="assets/place.wav" data-start="30.9468" data-duration="0.6" data-volume="1.188502" data-fade-out="0.005"></audio>
+      <audio id="sfx-39" src="assets/proud.wav" data-start="32.726" data-duration="0.57" data-volume="0.375837" data-fade-out="0.005"></audio>
+      <audio id="sfx-40" src="assets/tada.wav" data-start="34.276" data-duration="0.589979" data-volume="0.421697" data-fade-out="0.005"></audio>
+    </div>
+    <script type="module" src="render.js"></script>
+  </body>
+</html>

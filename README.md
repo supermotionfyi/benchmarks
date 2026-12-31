@@ -80,6 +80,14 @@ cd benchmarks
 bash reproduce.sh
 ```
 
-It installs all four tools, runs everything one render at a time and writes a report to `results/`. On the machine above it took about two and a half hours. Super Motion is downloaded from its `latest` build, which changes over time; the script warns if it is no longer the build measured here (`dcedc414`).
+It installs all four tools, runs everything one render at a time and writes a report to `results/`. On the machine above it took about two and a half hours.
+
+Three larger pieces, a robot arm, vector artwork in 3D and a shader, are in [demos/](demos/). They have their own command, and their results are not published yet:
+
+```sh
+bash reproduce-demos.sh
+```
+
+Tool versions are pinned, by lockfile or by commit and SHA-256. The exception is Super Motion's ready-made program: it comes from the `latest` build, which changes over time. The script warns if that is no longer the build measured here (`dcedc414`). To compile that exact commit instead, put `SUPERMOTION_FROM_SOURCE=1` in front of either command.
 
 Think a tool is set up badly? Open a pull request against its folder in `tools/`.

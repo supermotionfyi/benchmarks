@@ -6,7 +6,8 @@
 # names the GPU, null (software) if it shows SwiftShader or llvmpipe. The answer
 # describes the machine, not the scene, so clean.sh keeps it.
 set -euo pipefail
-cd "$(dirname "$0")"
+# The package to probe with: this folder, or the one given (demos.sh passes demos/package-remotion).
+cd "${1:-$(dirname "$0")}"
 file=node_modules/.remotion/gl-backend
 if [[ -s "$file" ]]; then
   echo "GL backend: $(cat "$file") (checked earlier)"
@@ -16,6 +17,10 @@ gl=null
 if [[ "$(uname -s)" == Linux ]] && { command -v nvidia-smi >/dev/null 2>&1 || compgen -G '/dev/nvidia[0-9]*' >/dev/null; }; then
   probe=$(npx remotion gpu --gl=angle-egl 2>&1 || true)
   echo "$probe"
+  if ! grep -q "GL renderer" <<<"$probe"; then
+    echo "gpu-check: remotion gpu gave no answer in $PWD, so nothing is recorded" >&2
+    exit 1
+  fi
   if grep -qi "nvidia" <<<"$probe" && ! grep -qiE "swiftshader|llvmpipe" <<<"$probe"; then
     gl=angle-egl
   else

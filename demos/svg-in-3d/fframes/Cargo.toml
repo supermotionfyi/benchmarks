@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["examples/svg-in-3d"]
+
+[workspace.dependencies]
+fframes = { version = "=1.5.1-rc.54", features = ["h264", "libav-agree-gpl", "build-portable"] }
+fframes_skia_renderer = { version = "=1.5.1-rc.54" }
+fframes_native_player = { version = "=1.5.1-rc.54", default-features = false }
+
+[workspace.lints.rust]
+
+[workspace.lints.clippy]

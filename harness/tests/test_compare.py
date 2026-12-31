@@ -40,6 +40,13 @@ class Parsing(unittest.TestCase):
         self.assertEqual(C.comparison_frames(150), [0, 17, 33, 50, 66, 83, 99, 116, 132, 149])
         self.assertEqual(C.comparison_frames(1800)[-1], 1799)
 
+    def test_scene_fps_uses_each_scenes_own_fps(self):
+        plan = {"expected": {"fps": 30}, "scenes": {"slow": {"fps": 60}, "other": {"fps": 24}}}
+        self.assertEqual(compare.scene_fps(plan, "slow"), 60)
+        self.assertEqual(compare.scene_fps(plan, "other"), 24)
+        legacy = {"expected": {"fps": 30}, "scenes": {"old": {}}}
+        self.assertEqual(compare.scene_fps(legacy, "old"), 30)
+
     def test_choose_output_prefers_cold_then_measured_and_skips_failures(self):
         def record(status, kept, exists=True):
             return {"status": status, "render": {"output": {"kept": kept, "exists": exists, "path": f"results/raw/s/outputs/{status}-{kept}.mp4"}}}

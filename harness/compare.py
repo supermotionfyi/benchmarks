@@ -93,6 +93,14 @@ def resolve_recorded_path(path: str, repo_root: str) -> str:
     return path if os.path.isabs(path) else os.path.join(repo_root, path)
 
 
+def scene_fps(plan: dict, scene: str):
+    scene_info = (plan.get("scenes") or {}).get(scene) or {}
+    fps = scene_info.get("fps", (plan.get("expected") or {}).get("fps"))
+    if isinstance(fps, float) and fps.is_integer():
+        return int(fps)
+    return fps
+
+
 def choose_output(records: dict[str, dict], identifier: str) -> dict | None:
     phases = [C.COLD_PHASE] + list(C.MEASURED_RUN_NAMES)
     for phase in phases:
@@ -394,7 +402,7 @@ def main(argv=None) -> int:
                         except C.HarnessError:
                             frames_actual = None
                         tools[name] = {**chosen, "path": path, "frames": frames_actual}
-                    results.append(compare_group(ffmpeg, scene, track, plan["expected"]["fps"], plan["scenes"][scene]["frames"], tools, out_dir, args, drawtext, fontfile, repo_root, reasons))
+                    results.append(compare_group(ffmpeg, scene, track, scene_fps(plan, scene), plan["scenes"][scene]["frames"], tools, out_dir, args, drawtext, fontfile, repo_root, reasons))
             summary = {"intro": f"Session {session.name}, seed {plan['seed']}. Every pair at the fixed frames; SSIM below {C.SSIM_LIMIT} is looked into by eye."}
         if not args.keep_frames:
             shutil.rmtree(os.path.join(out_dir, "frames"), ignore_errors=True)

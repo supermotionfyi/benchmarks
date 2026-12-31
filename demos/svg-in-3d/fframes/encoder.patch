@@ -1,0 +1,23 @@
+--- a/examples/svg-in-3d/src/main.rs
++++ b/examples/svg-in-3d/src/main.rs
+@@ -1,7 +1,7 @@
+ use std::process::ExitCode;
+ 
+ use fframes::cli::{self, clap};
+-use fframes::{RenderOptions, StaticMediaProvider};
++use fframes::{EncoderOptions, RenderOptions, StaticMediaProvider};
+ use fframes_skia_renderer::{
+     SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig,
+ };
+@@ -26,6 +26,11 @@
+     };
+     let options = RenderOptions {
+         media: Some(&media),
++        video_encoder_options: EncoderOptions {
++            preferred_encoder: Some("libx264"),
++            codec_params: Some(&[("crf", "18"), ("preset", "medium"), ("profile", "high")]),
++            ..Default::default()
++        },
+         ..Default::default()
+     };
+ 

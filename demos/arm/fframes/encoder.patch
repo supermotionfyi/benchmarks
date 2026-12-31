@@ -1,0 +1,11 @@
+--- a/examples/arm/src/main.rs
++++ b/examples/arm/src/main.rs
+@@ -44,7 +44,7 @@
+         media: Some(&all),
+         video_encoder_options: EncoderOptions {
+             preferred_encoder: Some("libx264"),
+-            codec_params: Some(&[("crf", "17"), ("preset", "medium"), ("tune", "film")]),
++            codec_params: Some(&[("crf", "18"), ("preset", "medium"), ("profile", "high")]),
+             ..Default::default()
+         },
+         // The mix measures about -17.5 LUFS. This gain lifts it to about -14 LUFS.

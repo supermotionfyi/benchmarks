@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>svg-in-3d, HyperFrames</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three.module.js",
+          "three/addons/": "./assets/vendor/addons/"
+        }
+      }
+    </script>
+    <style>
+      @font-face {
+        font-family: "DM Sans";
+        src: url("assets/DMSans-Medium.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0b0d12;
+      }
+      #svg-in-3d {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0b0d12;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #caption {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="svg-in-3d"
+      data-composition-id="svg-in-3d"
+      data-start="0"
+      data-duration="8"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+      data-no-timeline
+    >
+      <canvas id="stage" class="clip" data-start="0" data-duration="8" data-track-index="0"></canvas>
+      <svg id="caption" viewBox="0 0 1920 1080" width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+        <text x="96" y="1010" font-family="'DM Sans', sans-serif" font-weight="400" font-size="34" fill="#8b949e">An svgr UI on a 3D screen. The UI holds a 3D render with an svgr logo.</text>
+      </svg>
+    </div>
+    <script type="module" src="render.js"></script>
+  </body>
+</html>
