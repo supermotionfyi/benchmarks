@@ -1,0 +1,34 @@
+[
+  {
+    "name": "tuned defaults: angle-egl when the GPU check passes, 12 tabs, Rspack, shared-memory capture",
+    "env": {}
+  },
+  {
+    "name": "6 tabs (Remotion's default formula for 12 cores)",
+    "env": {"REMOTION_CONCURRENCY": "6"}
+  },
+  {
+    "name": "8 tabs",
+    "env": {"REMOTION_CONCURRENCY": "8"}
+  },
+  {
+    "name": "4 tabs; for footage, where every tab decodes its own copy of the clip, weigh this against 6 and 8",
+    "env": {"REMOTION_CONCURRENCY": "4"}
+  },
+  {
+    "name": "software rendering, no GL backend, 12 tabs",
+    "env": {"REMOTION_GL": "null"}
+  },
+  {
+    "name": "software rendering, 6 tabs",
+    "env": {"REMOTION_GL": "null", "REMOTION_CONCURRENCY": "6"}
+  },
+  {
+    "name": "Chrome for Testing instead of Chrome Headless Shell (downloads it on first use; JPEG screenshots, written as yuv420p bt709)",
+    "env": {"REMOTION_CHROME_MODE": "chrome-for-testing"}
+  },
+  {
+    "name": "webpack instead of Rspack as the bundler",
+    "env": {"REMOTION_BUNDLER": "webpack"}
+  }
+]
