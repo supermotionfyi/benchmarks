@@ -297,7 +297,7 @@ function SvgIn3d() {
       camera: { position: [0, 0, 3.4], target: [0, 0, 0], fov: 35, near: 0.05, far: 500 },
       environment: "studio",
       toneMapping: "neutral",
-      antialias: 4,
+      antialias: 2,
       shadows: true,
       lights: [{ type: "directional", color: "#ffffff", intensity: 2, position: [2, 3, 4], target: [0, 0, 0], shadowMapSize: 2048, shadowSoftness: 1.5 }],
       objects: [
@@ -337,7 +337,7 @@ function SvgIn3d() {
         camera={camera}
         environment="studio"
         shadows
-        antialias={4}
+        antialias={2}
         toneMapping="neutral"
       >
         <Light

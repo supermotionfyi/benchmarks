@@ -154,7 +154,7 @@ function LabSceneSlice(props: { t: () => number }) {
       environment={{ src: "assets/lab-studio.hdr" }}
       envIntensity={() => 0.6 * Math.max(level(), 0.04)}
       shadows
-      antialias={4}
+      antialias={2}
       toneMapping="neutral"
       exposure={0.92}
       fog={() => ({ type: "exp2", density: 0.045, color: airColor() })}

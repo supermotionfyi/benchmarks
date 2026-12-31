@@ -36,11 +36,11 @@ reads TSX directly: there is no compile step and no compile metric.
 `nsh`.
 
 - `Scene3D` (monitor) has a reactive orbit camera, `environment="studio"`,
-  `shadows`, `antialias={4}`, `toneMapping="neutral"`, and one directional `Light`
+  `shadows`, `antialias={2}`, `toneMapping="neutral"`, and one directional `Light`
   (intensity 2.5, `shadowMapSize={2048}`, `shadowSoftness={1.5}`,
   `shadowBounds={1.4}`); a second `Scene3D` description via `sceneDesc` renders the
   480x480 cube with its own camera, studio environment, one directional light (intensity
-  2.0, 2048 map, softness 1.5), Neutral tone mapping, antialias 4 and shadows.
+  2.0, 2048 map, softness 1.5), Neutral tone mapping, antialias 2 (4x MSAA) and shadows.
 - `CustomMesh3D` uses the port's own `makeRoundedBox`/`makePlane` builders to match
   FFrames' rounded-box segment layout and UVs for the bezel (1.84x1.2x0.09, radius 0.035,
   4 segments), base (0.8x0.04x0.42, radius 0.02, 3 segments), cube (1x1x1, radius 0,

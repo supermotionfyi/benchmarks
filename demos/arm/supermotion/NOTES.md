@@ -49,7 +49,7 @@ The composition uses `mount`, `Composition`, `AbsoluteFill`, `useCurrentFrame`,
 
 - `Scene3D` takes reactive props/functions so the camera, background, light levels, focus,
   motion blur, particles and joint transforms are evaluated on the current frame. It holds
-  `shadows`, `antialias={4}`, `toneMapping="neutral"`, `exposure={0.92}`, `fog` exp2
+  `shadows`, `antialias={2}`, `toneMapping="neutral"`, `exposure={0.92}`, `fog` exp2
   density 0.045, `bloom` and `dof` with the values below.
 - `Light` provides the five-light rig: key directional (shadow map 3072), fill directional,
   hemisphere, eye spot and base-ring point light. Only the key light casts shadows
@@ -99,7 +99,7 @@ compiled binary: all of it is TypeScript evaluated per frame by Super Motion.
   angle 17 penumbra 0.55, ring point with distance 1.6); key shadow map 3072, softness
   3.5, strength 0.95; fill and the two local lights do not cast shadows. Hemisphere uses
   `(level + 0.25) / PI` as the `/PI` adaptation of FFrames' `level + 0.25`.
-- Rendering/post: `antialias={4}`, `toneMapping="neutral"`, `exposure={0.92}`, exp2 fog
+- Rendering/post: `antialias={2}`, `toneMapping="neutral"`, `exposure={0.92}`, exp2 fog
   density 0.045 with the background colour interpolated `#0c1220` to `#bfc3c7` by light
   level; `bloom={{ threshold: 1.2, intensity: 0.4, radius: 0.025 }}`;
   `dof` maps FFrames' per-shot focus distance and blur-pixel radius (5, 8, 12, 5, 14, 9,
