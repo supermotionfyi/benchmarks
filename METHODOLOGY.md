@@ -18,7 +18,7 @@ All 1920x1080, 30 fps. Exact values are in `scenes/*.md`. Each tool implements t
 
 ## Two tracks
 - **default**: the documented render command, with only the size, codec and output path set.
-- **tuned**: the fastest documented settings we can find for that tool on this machine, including GPU and worker count. Each tool's maintainers would recognise the command.
+- **tuned**: the fastest documented settings we can find for that tool on this machine, including GPU and worker count. Each tool's maintainers would recognise the command. Worker counts and other on/off speed settings are chosen by a short sweep on the benchmark machine before the measured runs, with the same number of tries offered to every tool. The sweep results are published.
 
 Both tracks must produce H.264 High, yuv420p, 1920x1080, 30 fps, AAC audio where the scene has it. Software x264 at CRF 18, preset medium, wherever the tool can set it. This holds for the tuned track too: tuning may change how frames are made, not the encoder settings. If a tool cannot set them, the table says what it used. A second tuned run may use any encoder, and is reported apart.
 
@@ -29,7 +29,7 @@ Every output is compared with the other tools at 10 frames, `round(k * (frames -
 - One machine, one job at a time, nothing else running. Machine, driver and all versions are recorded.
 - Wall time of the whole command, from launch to closed file. Includes start-up and bundling.
 - First run is reported as cold. Then 5 measured runs, order shuffled between tools with a recorded seed. Median, minimum and maximum are published.
-- Caches a tool keeps between runs are cleared before every measured run. Installed packages, browsers and compiled binaries stay. FFrames compiles the video into a program, so its compile time is reported in its own column, next to totals with and without it. What each `clean.sh` deletes is listed in the results.
+- Caches a tool keeps between runs are cleared before every measured run if they hold anything made from a scene or its assets. What a tool has learned about the machine, such as a GPU check, stays, as do its own compiled code caches. Installed packages, browsers and compiled binaries stay. FFrames compiles the video into a program, so its compile time is reported in its own column, next to totals with and without it. What each `clean.sh` deletes is listed in the results.
 - Setup cost has its own table, for every tool: install or compile time from an empty folder, time to rebuild after changing one line of a scene, and disk space used by packages, browsers, toolchains and build output. FFrames compiles each video project with Rust, so this is part of using it. Super Motion is also compiled from source here, because this version has no release to download; users of a released binary skip that step, and the table says so.
 - Peak memory is the sum over the whole process tree, sampled every 50 ms. The main figure is proportional set size (PSS), which splits shared pages between processes, so browser-based tools are not charged twice. Plain resident size is published too.
 - Every file is checked with ffprobe: frame count, size, pixel format, duration, audio.
@@ -41,3 +41,4 @@ Super Motion's own project wrote this. To offset that, each other tool is set up
 ## Changes
 - 2026-12-31, before any timed run: a review of the scene files found wording two people could read differently (gradient direction, radians, text position, draw order, a jump in the effects gradient). Each was given one meaning in `scenes/`. The comparison frames and SSIM limit, the encoder rule for the tuned track, the FFrames totals and the PSS memory figure were also made explicit.
 - 2026-12-31, before any timed run: added the setup cost table (compile time, rebuild time, disk space).
+- 2026-12-31, before any timed run: caches that only describe the machine are kept, and tuned settings are chosen by a sweep on the benchmark machine. HyperFrames 0.10.84 has no x264 preset setting and uses `faster`, which is quicker than the `medium` used elsewhere; its rows will say so.
