@@ -14,6 +14,21 @@ if TESTS_DIR not in sys.path:
 import harness_support as S
 
 report = S.load_module("harness_report", "report.py")
+
+
+class RebuildText(unittest.TestCase):
+    def test_a_tool_without_a_touch_hook_has_no_compile_step(self):
+        rebuilds = [{"scene": "title", "rebuild_s": None, "change": {"method": "none", "error": "no touch.sh in the tool folder"}}]
+        self.assertEqual(report.rebuild_text(rebuilds), "no compile step")
+
+    def test_a_failed_rebuild_is_not_called_no_compile_step(self):
+        rebuilds = [{"scene": "title", "rebuild_s": None, "change": {"method": "none", "error": "touch.sh exit code 1"}}]
+        self.assertIn("touch.sh exit code 1", report.rebuild_text(rebuilds))
+
+    def test_a_measured_rebuild_shows_its_time(self):
+        self.assertEqual(report.rebuild_text([{"scene": "title", "rebuild_s": 0.98, "change": {"method": "touch.sh"}}]), "title 0.98 s")
+
+
 C = report.C
 MIB = 1024 * 1024
 MEDIUM = {"rc": "crf", "crf": "18.0", "ref": "3", "subme": "7", "trellis": "1", "me": "hex", "weightp": "2", "mixed_ref": "1", "mbtree": "1", "rc_lookahead": "40", "bframes": "3", "keyint": "250"}
@@ -181,7 +196,7 @@ class ReportFromJson(unittest.TestCase):
 
     def test_setup_and_picture_sections_render_from_json(self):
         code, text, output = self.run_report()
-        self.assertIn("| s | a | 123.40 | ok | title 7.50 s (touch.sh) | 300 | 100 | 50 | 50 | 500 | 600 | compiled from source here |", text)
+        self.assertIn("| s | a | 123.40 | ok | title 7.50 s | 300 | 100 | 50 | 50 | 500 | 600 | compiled from source here |", text)
         self.assertIn("[Contact sheet](../compare/title__default.jpg)", text)
         self.assertIn("| a | b | 0.910 | 0.900 | 30.10 | 29.00 | below 0.95 at frames 17, 33 | b skips the shadow |", text)
         self.assertIn("| a | c | — | — | — | — | skipped: no output for c |  |", text)

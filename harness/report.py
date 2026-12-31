@@ -302,6 +302,18 @@ def sweep_tables(session: dict, out_dir: str, charts: bool) -> tuple[list[str], 
         lines.extend(["No sweep.json for: " + ", ".join(without) + ".", ""])
     return lines, written
 
+def rebuild_text(rebuilds: list) -> str:
+    parts = []
+    for item in rebuilds:
+        if item.get("rebuild_s") is not None:
+            parts.append(f"{item['scene']} {fmt(item['rebuild_s'])} s")
+        elif (item["change"].get("error") or "").startswith("no touch.sh"):
+            parts.append("no compile step")
+        else:
+            parts.append(f"{item['scene']} failed: {item['change'].get('error') or 'render failed'}")
+    return "; ".join(parts) or DASH
+
+
 def setup_rows(session: dict, notes: dict) -> list:
     rows = []
     for name, result in sorted(session["setup_results"].items()):
@@ -312,10 +324,9 @@ def setup_rows(session: dict, notes: dict) -> list:
         categories = disk.get("categories") or {}
         tool_disk = (result.get("disk_tool_folder") or {}).get("bytes")
         rebuilds = result.get("rebuild") or []
-        rebuild_text = "; ".join(f"{item['scene']} {fmt(item.get('rebuild_s'))} s ({item['change']['method']})" for item in rebuilds) or DASH
         rows.append(
             (
-                session["name"], name, fmt(install.get("wall_s")), install.get("status") or DASH, rebuild_text,
+                session["name"], name, fmt(install.get("wall_s")), install.get("status") or DASH, rebuild_text(rebuilds),
                 fmt(mib(categories.get("packages", 0)), 0), fmt(mib(categories.get("browsers", 0)), 0), fmt(mib(categories.get("toolchains", 0)), 0),
                 fmt(mib(categories.get("build_output", 0)), 0), fmt(mib(disk.get("bytes")) if disk else None, 0), fmt(mib(tool_disk), 0), notes.get(name, ""),
             )

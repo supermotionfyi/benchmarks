@@ -413,7 +413,8 @@ class SetupEndToEnd(unittest.TestCase):
         self.assertIsNone(result["rebuild"][0]["rebuild_s"])
         self.assertEqual(result["rebuild"][0]["change"]["method"], "none")
         self.assertIsNone(result["rebuild"][0]["rebuild"])
-        self.assertEqual(code, 1)
+        self.assertIn("HYPERFRAMES_CACHE_DIR", result["install"]["env_overrides"])
+        self.assertEqual(code, 0)
 
     def test_setup_failure_is_recorded(self):
         S.make_fake_tool(self.root, "badinstall", {"FAKE_SETUP_FAIL": "9"})

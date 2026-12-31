@@ -37,14 +37,15 @@ fi
 #    on its own and only the missing ones are installed; nothing is inferred
 #    from another package being present.
 if [[ "$(uname -s)" == Linux ]]; then
-  alsa=libasound2
+  # Ubuntu 24.04 renamed these packages; asking for the old names runs apt every time.
+  alsa=libasound2 atk=libatk1.0-0 cups=libcups2 bridge=libatk-bridge2.0-0
   if [[ -r /etc/os-release ]] && . /etc/os-release && [[ "${VERSION_ID:-0}" > 24 ]]; then
-    alsa=libasound2t64
+    alsa=libasound2t64 atk=libatk1.0-0t64 cups=libcups2t64 bridge=libatk-bridge2.0-0t64
   fi
   missing=()
-  for pkg in libnss3 libdbus-1-3 libatk1.0-0 "$alsa" libxrandr2 libxkbcommon-dev \
-      libxfixes3 libxcomposite1 libxdamage1 libgbm-dev libcups2 libcairo2 libpango-1.0-0 \
-      libatk-bridge2.0-0 libegl1; do
+  for pkg in libnss3 libdbus-1-3 "$atk" "$alsa" libxrandr2 libxkbcommon-dev \
+      libxfixes3 libxcomposite1 libxdamage1 libgbm-dev "$cups" libcairo2 libpango-1.0-0 \
+      "$bridge" libegl1; do
     if ! dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "install ok installed"; then
       missing+=("$pkg")
     fi

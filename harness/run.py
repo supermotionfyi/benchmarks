@@ -81,6 +81,7 @@ SETUP_CACHE_ENV = {
     "YARN_CACHE_FOLDER": ".cache/yarn",
     "BUN_INSTALL_CACHE_DIR": ".cache/bun",
     "UV_CACHE_DIR": ".cache/uv",
+    "HYPERFRAMES_CACHE_DIR": ".cache/hyperframes",
     "PYTHONUSERBASE": ".python",
     "GOPATH": ".go",
 }
@@ -1997,7 +1998,7 @@ def cmd_setup(args) -> int:
         plan["results"][name] = result["summary"]
         C.write_json(plan_path, plan)
         install_bad = result["install"] is not None and result["install"]["status"] != "ok"
-        rebuild_missing = not args.no_rebuild and any(item["rebuild_s"] is None for item in result["rebuild"])
+        rebuild_missing = not args.no_rebuild and bool(tool["touch"]) and any(item["rebuild_s"] is None for item in result["rebuild"])
         if install_bad or rebuild_missing:
             exit_code = 1
     plan["final"] = True
