@@ -1,0 +1,48 @@
+[
+  {
+    "name": "fframes' own defaults (MaxPerformance)",
+    "env": {}
+  },
+  {
+    "name": "one Skia GPU context instead of MaxPerformance (cores/3 = 4 on 12 cores)",
+    "env": {
+      "FFRAMES_GPU_CONTEXTS": "1"
+    }
+  },
+  {
+    "name": "two Skia GPU contexts",
+    "env": {
+      "FFRAMES_GPU_CONTEXTS": "2"
+    }
+  },
+  {
+    "name": "x264 sizes its own thread pool per segment instead of fframes' one thread (what a plain ffmpeg libx264 does)",
+    "env": {
+      "FFRAMES_X264_THREADS": "0"
+    }
+  },
+  {
+    "name": "6 encoder threads (9 frame generators, fewer parallel x264 segments)",
+    "env": {
+      "FFRAMES_ENCODER_THREADS": "6"
+    }
+  },
+  {
+    "name": "24 encoder threads (36 frame generators, more parallel x264 segments)",
+    "env": {
+      "FFRAMES_ENCODER_THREADS": "24"
+    }
+  },
+  {
+    "name": "convert frames to YUV on the CPU instead of the GPU",
+    "env": {
+      "FFRAMES_FRAME_EXPORT": "cpu"
+    }
+  },
+  {
+    "name": "Skia on the CPU instead of Vulkan on the A100",
+    "env": {
+      "FFRAMES_RENDERER": "skia-cpu"
+    }
+  }
+]

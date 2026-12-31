@@ -1,0 +1,33 @@
+[package]
+name = "fframes-bench"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "fframes_bench"
+path = "src/lib.rs"
+doctest = false
+
+[[bin]]
+name = "fframes-bench"
+path = "src/main.rs"
+
+[dependencies]
+fframes = { version = "=1.5.1-rc.54", features = ["cli", "compile-time-svgtree", "h264", "libav-agree-gpl"] }
+fframes_skia_renderer = { version = "=1.5.1-rc.54", features = ["cli"] }
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+fframes_skia_renderer = { version = "=1.5.1-rc.54", features = ["metal"] }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+fframes_skia_renderer = { version = "=1.5.1-rc.54", features = ["vulkan"] }
+
+[profile.release]
+incremental = true
+codegen-units = 16
+
+[workspace]

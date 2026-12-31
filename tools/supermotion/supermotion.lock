@@ -1,0 +1,21 @@
+# supermotion.lock: every version setup.sh installs, pinned. setup.sh reads this file.
+# Super Motion 0.2.3 is built from its source, because the benchmark names the commit.
+SUPERMOTION_VERSION=0.2.3
+SUPERMOTION_COMMIT=79060aac0f752b62832a3da8a2a9d357aa9fcd71
+SUPERMOTION_REPO=https://github.com/SuperNSH/supermotion
+
+# Rust toolchain, the one supermotion's own CI builds with, installed by rustup into .rustup.
+RUST_TOOLCHAIN=1.101.0
+RUSTUP_VERSION=1.29.4
+RUSTUP_SHA256_x86_64_unknown_linux_gnu=dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13
+RUSTUP_SHA256_aarch64_unknown_linux_gnu=62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125
+RUSTUP_SHA256_x86_64_apple_darwin=f97e49b1b02ec47930267463c8f1167971e1cef8b664ef98eabb891cdd420d40
+RUSTUP_SHA256_aarch64_apple_darwin=217d1f3386b158fa54c14e234bf59b060abfb955d511e2603e94ace0467796f8
+
+# ffmpeg 9.1 (BtbN build), the version supermotion's CI installs. setup.sh unpacks it into
+# ./ffmpeg only when the ffmpeg on PATH is missing or older than 9.1, which supermotion refuses.
+FFMPEG_BASE=https://github.com/FFmpeg-Builds/FFmpeg-Builds
+FFMPEG_RELEASE=autobuild-2026-12-30-12-43
+FFMPEG_BUILD=ffmpeg-n9.1-69-g8cae55430e
+FFMPEG_SHA256_x86_64=a4709c46df2f379c5b68270acc4646996ef55677ba2562d38f3d739913cd18ff
+FFMPEG_SHA256_aarch64=15e92fd67ac25d9eead2eeb9169b9652322c1393df8041b234e9317329e4ad98
