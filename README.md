@@ -17,6 +17,47 @@ Render speed, memory and output checks for four tools that turn code into video:
 
 ## Results
 
+### Before the first render
+
+An FFrames video is a Rust program, so it has to be compiled before it can render, and again after every edit. Super Motion, HyperFrames and Remotion have no compile step. Measured on Google Colab, median of 3 installs:
+
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/setup-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="docs/charts/setup-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/setup-dark.svg">
+  <img src="docs/charts/setup-light.svg" alt="Seconds from an empty folder to ready: Super Motion 9.5, Remotion 12.1, HyperFrames 12.2, FFrames 99.7 with its first compile" width="100%">
+</picture>
+</p>
+
+For a larger video the compile is most of the wait. The [robot arm](demos/arm/supermotion) takes FFrames 132 s to compile and 46 s to render, 178 s in all, and Super Motion 58 s:
+
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/first-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="docs/charts/first-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/first-dark.svg">
+  <img src="docs/charts/first-light.svg" alt="First render of three demos. arm: Super Motion 58.04 s, FFrames 178.43 s with 132.18 s of compile. svg-in-3d: 5.48 s against 132.76 s. neon-triangle: 6.72 s against 107.81 s" width="100%">
+</picture>
+</p>
+
+### While you work
+
+Change something, render again: FFrames recompiles the video, with its libraries already built. All 22 of its own demos that we ported, one run each:
+
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/ports-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="docs/charts/ports-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/ports-dark.svg">
+  <img src="docs/charts/ports-light.svg" alt="All 22 demos added up. NVIDIA A100: Super Motion 388.1 s, FFrames 826.2 s with 254.2 s of compile. M3 Max: 101.9 s against 210.2 s with 96.6 s of compile" width="100%">
+</picture>
+</p>
+
+Super Motion finished first in 20 of 22 demos on each machine. It lost `arm` and `svg-in-3d` on the A100, and `arm` and `fframes-intro` on the M3 Max. If you render again without an edit there is nothing to compile, and FFrames renders faster in 9 of the 22 on the A100 and 17 on the M3 Max. [Every demo, with compile and render times](demos/README.md#times).
+
+### Rendering only
+
 Five short scenes on Google Colab: NVIDIA A100, 12 logical CPUs, 31 December 2026. Times are the median of 5 runs, one render at a time, from starting the command to a finished 1080p H.264 file. All 240 renders finished.
 
 <p>
@@ -47,7 +88,7 @@ Five short scenes on Google Colab: NVIDIA A100, 12 logical CPUs, 31 December 202
 </p>
 
 - Super Motion is fastest in four scenes and FFrames is fastest in `long`, on both tracks. Overall the two are close: with FFrames' compile check taken out (about 0.3 s each time, while `cargo` confirms nothing changed), their tuned totals are the same to within 0.1 s.
-- FFrames is fastest in all [three larger demos](#demos), and Super Motion is second.
+- In the [three larger demos](#demos), FFrames renders fastest once its 102 to 132 s of compiling is done, and Super Motion is second.
 - Tuned, Super Motion's total is 2.1 times faster than HyperFrames and 2.4 times faster than Remotion. On default settings it is 2.1 and 4.9 times.
 - In `title`, HyperFrames uses a little less memory than Super Motion: 1.2 GiB against 1.3 GiB.
 - HyperFrames 0.10.84 cannot set the x264 preset. It uses `faster`, which is less work than the `medium` the others use, so its times are flattered slightly.
@@ -73,7 +114,7 @@ Rendered by Super Motion from the ports in [demos](demos/README.md). Click one f
 </tr>
 </table>
 
-[See all 22 demos](demos/README.md#all-22-demos). Times for the whole set will follow with the next Super Motion release.
+[See all 22 demos](demos/README.md#all-22-demos).
 
 ## Run it yourself
 
@@ -204,7 +245,8 @@ Three larger pieces: a robot arm, vector artwork in 3D and a shader. All three a
 </picture>
 </p>
 
-- FFrames is fastest in every demo and table, and Super Motion is second. Before its first render, FFrames also compiles each demo, which took 102 to 132 s and is not in these times. The other tools have no compile step.
+- These are render times only. Before its first render FFrames compiles each demo, which the other tools do not need: 132.18 s for `arm`, 128.21 s for `svg-in-3d` and 102.17 s for `neon-triangle`. [With the compile counted](#before-the-first-render), Super Motion is first in all three.
+- Once compiled, FFrames is fastest in every demo and table, and Super Motion is second.
 - In the arm, tuned, FFrames uses the most memory: 6.8 GiB at its peak. Super Motion uses 2.3 GiB, HyperFrames 3.3 GiB and Remotion 3.2 GiB.
 - The Super Motion column is unreleased work: 0.2.3 with [this patch](tools/supermotion/next.patch). It ran about four hours after the others, on the same machine. Released 0.2.3, tuned, took 132.46 s, 12.84 s and 6.64 s, and one of its three measured arm renders failed.
 - Two scene files changed between those runs. The 3D demos now use 4x antialiasing like the other tools, where they drew four times the pixels before, and the arm keeps its particle data in `computed`. That lets Super Motion run the scene's code on several threads. It also slightly shortens the blur on the sparks in 47 of the 2216 frames. Without `computed`, the arm took 52.17 s with `veryfast`.

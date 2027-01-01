@@ -7,6 +7,7 @@ python3 docs/charts.py --check  fail if a committed chart differs from the resul
 import json
 import sys
 from pathlib import Path
+from statistics import median
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,6 +18,7 @@ DEMOS_NEXT_RUN = "demos/c84544c9ddb2-2026-12-31-1934"
 TOOLS = [("supermotion", "Super Motion"), ("fframes", "FFrames"), ("hyperframes", "HyperFrames"), ("remotion", "Remotion")]
 SCENES = ["title", "cards", "effects", "footage", "long"]
 DEMOS = ["arm", "svg-in-3d", "neon-triangle"]
+PORTS = "fframes-demos/2027-01-01.json"
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 THEMES = {
     "light": dict(surface="#faf8ff", text="#1b1626", soft="#554e68", line="#d9d2ec", own="#5b2bd0", own_end="#8b5cf6", grey="#9c99a4", dark="#55515e", edge="#55515e"),
@@ -72,12 +74,36 @@ def charts():
         rows = [(tool, name, (demos_next if tool == "supermotion" else demos)[f"{tool}__{demo}__tuned"]["wall"]["median"]) for tool, name in TOOLS]
         by_demo.append((demo, [row(tool, name, [("bar", s)], f"{s:.2f} s") for tool, name, s in rows]))
 
+    setup = []
+    for tool, name in TOOLS:
+        folder = "setup-cost-supermotion" if tool == "supermotion" else "setup-cost"
+        seconds = median(load(f"{folder}/pass{i}/setup.json")["results"][tool]["install_wall_s"] for i in (1, 2, 3))
+        setup.append(row(tool, name, [("bar", seconds)], f"{seconds:.1f} s", "first compile included" if tool == "fframes" else "no compile step"))
+
+    compiled = load(f"{DEMOS_RUN}/fframes-compile.json")["demos"]
+    first = []
+    for demo in DEMOS:
+        rows = []
+        for tool, name in TOOLS:
+            render = (demos_next if tool == "supermotion" else demos)[f"{tool}__{demo}__tuned"]["wall"]["median"]
+            compile_s = compiled[demo]["compile_s"] if tool == "fframes" else 0
+            rows.append(row(tool, name, ([("dark", compile_s)] if compile_s else []) + [("bar", render)], f"{compile_s + render:.2f} s"))
+        first.append((demo, rows))
+
+    ports = []
+    for machine in load(PORTS)["machines"].values():
+        own, compile_s, render = (sum(demo[key] for demo in machine["demos"].values()) for key in ("supermotion_s", "fframes_compile_s", "fframes_render_s"))
+        ports.append((machine["label"], [row("supermotion", "Super Motion", [("bar", own)], f"{own:.1f} s"), row("fframes", "FFrames", [("dark", compile_s), ("bar", render)], f"{compile_s + render:.1f} s")]))
+
     return {
+        "setup": ("Ready for the first render", "Installing into an empty folder, downloads included. Less is better.", [("", setup)]),
+        "first": ("First render of three larger demos", "Dark part: FFrames compiling the demo. The others have no compile step. Super Motion: unreleased work. Less is better.", first),
+        "ports": ("All 22 demos added up", "Dark part: FFrames compiling after an edit. One run each. Super Motion: unreleased work. Less is better.", ports),
         "time": ("Time", "Five scenes added up, tuned settings. Less is better.", [("", time)]),
         "memory": ("Peak memory", "The heaviest scene of each tool, tuned settings. Less is better.", [("", memory)]),
         "disk": ("Disk space", "The installed tool. Hatched: the FFmpeg it brings. Less is better.", [("", disk)]),
         "scenes": ("Time for each scene", "Tuned settings. Less is better.", by_scene),
-        "demos": ("Time for three larger demos", "Tuned, x264 medium. Super Motion: unreleased work. Less is better.", by_demo),
+        "demos": ("Every later render of the same demos", "Nothing to compile any more. Tuned, x264 medium. Super Motion: unreleased work. Less is better.", by_demo),
     }
 
 
