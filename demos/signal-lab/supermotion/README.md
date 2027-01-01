@@ -1,6 +1,6 @@
 # Signal lab
 
-![a bar chart with the title Give numbers a rhythm](../../images/signal-lab.webp)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../images/signal-lab.webp"><img src="../../images/signal-lab-motion.webp" alt="a bar chart growing under the title Give numbers a rhythm" width="100%"></picture>
 
 A motion study with product UI, charts and a technical explainer. 1920x1080, 30 fps, 720 frames. A Super Motion port of FFrames' [`signal-lab`](https://github.com/dmtrKovalenko/fframes/tree/32a303c906d38e8688fc268ba843d9d7610f129a/examples/signal-lab).
 

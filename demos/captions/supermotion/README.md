@@ -1,6 +1,6 @@
 # Captions
 
-![four caption styles](../../images/captions.webp)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../images/captions.webp"><img src="../../images/captions-motion.webp" alt="one sentence shown in four caption styles" width="100%"></picture>
 
 One transcript shown in four caption styles. 1920x1080, 30 fps, 240 frames. A Super Motion port of FFrames' [`captions`](https://github.com/dmtrKovalenko/fframes/tree/32a303c906d38e8688fc268ba843d9d7610f129a/examples/captions).
 

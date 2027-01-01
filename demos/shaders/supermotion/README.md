@@ -1,6 +1,6 @@
 # Shaders
 
-![a glossy coloured ring over blue clouds](../../images/shaders.webp)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="../../images/shaders.webp"><img src="../../images/shaders-motion.webp" alt="a glossy coloured ring turning over moving clouds" width="100%"></picture>
 
 An aurora shader with a ray-marched torus in a card. 1920x1080, 30 fps, 240 frames. A Super Motion port of FFrames' [`shaders`](https://github.com/dmtrKovalenko/fframes/tree/32a303c906d38e8688fc268ba843d9d7610f129a/examples/shaders).
 
