@@ -11,4 +11,4 @@ supermotion render nsh.tsx --composition beta -o beta.mp4 --renderer gpu --encod
 
 **Differs from the original:** The audio spectra are computed beforehand and read from `assets/spectra.json`; FFrames computes them during the render. The numbers in the fps counter come from a fixed seed and differ from the original. JetBrains Mono at weight 600 is drawn at 400.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES).

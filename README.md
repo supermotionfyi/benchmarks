@@ -4,6 +4,17 @@ Render speed, memory and output checks for four tools that turn code into video:
 
 This repository is run by the Super Motion project, so read it with that in mind. The rules in [METHODOLOGY.md](METHODOLOGY.md) were committed before any result. Raw logs are kept, and scenes where Super Motion loses stay in.
 
+## Made with Super Motion
+
+Frames rendered by Super Motion from the ports in [demos](demos/README.md#all-22-demos). Click one for its code. The originals are FFrames' own examples, by Dmitriy Kovalenko and the FFrames authors, used under their [MIT licence](demos/LICENSE-FFRAMES).
+
+<a href="demos/arm/supermotion"><img src="demos/images/arm.webp" alt="a robot arm placing letters on a workshop floor" width="100%"></a>
+
+<table>
+<tr><td width="33%"><a href="demos/neon-triangle/supermotion"><img src="demos/images/neon-triangle.webp" alt="a pink neon triangle beside a glowing title"></a><br><a href="demos/neon-triangle/supermotion">neon-triangle</a></td><td width="33%"><a href="demos/shaders/supermotion"><img src="demos/images/shaders.webp" alt="a glossy coloured ring over blue clouds"></a><br><a href="demos/shaders/supermotion">shaders</a></td><td width="33%"><a href="demos/low-poly-art/supermotion"><img src="demos/images/low-poly-art.webp" alt="an eagle owl drawn from flat triangles"></a><br><a href="demos/low-poly-art/supermotion">low-poly-art</a></td></tr>
+<tr><td width="33%"><a href="demos/ripple/supermotion"><img src="demos/images/ripple-wide.webp" alt="two koi in a green pond"></a><br><a href="demos/ripple/supermotion">ripple</a></td><td width="33%"><a href="demos/svg-in-3d/supermotion"><img src="demos/images/svg-in-3d.webp" alt="a monitor in 3D showing a drawn interface"></a><br><a href="demos/svg-in-3d/supermotion">svg-in-3d</a></td><td width="33%"><a href="demos/signal-lab/supermotion"><img src="demos/images/signal-lab.webp" alt="a bar chart with the title Give numbers a rhythm"></a><br><a href="demos/signal-lab/supermotion">signal-lab</a></td></tr>
+</table>
+
 ## Results
 
 Google Colab, NVIDIA A100, 12 logical CPUs, 31 December 2026. Seconds from starting the command to a finished 1080p H.264 file, median of 5 runs, one render at a time. Lower is better; the fastest is bold. All 240 renders finished.
@@ -114,6 +125,10 @@ Size of the arm video in MB:
 - Super Motion's tuned setting came from one sweep pass and turned out slightly slower than its default.
 
 Raw data: [all four tools, with Super Motion 0.2.3](results/demos/c84544c9ddb2-2026-12-31-1524/benchmark/report/report.md), [Super Motion's next version](results/demos/c84544c9ddb2-2026-12-31-1934/benchmark/report/report.md), [`veryfast`](results/demos/c84544c9ddb2-2026-12-31-veryfast/benchmark/report/report.md), [`veryfast` without `computed`](results/demos/c84544c9ddb2-2026-12-31-veryfast-no-computed/benchmark/report/report.md) and [FFrames' compile times](results/demos/c84544c9ddb2-2026-12-31-1524/benchmark/report/compile.md).
+
+### All 22 FFrames demos
+
+We ported 19 more of FFrames' demos to Super Motion. [The code is in demos](demos/README.md#all-22-demos); times for the whole set will follow with the next Super Motion release.
 
 ## Run it yourself
 

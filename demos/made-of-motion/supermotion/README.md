@@ -11,4 +11,4 @@ supermotion render nsh.tsx --composition made-of-motion -o made-of-motion.mp4 --
 
 **Differs from the original:** We compared the source code and found no difference; it reads the same media. The FFrames version is itself an adaptation of a film by Jordan Watkins, and its picture and sound come from that film.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES).

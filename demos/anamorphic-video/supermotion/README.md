@@ -1,5 +1,7 @@
 # Anamorphic video
 
+![a white circle on a grid](../../images/anamorphic-video.webp)
+
 A one-second clip with non-square pixels, stretched to its real shape, with a ring that proves it. 1280x720, 30 fps, 30 frames. A Super Motion port of FFrames' [`anamorphic-video`](https://github.com/dmtrKovalenko/fframes/tree/32a303c906d38e8688fc268ba843d9d7610f129a/examples/anamorphic-video).
 
 From this folder, get the media, then render:
@@ -11,4 +13,4 @@ supermotion render nsh.tsx --composition anamorphic-video -o anamorphic-video.mp
 
 **Differs from the original:** We compared the source code and found no difference. At one second, start-up time is most of the render.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES).

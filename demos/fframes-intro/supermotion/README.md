@@ -11,4 +11,4 @@ supermotion render nsh.tsx --composition fframes-intro -o fframes-intro.mp4 --re
 
 **Differs from the original:** Some shadows of the original are missing. The film shows a version and git history: both are fixed to `v1.4.4` and one commit, and our measured FFrames build was set to the same. FFrames also runs a limiter on the sound. The benchmark numbers shown inside the film are FFrames' own.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES).

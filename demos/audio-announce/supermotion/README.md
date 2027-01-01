@@ -11,4 +11,4 @@ supermotion render nsh.tsx --composition audio-announce -o audio-announce.mp4 --
 
 **Differs from the original:** The waves are approximated from 64 logarithmic bands, not taken from the raw FFT, so their shapes differ. The sound is copied out of `video.mp4` beforehand, where FFrames opens the whole video. FFrames limits itself to 4 GPU pipelines here, which favours Super Motion.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES).

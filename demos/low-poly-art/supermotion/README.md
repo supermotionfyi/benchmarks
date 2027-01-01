@@ -1,5 +1,7 @@
 # Low poly art
 
+![an eagle owl drawn from flat triangles](../../images/low-poly-art.webp)
+
 An owl built from 2394 polygons, with a noisy title and audio bars. 1920x1080, 60 fps, 600 frames. A Super Motion port of FFrames' [`low-poly-art`](https://github.com/dmtrKovalenko/fframes/tree/32a303c906d38e8688fc268ba843d9d7610f129a/examples/low-poly-art).
 
 From this folder, get the media, then render:
@@ -11,4 +13,4 @@ supermotion render nsh.tsx --composition low-poly-art -o low-poly-art.mp4 --rend
 
 **Differs from the original:** The bar heights are computed beforehand (`bars.ts`); FFrames computes them during the render. The owl is read as an SVG file, where FFrames compiles it into the program, which explains its long compile. The title is stored as an outline.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES).

@@ -11,4 +11,4 @@ supermotion render nsh.tsx --composition lottie -o lottie.mp4 --renderer gpu --e
 
 **Differs from the original:** The two tools use different Lottie players. Our copy of the animations is simplified for our player (`normalize-lottie.py`), and emoji shading and timing differ. The music is made beforehand by `make-soundtrack.py`; FFrames makes it during the render.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). Animations: Noto Animated Emoji by Google (CC BY 4.0) and lottie-ios samples (Apache 2.0). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). Animations: Noto Animated Emoji by Google (CC BY 4.0) and lottie-ios samples (Apache 2.0).

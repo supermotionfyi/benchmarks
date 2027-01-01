@@ -11,4 +11,4 @@ supermotion render nsh.tsx --composition tiktok -o tiktok.mp4 --renderer gpu --e
 
 **Differs from the original:** The glowing shapes have square corners where the original has ellipses. The bars are approximated from 64 logarithmic bands, not taken from the raw FFT. The original writes VP9 with transparency and Opus; we measured it with H.264 and AAC.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES).

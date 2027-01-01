@@ -11,4 +11,4 @@ supermotion render nsh.tsx --composition podcast -o podcast.mp4 --renderer gpu -
 
 **Differs from the original:** The voice bars are approximated from 64 logarithmic bands, not taken from the raw FFT, so their heights differ.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES).

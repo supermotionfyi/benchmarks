@@ -1,5 +1,7 @@
 # Shaders
 
+![a glossy coloured ring over blue clouds](../../images/shaders.webp)
+
 An aurora shader with a ray-marched torus in a card. 1920x1080, 30 fps, 240 frames. A Super Motion port of FFrames' [`shaders`](https://github.com/dmtrKovalenko/fframes/tree/32a303c906d38e8688fc268ba843d9d7610f129a/examples/shaders).
 
 From this folder, get the media, then render:
@@ -11,4 +13,4 @@ supermotion render nsh.tsx --composition shaders -o shaders.mp4 --renderer gpu -
 
 **Differs from the original:** The torus shader is rewritten from GLSL to SkSL. Otherwise only text antialiasing differs.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES).

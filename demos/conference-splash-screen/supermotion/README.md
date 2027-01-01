@@ -11,4 +11,4 @@ supermotion render nsh.tsx --composition conference-splash-screen -o conference-
 
 **Differs from the original:** Letter widths are measured beforehand (`assets/metrics.json`). Images are packed into one JSON file by the fetch script. FFrames builds every avatar into its program.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES).

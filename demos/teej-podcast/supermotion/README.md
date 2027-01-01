@@ -11,4 +11,4 @@ supermotion render nsh.tsx --composition teej-podcast -o teej-podcast.mp4 --rend
 
 **Differs from the original:** We compared the source code and found no difference in the picture. The original encodes HEVC; we measured it with x264.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES).

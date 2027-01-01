@@ -11,4 +11,4 @@ supermotion render nsh.tsx --composition pixel-memory -o pixel-memory.mp4 --rend
 
 **Differs from the original:** Scene order and photos were recorded from the original (seed 48), but positions and angles come from another random generator and differ. One photo is a stand-in, because the original's was not known. Indie Flower is used for the captions. FFrames loads about 260 files, this port only the 58 photos it shows, which favours Super Motion.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES).

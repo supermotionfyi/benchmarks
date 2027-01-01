@@ -11,4 +11,4 @@ supermotion render nsh.tsx --composition shader-mode -o shader-mode.mp4 --render
 
 **Differs from the original:** FFrames' repository lacks the sound file and one video. Both tools used a silent track, made by the fetch script, and the still picture in place of the video.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). Parts of the shaders are by Shader Effects Inc. ([MIT](LICENSE-SHADER-EFFECTS)). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). Parts of the shaders are by Shader Effects Inc. ([MIT](LICENSE-SHADER-EFFECTS)).

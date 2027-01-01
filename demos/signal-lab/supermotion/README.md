@@ -1,5 +1,7 @@
 # Signal lab
 
+![a bar chart with the title Give numbers a rhythm](../../images/signal-lab.webp)
+
 A motion study with product UI, charts and a technical explainer. 1920x1080, 30 fps, 720 frames. A Super Motion port of FFrames' [`signal-lab`](https://github.com/dmtrKovalenko/fframes/tree/32a303c906d38e8688fc268ba843d9d7610f129a/examples/signal-lab).
 
 From this folder, get the media, then render:
@@ -11,4 +13,4 @@ supermotion render nsh.tsx --composition signal-lab -o signal-lab.mp4 --renderer
 
 **Differs from the original:** We compared the source code and found no difference.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES).

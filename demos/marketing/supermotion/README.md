@@ -11,4 +11,4 @@ supermotion render nsh.tsx --composition marketing -o marketing.mp4 --renderer g
 
 **Differs from the original:** The audio spectra are computed beforehand and read from `assets/spectra.json`; FFrames computes them during the render. The original encodes HEVC; we measured it with x264.
 
-Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES). [Results](../../README.md#all-22-demos).
+Original by Dmitriy Kovalenko and the FFrames authors, [MIT](../../LICENSE-FFRAMES).
