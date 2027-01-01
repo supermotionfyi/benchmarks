@@ -1,25 +1,138 @@
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/brand/banner-dark-phone.webp">
+  <source media="(max-width: 600px)" srcset="docs/brand/banner-light-phone.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/banner-dark.webp">
+  <img src="docs/brand/banner-light.webp" alt="Super Motion Benchmarks: a violet runner crosses from one drawing style into another" width="100%">
+</picture>
+</p>
+
 # Video-from-code benchmarks
 
-Render speed, memory and output checks for four tools that turn code into video: [Super Motion](https://github.com/SuperNSH/supermotion), [Remotion](https://www.remotion.dev), [HyperFrames](https://github.com/heygen-com/hyperframes) and [FFrames](https://github.com/dmtrKovalenko/fframes).
+Render speed, memory and output checks for four tools that turn code into video: [Super Motion](https://github.com/SuperNSH/supermotion), [Remotion](https://www.remotion.dev), [HyperFrames](https://github.com/heygen-com/hyperframes) and [FFrames](https://github.com/dmtrKovalenko/fframes). Each tool draws the same scenes on the same machine.
 
-This repository is run by the Super Motion project, so read it with that in mind. The rules in [METHODOLOGY.md](METHODOLOGY.md) were committed before any result. Raw logs are kept, and scenes where Super Motion loses stay in.
+**This repository is run by the Super Motion project, so read it with that in mind.** The rules in [METHODOLOGY.md](METHODOLOGY.md) were committed before any result. Raw logs are kept, and scenes where Super Motion loses stay in.
 
-## Made with Super Motion
-
-Frames rendered by Super Motion from the ports in [demos](demos/README.md#all-22-demos). Click one for its code. The originals are FFrames' own examples, by Dmitriy Kovalenko and the FFrames authors, used under their [MIT licence](demos/LICENSE-FFRAMES).
-
-<a href="demos/arm/supermotion"><img src="demos/images/arm.webp" alt="a robot arm placing letters on a workshop floor" width="100%"></a>
-
-<table>
-<tr><td width="33%"><a href="demos/neon-triangle/supermotion"><img src="demos/images/neon-triangle.webp" alt="a pink neon triangle beside a glowing title"></a><br><a href="demos/neon-triangle/supermotion">neon-triangle</a></td><td width="33%"><a href="demos/shaders/supermotion"><img src="demos/images/shaders.webp" alt="a glossy coloured ring over blue clouds"></a><br><a href="demos/shaders/supermotion">shaders</a></td><td width="33%"><a href="demos/low-poly-art/supermotion"><img src="demos/images/low-poly-art.webp" alt="an eagle owl drawn from flat triangles"></a><br><a href="demos/low-poly-art/supermotion">low-poly-art</a></td></tr>
-<tr><td width="33%"><a href="demos/ripple/supermotion"><img src="demos/images/ripple-wide.webp" alt="two koi in a green pond"></a><br><a href="demos/ripple/supermotion">ripple</a></td><td width="33%"><a href="demos/svg-in-3d/supermotion"><img src="demos/images/svg-in-3d.webp" alt="a monitor in 3D showing a drawn interface"></a><br><a href="demos/svg-in-3d/supermotion">svg-in-3d</a></td><td width="33%"><a href="demos/signal-lab/supermotion"><img src="demos/images/signal-lab.webp" alt="a bar chart with the title Give numbers a rhythm"></a><br><a href="demos/signal-lab/supermotion">signal-lab</a></td></tr>
-</table>
+**[supermotion.fyi](https://supermotion.fyi)** · **[Super Motion on GitHub](https://github.com/SuperNSH/supermotion)** · [Results](#results) · [Demos](#made-with-super-motion) · [Run it yourself](#run-it-yourself) · [Every number](#every-number)
 
 ## Results
 
-Google Colab, NVIDIA A100, 12 logical CPUs, 31 December 2026. Seconds from starting the command to a finished 1080p H.264 file, median of 5 runs, one render at a time. Lower is better; the fastest is bold. All 240 renders finished.
+Five short scenes on Google Colab: NVIDIA A100, 12 logical CPUs, 31 December 2026. Times are the median of 5 runs, one render at a time, from starting the command to a finished 1080p H.264 file. All 240 renders finished.
 
-**Tuned:** the fastest settings found for each tool in a sweep of up to 8 candidates.
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/time-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="docs/charts/time-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/time-dark.svg">
+  <img src="docs/charts/time-light.svg" alt="Time for five scenes, tuned: Super Motion 45.56 s, FFrames 47.20 s with 1.67 s of compile checks, HyperFrames 95.35 s, Remotion 110.49 s" width="100%">
+</picture>
+</p>
+
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/memory-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="docs/charts/memory-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/memory-dark.svg">
+  <img src="docs/charts/memory-light.svg" alt="Peak memory in the heaviest scene of each tool: Super Motion 2.6 GiB, FFrames 8.7 GiB, HyperFrames 3.4 GiB, Remotion 4.0 GiB" width="100%">
+</picture>
+</p>
+
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/disk-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="docs/charts/disk-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/disk-dark.svg">
+  <img src="docs/charts/disk-light.svg" alt="Disk space without FFmpeg, plus the FFmpeg each tool brings: Super Motion 0.13 + 0.36 GB, FFrames 2.03 + 1.34 GB, HyperFrames 0.45 GB with the system's FFmpeg, Remotion 0.56 + 0.03 GB" width="100%">
+</picture>
+</p>
+
+- Super Motion is fastest in four scenes and FFrames is fastest in `long`, on both tracks. Overall the two are close: with FFrames' compile check taken out (about 0.3 s each time, while `cargo` confirms nothing changed), their tuned totals are the same to within 0.1 s.
+- FFrames is fastest in all [three larger demos](#demos), and Super Motion is second.
+- Tuned, Super Motion's total is 2.1 times faster than HyperFrames and 2.4 times faster than Remotion. On default settings it is 2.1 and 4.9 times.
+- In `title`, HyperFrames uses a little less memory than Super Motion: 1.2 GiB against 1.3 GiB.
+- HyperFrames 0.10.84 cannot set the x264 preset. It uses `faster`, which is less work than the `medium` the others use, so its times are flattered slightly.
+
+## Made with Super Motion
+
+Rendered by Super Motion from the ports in [demos](demos/README.md). Click one for its code. The originals are FFrames' own examples, by Dmitriy Kovalenko and the FFrames authors, used under their [MIT licence](demos/LICENSE-FFRAMES).
+
+<a href="demos/arm/supermotion"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/images/arm.webp"><img src="demos/images/arm-motion.webp" alt="a robot arm placing letters on a workshop floor" width="100%"></picture></a>
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="demos/neon-triangle/supermotion"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/images/neon-triangle.webp"><img src="demos/images/neon-triangle-motion.webp" alt="a pink neon triangle turning beside a glowing title" width="100%"></picture></a><br><a href="demos/neon-triangle/supermotion">Neon triangle</a></td>
+<td width="50%" valign="top"><a href="demos/shaders/supermotion"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/images/shaders.webp"><img src="demos/images/shaders-motion.webp" alt="a glossy coloured ring turning over moving clouds" width="100%"></picture></a><br><a href="demos/shaders/supermotion">Shaders</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="demos/ripple/supermotion"><img src="demos/images/ripple-wide.webp" alt="two koi in a green pond" width="100%"></a><br><a href="demos/ripple/supermotion">Ripple</a></td>
+<td width="50%" valign="top"><a href="demos/low-poly-art/supermotion"><img src="demos/images/low-poly-art.webp" alt="an eagle owl drawn from flat triangles" width="100%"></a><br><a href="demos/low-poly-art/supermotion">Low poly art</a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="demos/svg-in-3d/supermotion"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/images/svg-in-3d.webp"><img src="demos/images/svg-in-3d-motion.webp" alt="a 3D monitor turning, with a drawn interface on its screen" width="100%"></picture></a><br><a href="demos/svg-in-3d/supermotion">SVG in 3D</a></td>
+<td width="50%" valign="top"><a href="demos/signal-lab/supermotion"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/images/signal-lab.webp"><img src="demos/images/signal-lab-motion.webp" alt="a bar chart growing under the title Give numbers a rhythm" width="100%"></picture></a><br><a href="demos/signal-lab/supermotion">Signal lab</a></td>
+</tr>
+</table>
+
+[See all 22 demos](demos/README.md#all-22-demos). Times for the whole set will follow with the next Super Motion release.
+
+## Run it yourself
+
+On Ubuntu 24.04 with Node.js 22.19 or newer, ffmpeg and an NVIDIA GPU:
+
+```sh
+git clone https://github.com/supermotionfyi/benchmarks
+cd benchmarks
+bash reproduce.sh
+```
+
+It installs all four tools, runs everything one render at a time and writes a report to `results/`. On the machine above it took about two and a half hours.
+
+The three [demos](#demos) have their own command. `SUPERMOTION_NEXT=1` compiles the Super Motion version their results use:
+
+```sh
+SUPERMOTION_NEXT=1 bash reproduce-demos.sh
+```
+
+For the `veryfast` table:
+
+```sh
+DEMO_X264_PRESET=veryfast SUPERMOTION_NEXT=1 bash reproduce-demos.sh --tracks tuned
+```
+
+Tool versions are pinned, by lockfile or by commit and SHA-256. The exception is Super Motion's ready-made program: it comes from the `latest` build, which changes over time. The script warns if that is no longer the build measured here (`dcedc414`). To compile that exact commit instead, put `SUPERMOTION_FROM_SOURCE=1` in front of either command.
+
+Think a tool is set up badly? Open a pull request against its folder in [`tools/`](tools). [CONTRIBUTING.md](CONTRIBUTING.md) says what to include.
+
+## Where things are
+
+| Path | What is in it |
+|---|---|
+| [METHODOLOGY.md](METHODOLOGY.md) | The rules, and every change to them with its reason |
+| [scenes/](scenes) | The exact description of the five scenes |
+| [tools/](tools) | Each tool's version of the scenes, its settings and its notes |
+| [demos/](demos/README.md) | The three larger demos for all four tools, and 19 more Super Motion ports |
+| [harness/](harness/README.md) | The scripts that measure, compare and report |
+| [results/](results) | Raw logs, run files and reports |
+| [docs/charts.py](docs/charts.py) | Draws the charts on this page from `results/` |
+| [TODO.md](TODO.md) | Planned: hardware encoding on an NVIDIA L4 |
+
+## Every number
+
+### Scenes
+
+Seconds from starting the command to a finished file, median of 5 runs. Lower is better; the fastest is bold.
+
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/scenes-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="docs/charts/scenes-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/scenes-dark.svg">
+  <img src="docs/charts/scenes-light.svg" alt="Tuned time for each scene. Super Motion is fastest in title, cards, effects and footage; FFrames is fastest in long. The table below has every value" width="100%">
+</picture>
+</p>
+
+<details>
+<summary>Tuned: the fastest settings found for each tool in a sweep of up to 8 candidates</summary>
 
 | Scene | Frames | Super Motion | FFrames | HyperFrames | Remotion |
 |---|---:|---:|---:|---:|---:|
@@ -31,7 +144,10 @@ Google Colab, NVIDIA A100, 12 logical CPUs, 31 December 2026. Seconds from start
 | **Total** | 2550 | 45.56 | 47.20 | 95.35 | 110.49 |
 | FFrames total without its compile check | | | 45.53 | | |
 
-**Default:** each tool's own settings, apart from the shared encoder settings.
+</details>
+
+<details>
+<summary>Default: each tool's own settings, apart from the shared encoder settings</summary>
 
 | Scene | Frames | Super Motion | FFrames | HyperFrames | Remotion |
 |---|---:|---:|---:|---:|---:|
@@ -43,14 +159,14 @@ Google Colab, NVIDIA A100, 12 logical CPUs, 31 December 2026. Seconds from start
 | **Total** | 2550 | 47.37 | 49.70 | 98.44 | 232.09 |
 | FFrames total without its compile check | | | 48.05 | | |
 
-- Super Motion is fastest in four scenes and FFrames is fastest in `long`, on both tracks. Overall the two are close: with FFrames' compile check taken out (about 0.3 s each time, while `cargo` confirms nothing changed), their tuned totals are the same to within 0.1 s.
-- Tuned, Super Motion's total is 2.1 times faster than HyperFrames and 2.4 times faster than Remotion. On default settings it is 2.1 and 4.9 times.
-- HyperFrames 0.10.84 cannot set the x264 preset. It uses `faster`, which is less work than the `medium` the others use, so its times are flattered slightly.
-- In the sweep, FFrames crashed once in `cards` with 6 encoder threads. That setting was not chosen.
+</details>
+
+In the sweep, FFrames crashed once in `cards` with 6 encoder threads. That setting was not chosen.
 
 ### Memory
 
-Peak memory in GiB, tuned, for the whole process tree.
+<details>
+<summary>Peak memory in GiB, tuned, for the whole process tree</summary>
 
 | Scene | Super Motion | FFrames | HyperFrames | Remotion |
 |---|---:|---:|---:|---:|
@@ -59,6 +175,8 @@ Peak memory in GiB, tuned, for the whole process tree.
 | effects | 1.7 | 2.9 | 1.7 | 2.5 |
 | footage | 2.6 | 5.4 | 3.4 | 4.0 |
 | long | 1.6 | 8.7 | 2.0 | 2.1 |
+
+</details>
 
 ### Setup cost
 
@@ -73,17 +191,27 @@ Median of 3 installs from an empty folder and empty caches, downloads included. 
 
 An FFrames video is a Rust program, so it needs a Rust toolchain and a compile before the first render. The others are installed ready-made and read the scene files. Super Motion needs ffmpeg 9.1 or newer, and Ubuntu 24.04 has 6.1, so its setup downloads one; with 9.1 already installed it needs only the first figure. FFrames links ffmpeg into the video program, and its figure is the downloaded archives and the build folder of its ffmpeg crate. Remotion brings a small build of its own.
 
-### Raw data
-
-- [Full report](results/c84544c9ddb2-2026-12-31-1002/benchmark/report/report.md): every scene, chart, sweep, encoder setting and run order.
-- [Picture comparison](results/c84544c9ddb2-2026-12-31-1002/benchmark/compare/compare.md): the same 10 frames from each tool, side by side. Every pair is above 0.95 SSIM.
-- [Setup cost, 3 passes](results/setup-cost/), with [newer passes for Super Motion](results/setup-cost-supermotion/) and [how the disk space was split](results/setup-cost-supermotion/disk-split.json). These replace the setup table in the full report; [METHODOLOGY.md](METHODOLOGY.md#changes) says why.
-
-The rendered videos are not in the repository because of their size. Their SHA-256 sums are in the run files.
-
-## Demos
+### Demos
 
 Three larger pieces: a robot arm, vector artwork in 3D and a shader. All three are FFrames' own demos, rebuilt in the other tools ([rules and differences](demos/README.md)). Same machine and method, median of 3 runs.
+
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/demos-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="docs/charts/demos-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/demos-dark.svg">
+  <img src="docs/charts/demos-light.svg" alt="Tuned time for three larger demos. FFrames is fastest in all three and Super Motion, in an unreleased version, is second. The tables below have every value" width="100%">
+</picture>
+</p>
+
+- FFrames is fastest in every demo and table, and Super Motion is second. Before its first render, FFrames also compiles each demo, which took 102 to 132 s and is not in these times. The other tools have no compile step.
+- In the arm, tuned, FFrames uses the most memory: 6.8 GiB at its peak. Super Motion uses 2.3 GiB, HyperFrames 3.3 GiB and Remotion 3.2 GiB.
+- The Super Motion column is unreleased work: 0.2.3 with [this patch](tools/supermotion/next.patch). It ran about four hours after the others, on the same machine. Released 0.2.3, tuned, took 132.46 s, 12.84 s and 6.64 s, and one of its three measured arm renders failed.
+- Two scene files changed between those runs. The 3D demos now use 4x antialiasing like the other tools, where they drew four times the pixels before, and the arm keeps its particle data in `computed`. That lets Super Motion run the scene's code on several threads. It also slightly shortens the blur on the sparks in 47 of the 2216 frames. Without `computed`, the arm took 52.17 s with `veryfast`.
+- Super Motion's tuned setting came from one sweep pass and turned out slightly slower than its default.
+
+<details>
+<summary>All demo times, and the size of the arm video</summary>
 
 **Tuned**
 
@@ -118,42 +246,18 @@ Size of the arm video in MB:
 | medium | 25.6 | 36.8 | 36.5 | 29.8 |
 | veryfast | 21.6 | 33.4 | 36.5 | 25.4 |
 
-- FFrames is fastest in every demo and table, and Super Motion is second. Before its first render, FFrames also compiles each demo, which took 102 to 132 s and is not in these times. The other tools have no compile step.
-- In the arm, tuned, FFrames uses the most memory: 6.8 GiB at its peak. Super Motion uses 2.3 GiB, HyperFrames 3.3 GiB and Remotion 3.2 GiB.
-- The Super Motion column is unreleased work: 0.2.3 with [this patch](tools/supermotion/next.patch). It ran about four hours after the others, on the same machine. Released 0.2.3, tuned, took 132.46 s, 12.84 s and 6.64 s, and one of its three measured arm renders failed.
-- Two scene files changed between those runs. The 3D demos now use 4x antialiasing like the other tools, where they drew four times the pixels before, and the arm keeps its particle data in `computed`. That lets Super Motion run the scene's code on several threads. It also slightly shortens the blur on the sparks in 47 of the 2216 frames. Without `computed`, the arm took 52.17 s with `veryfast`.
-- Super Motion's tuned setting came from one sweep pass and turned out slightly slower than its default.
+</details>
 
 Raw data: [all four tools, with Super Motion 0.2.3](results/demos/c84544c9ddb2-2026-12-31-1524/benchmark/report/report.md), [Super Motion's next version](results/demos/c84544c9ddb2-2026-12-31-1934/benchmark/report/report.md), [`veryfast`](results/demos/c84544c9ddb2-2026-12-31-veryfast/benchmark/report/report.md), [`veryfast` without `computed`](results/demos/c84544c9ddb2-2026-12-31-veryfast-no-computed/benchmark/report/report.md) and [FFrames' compile times](results/demos/c84544c9ddb2-2026-12-31-1524/benchmark/report/compile.md).
 
-### All 22 FFrames demos
+### Raw data
 
-We ported 19 more of FFrames' demos to Super Motion. [The code is in demos](demos/README.md#all-22-demos); times for the whole set will follow with the next Super Motion release.
+- [Full report](results/c84544c9ddb2-2026-12-31-1002/benchmark/report/report.md): every scene, chart, sweep, encoder setting and run order.
+- [Picture comparison](results/c84544c9ddb2-2026-12-31-1002/benchmark/compare/compare.md): the same 10 frames from each tool, side by side. Every pair is above 0.95 SSIM.
+- [Setup cost, 3 passes](results/setup-cost/), with [newer passes for Super Motion](results/setup-cost-supermotion/) and [how the disk space was split](results/setup-cost-supermotion/disk-split.json). These replace the setup table in the full report; [METHODOLOGY.md](METHODOLOGY.md#changes) says why.
 
-## Run it yourself
+The rendered videos are not in the repository because of their size. Their SHA-256 sums are in the run files.
 
-On Ubuntu 24.04 with Node.js 22.19 or newer, ffmpeg and an NVIDIA GPU:
+## Credits
 
-```sh
-git clone https://github.com/supermotionfyi/benchmarks
-cd benchmarks
-bash reproduce.sh
-```
-
-It installs all four tools, runs everything one render at a time and writes a report to `results/`. On the machine above it took about two and a half hours.
-
-The three [demos](#demos) have their own command. `SUPERMOTION_NEXT=1` compiles the Super Motion version their results use:
-
-```sh
-SUPERMOTION_NEXT=1 bash reproduce-demos.sh
-```
-
-For the `veryfast` table:
-
-```sh
-DEMO_X264_PRESET=veryfast SUPERMOTION_NEXT=1 bash reproduce-demos.sh --tracks tuned
-```
-
-Tool versions are pinned, by lockfile or by commit and SHA-256. The exception is Super Motion's ready-made program: it comes from the `latest` build, which changes over time. The script warns if that is no longer the build measured here (`dcedc414`). To compile that exact commit instead, put `SUPERMOTION_FROM_SOURCE=1` in front of either command.
-
-Think a tool is set up badly? Open a pull request against its folder in `tools/`.
+FFrames and its examples are by Dmitriy Kovalenko and the FFrames authors, under the [MIT licence](demos/LICENSE-FFRAMES). [demos/ASSETS.md](demos/ASSETS.md) lists the fonts, sounds and pictures of the demos with their licences. The scenes use Inter, under the [SIL Open Font License](assets/fonts/Inter-OFL.txt).
