@@ -23,37 +23,53 @@ Measured on Google Colab: NVIDIA A100, 12 logical CPUs, 31 December 2026. Times 
 
 <p>
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/time-dark-phone.svg">
-  <source media="(max-width: 600px)" srcset="docs/charts/time-light-phone.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/time-dark.svg">
-  <img src="docs/charts/time-light.svg" alt="Time for five scenes, tuned: Super Motion 45.56 s, HyperFrames 95.35 s, Remotion 110.49 s, FFrames 132.70 s with 87.17 s of compile" width="100%">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/time-dark-phone.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="docs/charts/time-light-phone.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/charts/time-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/charts/time-light.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/time-dark-phone.webp">
+  <source media="(max-width: 600px)" srcset="docs/charts/time-light-phone.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/time-dark.webp">
+  <img src="docs/charts/time-light.webp" alt="Time for five scenes, tuned: Super Motion 45.56 s, HyperFrames 95.35 s, Remotion 110.49 s, FFrames 132.70 s with 87.17 s of compile" width="100%">
 </picture>
 </p>
 
 <p>
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/first-dark-phone.svg">
-  <source media="(max-width: 600px)" srcset="docs/charts/first-light-phone.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/first-dark.svg">
-  <img src="docs/charts/first-light.svg" alt="First render of three demos. arm: Super Motion 58.04 s, FFrames 178.43 s with 132.18 s of compile. svg-in-3d: 5.48 s against 132.76 s. neon-triangle: 6.72 s against 107.81 s" width="100%">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/first-dark-phone.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="docs/charts/first-light-phone.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/charts/first-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/charts/first-light.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/first-dark-phone.webp">
+  <source media="(max-width: 600px)" srcset="docs/charts/first-light-phone.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/first-dark.webp">
+  <img src="docs/charts/first-light.webp" alt="First render of three demos. arm: Super Motion 58.04 s, FFrames 178.43 s with 132.18 s of compile. svg-in-3d: 5.48 s against 132.76 s. neon-triangle: 6.72 s against 107.81 s" width="100%">
 </picture>
 </p>
 
 <p>
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/memory-dark-phone.svg">
-  <source media="(max-width: 600px)" srcset="docs/charts/memory-light-phone.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/memory-dark.svg">
-  <img src="docs/charts/memory-light.svg" alt="Peak memory in the heaviest scene of each tool: Super Motion 2.6 GiB, FFrames 8.7 GiB, HyperFrames 3.4 GiB, Remotion 4.0 GiB" width="100%">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/memory-dark-phone.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="docs/charts/memory-light-phone.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/charts/memory-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/charts/memory-light.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/memory-dark-phone.webp">
+  <source media="(max-width: 600px)" srcset="docs/charts/memory-light-phone.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/memory-dark.webp">
+  <img src="docs/charts/memory-light.webp" alt="Peak memory in the heaviest scene of each tool: Super Motion 2.6 GiB, FFrames 8.7 GiB, HyperFrames 3.4 GiB, Remotion 4.0 GiB" width="100%">
 </picture>
 </p>
 
 <p>
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/disk-dark-phone.svg">
-  <source media="(max-width: 600px)" srcset="docs/charts/disk-light-phone.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/disk-dark.svg">
-  <img src="docs/charts/disk-light.svg" alt="Disk space without FFmpeg, plus the FFmpeg each tool brings: Super Motion 0.13 + 0.36 GB, FFrames 2.03 + 1.34 GB, HyperFrames 0.45 GB with the system's FFmpeg, Remotion 0.56 + 0.03 GB" width="100%">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/disk-dark-phone.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="docs/charts/disk-light-phone.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/charts/disk-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/charts/disk-light.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/disk-dark-phone.webp">
+  <source media="(max-width: 600px)" srcset="docs/charts/disk-light-phone.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/disk-dark.webp">
+  <img src="docs/charts/disk-light.webp" alt="Disk space without FFmpeg, plus the FFmpeg each tool brings: Super Motion 0.13 + 0.36 GB, FFrames 2.03 + 1.34 GB, HyperFrames 0.45 GB with the system's FFmpeg, Remotion 0.56 + 0.03 GB" width="100%">
 </picture>
 </p>
 
@@ -124,7 +140,8 @@ Think a tool is set up badly? Open a pull request against its folder in [`tools/
 | [demos/](demos/README.md) | The three larger demos for all four tools, and 19 more Super Motion ports |
 | [harness/](harness/README.md) | The scripts that measure, compare and report |
 | [results/](results) | Raw logs, run files and reports |
-| [docs/charts.py](docs/charts.py) | Draws the charts on this page from `results/` |
+| [docs/charts.py](docs/charts.py) | Draws the still charts from `results/` and writes the numbers for the animated ones |
+| [docs/charts/supermotion/](docs/charts/supermotion) | The animated charts on this page, made with Super Motion. `render.py` renders them |
 | [TODO.md](TODO.md) | Planned: hardware encoding on an NVIDIA L4 |
 
 ## Every number
@@ -135,10 +152,14 @@ Seconds. FFrames' total is its first compile plus the render. Lower is better; t
 
 <p>
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/scenes-dark-phone.svg">
-  <source media="(max-width: 600px)" srcset="docs/charts/scenes-light-phone.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/scenes-dark.svg">
-  <img src="docs/charts/scenes-light.svg" alt="Time for each scene, tuned. Super Motion is first in all five: title 1.65 s, cards 5.73 s, effects 5.32 s, footage 13.77 s, long 19.10 s. The table below has every value" width="100%">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/scenes-dark-phone.svg">
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="docs/charts/scenes-light-phone.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/charts/scenes-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/charts/scenes-light.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/scenes-dark-phone.webp">
+  <source media="(max-width: 600px)" srcset="docs/charts/scenes-light-phone.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/scenes-dark.webp">
+  <img src="docs/charts/scenes-light.webp" alt="Time for each scene, tuned. Super Motion is first in all five: title 1.65 s, cards 5.73 s, effects 5.32 s, footage 13.77 s, long 19.10 s. The table below has every value" width="100%">
 </picture>
 </p>
 

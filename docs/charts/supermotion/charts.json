@@ -1,0 +1,729 @@
+{
+ "themes": {
+  "light": {
+   "surface": "#faf8ff",
+   "text": "#1b1626",
+   "soft": "#554e68",
+   "line": "#d9d2ec",
+   "own": "#5b2bd0",
+   "own_end": "#8b5cf6",
+   "grey": "#9c99a4",
+   "dark": "#55515e",
+   "edge": "#55515e"
+  },
+  "dark": {
+   "surface": "#16161a",
+   "text": "#f4f1ff",
+   "soft": "#d3cfe4",
+   "line": "#4a4658",
+   "own": "#8b5cf6",
+   "own_end": "#b9a0ff",
+   "grey": "#92919a",
+   "dark": "#59585f",
+   "edge": "#a09fa9"
+  }
+ },
+ "charts": {
+  "first": {
+   "title": "First render of three larger demos",
+   "about": {
+    "desktop": [
+     "Dark part: FFrames' first compile. Super Motion: unreleased work. Shorter is faster."
+    ],
+    "phone": [
+     "Dark part: FFrames' first compile. Super Motion:",
+     "unreleased work. Shorter is faster."
+    ]
+   },
+   "groups": [
+    {
+     "name": "arm",
+     "rows": [
+      {
+       "own": true,
+       "name": "Super Motion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 58.0384
+        }
+       ],
+       "value": "58.04 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "FFrames",
+       "parts": [
+        {
+         "kind": "dark",
+         "value": 132.179
+        },
+        {
+         "kind": "bar",
+         "value": 46.2523
+        }
+       ],
+       "value": "178.43 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "HyperFrames",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 78.0892
+        }
+       ],
+       "value": "78.09 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "Remotion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 78.7665
+        }
+       ],
+       "value": "78.77 s",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "svg-in-3d",
+     "rows": [
+      {
+       "own": true,
+       "name": "Super Motion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 5.4817
+        }
+       ],
+       "value": "5.48 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "FFrames",
+       "parts": [
+        {
+         "kind": "dark",
+         "value": 128.21
+        },
+        {
+         "kind": "bar",
+         "value": 4.5501
+        }
+       ],
+       "value": "132.76 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "HyperFrames",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 13.2574
+        }
+       ],
+       "value": "13.26 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "Remotion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 15.6659
+        }
+       ],
+       "value": "15.67 s",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "neon-triangle",
+     "rows": [
+      {
+       "own": true,
+       "name": "Super Motion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 6.721
+        }
+       ],
+       "value": "6.72 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "FFrames",
+       "parts": [
+        {
+         "kind": "dark",
+         "value": 102.174
+        },
+        {
+         "kind": "bar",
+         "value": 5.6313
+        }
+       ],
+       "value": "107.81 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "HyperFrames",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 13.8734
+        }
+       ],
+       "value": "13.87 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "Remotion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 12.5749
+        }
+       ],
+       "value": "12.57 s",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  },
+  "time": {
+   "title": "Time",
+   "about": {
+    "desktop": [
+     "Five scenes added up, tuned settings. Dark part: FFrames' first compile. Shorter is faster."
+    ],
+    "phone": [
+     "Five scenes added up, tuned settings. Dark part:",
+     "FFrames' first compile. Shorter is faster."
+    ]
+   },
+   "groups": [
+    {
+     "name": "",
+     "rows": [
+      {
+       "own": true,
+       "name": "Super Motion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 45.5621
+        }
+       ],
+       "value": "45.56 s",
+       "note": "no compile step"
+      },
+      {
+       "own": false,
+       "name": "FFrames",
+       "parts": [
+        {
+         "kind": "dark",
+         "value": 87.17
+        },
+        {
+         "kind": "bar",
+         "value": 45.5343
+        }
+       ],
+       "value": "132.70 s",
+       "note": "dark part: compile, 87.17 s"
+      },
+      {
+       "own": false,
+       "name": "HyperFrames",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 95.3474
+        }
+       ],
+       "value": "95.35 s",
+       "note": "no compile step"
+      },
+      {
+       "own": false,
+       "name": "Remotion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 110.4907
+        }
+       ],
+       "value": "110.49 s",
+       "note": "no compile step"
+      }
+     ]
+    }
+   ]
+  },
+  "memory": {
+   "title": "Peak memory",
+   "about": {
+    "desktop": [
+     "The heaviest scene of each tool, tuned settings. Less is better."
+    ],
+    "phone": [
+     "The heaviest scene of each tool, tuned settings.",
+     "Less is better."
+    ]
+   },
+   "groups": [
+    {
+     "name": "",
+     "rows": [
+      {
+       "own": true,
+       "name": "Super Motion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 2.579357147216797
+        }
+       ],
+       "value": "2.6 GiB",
+       "note": "in the footage scene"
+      },
+      {
+       "own": false,
+       "name": "FFrames",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 8.73392105102539
+        }
+       ],
+       "value": "8.7 GiB",
+       "note": "in the long scene"
+      },
+      {
+       "own": false,
+       "name": "HyperFrames",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 3.4423789978027344
+        }
+       ],
+       "value": "3.4 GiB",
+       "note": "in the footage scene"
+      },
+      {
+       "own": false,
+       "name": "Remotion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 3.969074249267578
+        }
+       ],
+       "value": "4.0 GiB",
+       "note": "in the footage scene"
+      }
+     ]
+    }
+   ]
+  },
+  "disk": {
+   "title": "Disk space",
+   "about": {
+    "desktop": [
+     "The installed tool. Hatched: the FFmpeg it brings. Less is better."
+    ],
+    "phone": [
+     "The installed tool. Hatched: the FFmpeg it brings.",
+     "Less is better."
+    ]
+   },
+   "groups": [
+    {
+     "name": "",
+     "rows": [
+      {
+       "own": true,
+       "name": "Super Motion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 0.133871307
+        },
+        {
+         "kind": "hatch",
+         "value": 0.360468203
+        }
+       ],
+       "value": "0.13 + 0.36 GB",
+       "note": "tool + its FFmpeg"
+      },
+      {
+       "own": false,
+       "name": "FFrames",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 2.034462249
+        },
+        {
+         "kind": "hatch",
+         "value": 1.34077371
+        }
+       ],
+       "value": "2.03 + 1.34 GB",
+       "note": "tool + its FFmpeg"
+      },
+      {
+       "own": false,
+       "name": "HyperFrames",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 0.446060244
+        }
+       ],
+       "value": "0.45 GB",
+       "note": "uses the system's FFmpeg"
+      },
+      {
+       "own": false,
+       "name": "Remotion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 0.555465148
+        },
+        {
+         "kind": "hatch",
+         "value": 0.02589084
+        }
+       ],
+       "value": "0.56 + 0.03 GB",
+       "note": "tool + its FFmpeg"
+      }
+     ]
+    }
+   ]
+  },
+  "scenes": {
+   "title": "Time for each scene",
+   "about": {
+    "desktop": [
+     "Tuned settings. Dark part: FFrames' first compile. Shorter is faster."
+    ],
+    "phone": [
+     "Tuned settings. Dark part: FFrames' first compile.",
+     "Shorter is faster."
+    ]
+   },
+   "groups": [
+    {
+     "name": "title",
+     "rows": [
+      {
+       "own": true,
+       "name": "Super Motion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 1.6467
+        }
+       ],
+       "value": "1.65 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "FFrames",
+       "parts": [
+        {
+         "kind": "dark",
+         "value": 87.17
+        },
+        {
+         "kind": "bar",
+         "value": 2.512
+        }
+       ],
+       "value": "89.68 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "HyperFrames",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 7.8759
+        }
+       ],
+       "value": "7.88 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "Remotion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 6.4184
+        }
+       ],
+       "value": "6.42 s",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "cards",
+     "rows": [
+      {
+       "own": true,
+       "name": "Super Motion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 5.7253
+        }
+       ],
+       "value": "5.73 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "FFrames",
+       "parts": [
+        {
+         "kind": "dark",
+         "value": 87.17
+        },
+        {
+         "kind": "bar",
+         "value": 6.1088000000000005
+        }
+       ],
+       "value": "93.28 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "HyperFrames",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 10.1161
+        }
+       ],
+       "value": "10.12 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "Remotion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 11.4302
+        }
+       ],
+       "value": "11.43 s",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "effects",
+     "rows": [
+      {
+       "own": true,
+       "name": "Super Motion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 5.3177
+        }
+       ],
+       "value": "5.32 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "FFrames",
+       "parts": [
+        {
+         "kind": "dark",
+         "value": 87.17
+        },
+        {
+         "kind": "bar",
+         "value": 5.7683
+        }
+       ],
+       "value": "92.94 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "HyperFrames",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 9.181
+        }
+       ],
+       "value": "9.18 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "Remotion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 14.7087
+        }
+       ],
+       "value": "14.71 s",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "footage",
+     "rows": [
+      {
+       "own": true,
+       "name": "Super Motion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 13.7703
+        }
+       ],
+       "value": "13.77 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "FFrames",
+       "parts": [
+        {
+         "kind": "dark",
+         "value": 87.17
+        },
+        {
+         "kind": "bar",
+         "value": 13.7987
+        }
+       ],
+       "value": "100.97 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "HyperFrames",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 21.7051
+        }
+       ],
+       "value": "21.71 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "Remotion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 31.5213
+        }
+       ],
+       "value": "31.52 s",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "name": "long",
+     "rows": [
+      {
+       "own": true,
+       "name": "Super Motion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 19.1021
+        }
+       ],
+       "value": "19.10 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "FFrames",
+       "parts": [
+        {
+         "kind": "dark",
+         "value": 87.17
+        },
+        {
+         "kind": "bar",
+         "value": 17.3465
+        }
+       ],
+       "value": "104.52 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "HyperFrames",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 46.4693
+        }
+       ],
+       "value": "46.47 s",
+       "note": ""
+      },
+      {
+       "own": false,
+       "name": "Remotion",
+       "parts": [
+        {
+         "kind": "bar",
+         "value": 46.4121
+        }
+       ],
+       "value": "46.41 s",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

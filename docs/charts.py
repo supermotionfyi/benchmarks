@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Draw the README charts from the committed results.
 
-python3 docs/charts.py          write docs/charts/*.svg
-python3 docs/charts.py --check  fail if a committed chart differs from the results
+python3 docs/charts.py          write docs/charts/*.svg and docs/charts/supermotion/charts.json
+python3 docs/charts.py --check  fail if a committed chart or the JSON differs from the results
+
+The animated charts are rendered from that JSON: python3 docs/charts/supermotion/render.py
 """
 import json
 import re
@@ -13,6 +15,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "charts"
+DATA = "supermotion/charts.json"
 SCENES_RUN = "c84544c9ddb2-2026-12-31-1002"
 DEMOS_RUN = "demos/c84544c9ddb2-2026-12-31-1524"
 DEMOS_NEXT_RUN = "demos/c84544c9ddb2-2026-12-31-1934"
@@ -104,6 +107,23 @@ def n(value):
     return f"{value:.3f}".rstrip("0").rstrip(".")
 
 
+def wrap(about, narrow):
+    words, lines = about.replace("Less is better", "Less\u00a0is\u00a0better").replace("Shorter is faster", "Shorter\u00a0is\u00a0faster").split(" "), [""]
+    for word in words:
+        if len(lines[-1]) + len(word) > (54 if narrow else 110):
+            lines.append("")
+        lines[-1] = f"{lines[-1]} {word}".strip()
+    return lines
+
+
+def data(made):
+    out = {}
+    for key, (title, about, groups) in made.items():
+        rows = [dict(name=name, rows=[{**r, "parts": [dict(kind=kind, value=value) for kind, value in r["parts"]]} for r in rows]) for name, rows in groups]
+        out[key] = dict(title=title, about=dict(desktop=wrap(about, False), phone=wrap(about, True)), groups=rows)
+    return json.dumps(dict(themes=THEMES, charts=out), ensure_ascii=False, indent=1) + "\n"
+
+
 def draw(key, chart, theme, narrow):
     title, about, groups = chart
     c = THEMES[theme]
@@ -133,12 +153,7 @@ def draw(key, chart, theme, narrow):
 
     y = pad + 20
     text(pad, y, 21, c["text"], title, 650)
-    words, lines = about.replace("Less is better", "Less\u00a0is\u00a0better").replace("Shorter is faster", "Shorter\u00a0is\u00a0faster").split(" "), [""]
-    for word in words:
-        if len(lines[-1]) + len(word) > (54 if narrow else 110):
-            lines.append("")
-        lines[-1] = f"{lines[-1]} {word}".strip()
-    for line in lines:
+    for line in wrap(about, narrow):
         y += 21
         text(pad, y, 14, c["soft"], line)
     y += 18
@@ -189,22 +204,23 @@ def draw(key, chart, theme, narrow):
 
 
 def main():
-    made = {}
-    for key, chart in charts().items():
+    found = charts()
+    made = {DATA: data(found)}
+    for key, chart in found.items():
         for theme in THEMES:
             made[f"{key}-{theme}.svg"] = draw(key, chart, theme, False)
             made[f"{key}-{theme}-phone.svg"] = draw(key, chart, theme, True)
     if "--check" in sys.argv[1:]:
-        old = {path.name: path.read_text() for path in OUT.glob("*.svg")}
+        old = {path.relative_to(OUT).as_posix(): path.read_text() for path in [*OUT.glob("*.svg"), OUT / DATA] if path.exists()}
         wrong = sorted(name for name in made.keys() | old.keys() if made.get(name) != old.get(name))
         if wrong:
             raise SystemExit("out of date, run python3 docs/charts.py: " + ", ".join(wrong))
-        print(f"{len(made)} charts match the results")
+        print(f"{len(made) - 1} charts and {DATA} match the results")
         return
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, svg in made.items():
-        (OUT / name).write_text(svg)
-    print(f"wrote {len(made)} charts")
+    for name, text in made.items():
+        (OUT / name).write_text(text)
+    print(f"wrote {len(made) - 1} charts and {DATA}")
 
 
 if __name__ == "__main__":
