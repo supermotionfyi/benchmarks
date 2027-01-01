@@ -1,6 +1,6 @@
 # Assets of the demos and their licences
 
-Every file in `demos/<name>/assets` is listed here with where it came from and under which
+Every file in `demos/<name>/assets` (`arm`, `svg-in-3d`, `neon-triangle`) is listed here with where it came from and under which
 licence it is used. FFrames is <https://github.com/dmtrKovalenko/fframes>, MIT, copyright (c)
 2025-2026 Dmitriy Kovalenko; its notice is in `LICENSE-FFRAMES` next to this file. The demo
 ports in `demos/<name>/` are ports of its `examples/arm`, `examples/svg-in-3d` and
@@ -47,6 +47,37 @@ environment maps from image files; MIT, as above. FFrames' MIT licence covers al
 
 `neon-triangle/assets/triangle.sksl` is `examples/neon-triangle/src/shaders/triangle.sksl` of
 FFrames at `a97d5803c4`, unchanged (same SHA-256). MIT, as above.
+
+## The 19 ports without stored media
+
+These ports are made from FFrames' examples at commit `32a303c906d38e8688fc268ba843d9d7610f129a`. `media.tsv` lists every
+file `fetch-media.sh` downloads from there, with its SHA-256. They are not stored here because
+the licence of many of them is not stated.
+
+Stored here:
+
+| file | what it is |
+|---|---|
+| `beta/supermotion/assets/spectra.json`, `marketing/supermotion/assets/spectra.json` | Our own data: loudness per frequency and frame of the demo's sound, computed with FFrames' FFT settings. The program that made them is not in this repository. |
+| `low-poly-art/supermotion/bars.ts` | Our own data: bar heights per frame, made the same way from `owl.mp3`. |
+| `conference-splash-screen/supermotion/assets/metrics.json` | Our own data: letter widths read from the demo's fonts. |
+| `pixel-memory/supermotion/assets/media/IndieFlower-Regular.ttf` | SIL Open Font License 1.1, text below. Copyright 2010 The Indie Flower Authors (kimberlygeswein.com). Not in FFrames' example. |
+
+Drawings written as code (the owl title, birds, signature and logos in the `.ts` and `.tsx` files)
+come from the source code of FFrames' examples, MIT.
+
+Made by `derive-media.py` from the downloaded files:
+
+| file | how |
+|---|---|
+| `audio-announce`: `audio.m4a` | sound copied out of `video.mp4` with ffmpeg, not encoded again |
+| `audio-announce`, `tiktok`: `*.vtt.gz` | the subtitles, compressed |
+| `beta`, `marketing`: `cues.json` | the subtitles as JSON |
+| `beta`, `marketing`, `conference-splash-screen`: `data.json` | the pictures in one file |
+| `lottie`: 16 `.json` files | simplified by `normalize-lottie.py` |
+| `lottie`: `soundtrack.wav` | synthesised by `make-soundtrack.py`, a port of FFrames' `soundtrack.rs` |
+| `low-poly-art`: `owl.svg`, `noise.ts` | polygons from `owl.rs`, and `white_noise.png` as text |
+| `shader-mode`: `reference-audio.wav` | 31.1 s of silence; the original is missing from FFrames' repository |
 
 ## SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 
