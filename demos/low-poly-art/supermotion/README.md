@@ -1,6 +1,6 @@
 # Low poly art
 
-![an eagle owl drawn from flat triangles](../../images/low-poly-art.webp)
+![an eagle owl drawn from flat triangles](../../images/low-poly-art-motion.webp)
 
 An owl built from 2394 polygons, with a noisy title and audio bars. 1920x1080, 60 fps, 600 frames. A Super Motion port of FFrames' [`low-poly-art`](https://github.com/dmtrKovalenko/fframes/tree/32a303c906d38e8688fc268ba843d9d7610f129a/examples/low-poly-art).
 

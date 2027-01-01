@@ -105,8 +105,8 @@ Rendered by Super Motion from the ports in [demos](demos/README.md). Click one f
 <td width="50%" valign="top"><a href="demos/shaders/supermotion"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/images/shaders.webp"><img src="demos/images/shaders-motion.webp" alt="a glossy coloured ring turning over moving clouds" width="100%"></picture></a><br><a href="demos/shaders/supermotion">Shaders</a></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="demos/ripple/supermotion"><img src="demos/images/ripple-wide.webp" alt="two koi in a green pond" width="100%"></a><br><a href="demos/ripple/supermotion">Ripple</a></td>
-<td width="50%" valign="top"><a href="demos/low-poly-art/supermotion"><img src="demos/images/low-poly-art.webp" alt="an eagle owl drawn from flat triangles" width="100%"></a><br><a href="demos/low-poly-art/supermotion">Low poly art</a></td>
+<td width="50%" valign="top"><a href="demos/ripple/supermotion"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/images/ripple-wide.webp"><img src="demos/images/ripple-motion.webp" alt="two koi in a green pond that turns into an ink drawing" width="100%"></picture></a><br><a href="demos/ripple/supermotion">Ripple</a></td>
+<td width="50%" valign="top"><a href="demos/low-poly-art/supermotion"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/images/low-poly-art.webp"><img src="demos/images/low-poly-art-motion.webp" alt="an eagle owl drawn from flat triangles, beside moving audio bars" width="100%"></picture></a><br><a href="demos/low-poly-art/supermotion">Low poly art</a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="demos/svg-in-3d/supermotion"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/images/svg-in-3d.webp"><img src="demos/images/svg-in-3d-motion.webp" alt="a 3D monitor turning, with a drawn interface on its screen" width="100%"></picture></a><br><a href="demos/svg-in-3d/supermotion">SVG in 3D</a></td>
