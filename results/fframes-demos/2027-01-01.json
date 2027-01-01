@@ -1,0 +1,149 @@
+{
+  "date": "2027-01-01",
+  "runs": 1,
+  "encoder": "x264, CRF 18, preset veryfast, yuv420p",
+  "supermotion": "0.2.4 with unreleased changes",
+  "fframes": "1.5.1-rc.54",
+  "fframes_commit": "32a303c906d38e8688fc268ba843d9d7610f129a",
+  "compiler_cache": false,
+  "compile": "first release build into an empty target folder, all libraries included, one run each on the A100; arm, svg-in-3d and neon-triangle are from results/demos/c84544c9ddb2-2026-12-31-1524/fframes-compile.json",
+  "machines": {
+    "a100": {
+      "label": "Google Colab, NVIDIA A100, 12 logical CPUs",
+      "demos": {
+        "anamorphic-video": {
+          "frames": 30,
+          "supermotion_s": 0.866,
+          "fframes_compile_s": 98.242,
+          "fframes_render_s": 1.017
+        },
+        "arm": {
+          "frames": 2216,
+          "supermotion_s": 46.465,
+          "fframes_compile_s": 132.179,
+          "fframes_render_s": 20.241
+        },
+        "audio-announce": {
+          "frames": 1418,
+          "supermotion_s": 12.937,
+          "fframes_compile_s": 98.568,
+          "fframes_render_s": 13.337
+        },
+        "beta": {
+          "frames": 1920,
+          "supermotion_s": 17.303,
+          "fframes_compile_s": 294.527,
+          "fframes_render_s": 21.049
+        },
+        "captions": {
+          "frames": 240,
+          "supermotion_s": 1.671,
+          "fframes_compile_s": 97.685,
+          "fframes_render_s": 1.822
+        },
+        "conference-splash-screen": {
+          "frames": 185,
+          "supermotion_s": 5.191,
+          "fframes_compile_s": 101.854,
+          "fframes_render_s": 2.723
+        },
+        "fframes-intro": {
+          "frames": 7650,
+          "supermotion_s": 77.732,
+          "fframes_compile_s": 99.827,
+          "fframes_render_s": 76.096
+        },
+        "hello-world": {
+          "frames": 900,
+          "supermotion_s": 4.835,
+          "fframes_compile_s": 291.276,
+          "fframes_render_s": 5.042
+        },
+        "lottie": {
+          "frames": 1080,
+          "supermotion_s": 11.457,
+          "fframes_compile_s": 294.527,
+          "fframes_render_s": 8.679
+        },
+        "low-poly-art": {
+          "frames": 600,
+          "supermotion_s": 3.342,
+          "fframes_compile_s": 172.725,
+          "fframes_render_s": 4.528
+        },
+        "made-of-motion": {
+          "frames": 489,
+          "supermotion_s": 9.616,
+          "fframes_compile_s": 102.956,
+          "fframes_render_s": 17.029
+        },
+        "marketing": {
+          "frames": 1310,
+          "supermotion_s": 9.18,
+          "fframes_compile_s": 98.036,
+          "fframes_render_s": 8.718
+        },
+        "neon-triangle": {
+          "frames": 360,
+          "supermotion_s": 3.126,
+          "fframes_compile_s": 102.174,
+          "fframes_render_s": 2.635
+        },
+        "pixel-memory": {
+          "frames": 5880,
+          "supermotion_s": 40.903,
+          "fframes_compile_s": 106.885,
+          "fframes_render_s": 244.192
+        },
+        "podcast": {
+          "frames": 3600,
+          "supermotion_s": 13.128,
+          "fframes_compile_s": 98.357,
+          "fframes_render_s": 14.152
+        },
+        "ripple": {
+          "frames": 576,
+          "supermotion_s": 19.778,
+          "fframes_compile_s": 98.699,
+          "fframes_render_s": 31.413
+        },
+        "shader-mode": {
+          "frames": 932,
+          "supermotion_s": 14.451,
+          "fframes_compile_s": 101.258,
+          "fframes_render_s": 8.317
+        },
+        "shaders": {
+          "frames": 240,
+          "supermotion_s": 2.888,
+          "fframes_compile_s": 98.606,
+          "fframes_render_s": 3.128
+        },
+        "signal-lab": {
+          "frames": 720,
+          "supermotion_s": 3.633,
+          "fframes_compile_s": 98.412,
+          "fframes_render_s": 4.046
+        },
+        "svg-in-3d": {
+          "frames": 240,
+          "supermotion_s": 8.949,
+          "fframes_compile_s": 128.21,
+          "fframes_render_s": 2.382
+        },
+        "teej-podcast": {
+          "frames": 7200,
+          "supermotion_s": 66.64,
+          "fframes_compile_s": 98.593,
+          "fframes_render_s": 67.632
+        },
+        "tiktok": {
+          "frames": 3070,
+          "supermotion_s": 13.987,
+          "fframes_compile_s": 293.713,
+          "fframes_render_s": 13.781
+        }
+      }
+    }
+  }
+}

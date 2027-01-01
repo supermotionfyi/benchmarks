@@ -4,7 +4,7 @@ Three demos are ported to all four tools and measured with the full method. Anot
 
 The scenes in `scenes/` are small and exact. These are real pieces, for 3D, shaders and sound. All were first made for [FFrames](https://github.com/dmtrKovalenko/fframes) by Dmitriy Kovalenko and the FFrames authors, and are used under its [MIT licence](LICENSE-FFRAMES).
 
-[All 22 demos](#all-22-demos) · [The three measured demos](#the-three-measured-demos) · [Rules](#rules) · [What is not equal](#what-is-not-equal) · [Media](#media)
+[All 22 demos](#all-22-demos) · [Times](#times) · [The three measured demos](#the-three-measured-demos) · [Rules](#rules) · [What is not equal](#what-is-not-equal) · [Media](#media)
 
 ## All 22 demos
 
@@ -49,6 +49,47 @@ The other 12 show photos, video or artwork that we do not store here, so they ha
 | [Shader mode](shader-mode/supermotion) | A tour of shader effects, with a catalogue and titles.<br><sub>1920x1080, 30 fps, 932 frames</sub> |
 | [Teej podcast](teej-podcast/supermotion) | Two camera recordings side by side with a moving chapter list.<br><sub>1920x1080, 24 fps, 7200 frames</sub> |
 | [TikTok](tiktok/supermotion) | A vertical voice clip with audio bars, captions and a goose.<br><sub>1080x1920, 60 fps, 3070 frames</sub> |
+
+## Times
+
+Super Motion against FFrames on all 22 demos: FFrames' first compile plus one render. Measured on 1 January 2027 on Google Colab with an NVIDIA A100 and 12 logical CPUs. This is a lighter test than the one for [the three measured demos](#the-three-measured-demos).
+
+Seconds. Lower is better; the fastest is bold.
+
+| Demo | Frames | Super Motion | FFrames compile | FFrames render | FFrames total |
+|---|---:|---:|---:|---:|---:|
+| [anamorphic-video](anamorphic-video/supermotion) | 30 | **0.87** | 98.24 | 1.02 | 99.26 |
+| [arm](arm/supermotion) | 2216 | **46.47** | 132.18 | 20.24 | 152.42 |
+| [audio-announce](audio-announce/supermotion) | 1418 | **12.94** | 98.57 | 13.34 | 111.91 |
+| [beta](beta/supermotion) | 1920 | **17.30** | 294.53 | 21.05 | 315.58 |
+| [captions](captions/supermotion) | 240 | **1.67** | 97.69 | 1.82 | 99.51 |
+| [conference-splash-screen](conference-splash-screen/supermotion) | 185 | **5.19** | 101.85 | 2.72 | 104.58 |
+| [fframes-intro](fframes-intro/supermotion) | 7650 | **77.73** | 99.83 | 76.10 | 175.92 |
+| [hello-world](hello-world/supermotion) | 900 | **4.83** | 291.28 | 5.04 | 296.32 |
+| [lottie](lottie/supermotion) | 1080 | **11.46** | 294.53 | 8.68 | 303.21 |
+| [low-poly-art](low-poly-art/supermotion) | 600 | **3.34** | 172.72 | 4.53 | 177.25 |
+| [made-of-motion](made-of-motion/supermotion) | 489 | **9.62** | 102.96 | 17.03 | 119.98 |
+| [marketing](marketing/supermotion) | 1310 | **9.18** | 98.04 | 8.72 | 106.75 |
+| [neon-triangle](neon-triangle/supermotion) | 360 | **3.13** | 102.17 | 2.63 | 104.81 |
+| [pixel-memory](pixel-memory/supermotion) | 5880 | **40.90** | 106.89 | 244.19 | 351.08 |
+| [podcast](podcast/supermotion) | 3600 | **13.13** | 98.36 | 14.15 | 112.51 |
+| [ripple](ripple/supermotion) | 576 | **19.78** | 98.70 | 31.41 | 130.11 |
+| [shader-mode](shader-mode/supermotion) | 932 | **14.45** | 101.26 | 8.32 | 109.57 |
+| [shaders](shaders/supermotion) | 240 | **2.89** | 98.61 | 3.13 | 101.73 |
+| [signal-lab](signal-lab/supermotion) | 720 | **3.63** | 98.41 | 4.05 | 102.46 |
+| [svg-in-3d](svg-in-3d/supermotion) | 240 | **8.95** | 128.21 | 2.38 | 130.59 |
+| [teej-podcast](teej-podcast/supermotion) | 7200 | **66.64** | 98.59 | 67.63 | 166.23 |
+| [tiktok](tiktok/supermotion) | 3070 | **13.99** | 293.71 | 13.78 | 307.49 |
+| **Total** | 40856 | **388.08** | 3107.31 | 571.96 | 3679.27 |
+
+- Super Motion is first in all 22. The render column shows FFrames' render by itself; a later render of an unchanged video needs no compile.
+- One run per demo and tool. Each FFrames demo was compiled into an empty folder, all libraries included, with no compiler cache. The compiles of `arm`, `svg-in-3d` and `neon-triangle` are the ones from the main test.
+- `beta`, `hello-world`, `lottie` and `tiktok` take longer to compile because they also ask for the VP9 encoder. FFrames has no ready-made FFmpeg with it, so it builds FFmpeg from source. `low-poly-art` compiles the whole drawing into its program.
+- Super Motion has no compile step. Bundling the scene is inside its time.
+- Both encode with x264, CRF 18, preset `veryfast`, yuv420p, and paint on the GPU.
+- Super Motion is 0.2.4 with changes that are not released yet, so these times cannot be repeated with a published build. They will be measured again with the next release. FFrames is 1.5.1-rc.54.
+
+Raw data: [results/fframes-demos/2027-01-01.json](../results/fframes-demos/2027-01-01.json).
 
 ## The three measured demos
 
