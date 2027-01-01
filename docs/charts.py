@@ -5,6 +5,7 @@ python3 docs/charts.py          write docs/charts/*.svg
 python3 docs/charts.py --check  fail if a committed chart differs from the results
 """
 import json
+import re
 import sys
 from pathlib import Path
 from statistics import median
@@ -67,7 +68,8 @@ def charts():
 
     for scene in SCENES:
         rows = [(tool, name, scenes[f"{tool}__{scene}__tuned"]["wall"]["median"]) for tool, name in TOOLS]
-        by_scene.append((scene, [row(tool, name, [("bar", s)], f"{s:.2f} s") for tool, name, s in rows]))
+        best = min(s for _, _, s in rows)
+        by_scene.append((scene, [row(tool, name, [("bar", s)], f"{s:.2f} s" + (", fastest" if s == best else "")) for tool, name, s in rows]))
 
     demos, demos_next = jobs(DEMOS_RUN), jobs(DEMOS_NEXT_RUN)
     for demo in DEMOS:
@@ -79,6 +81,14 @@ def charts():
         folder = "setup-cost-supermotion" if tool == "supermotion" else "setup-cost"
         seconds = median(load(f"{folder}/pass{i}/setup.json")["results"][tool]["install_wall_s"] for i in (1, 2, 3))
         setup.append(row(tool, name, [("bar", seconds)], f"{seconds:.1f} s", "first compile included" if tool == "fframes" else "no compile step"))
+
+    logs = [(ROOT / f"results/setup-cost/pass{i}/setup/fframes__install.log").read_text() for i in (1, 2, 3)]
+    first_compile = median(float(re.search(r"cargo build --release --locked took ([\d.]+) s", log)[1]) for log in logs)
+    start = []
+    for (tool, name), install in zip(TOOLS, setup):
+        seconds = install["parts"][0][1] + sum(job["wall"]["median"] for job in tuned(tool).values())
+        compile_s = first_compile if tool == "fframes" else 0
+        start.append(row(tool, name, ([("dark", compile_s)] if compile_s else []) + [("bar", seconds - compile_s)], f"{seconds:.1f} s", f"dark part: compile, {compile_s:.1f} s" if compile_s else "no compile step"))
 
     compiled = load(f"{DEMOS_RUN}/fframes-compile.json")["demos"]
     first = []
@@ -96,14 +106,15 @@ def charts():
         ports.append((machine["label"], [row("supermotion", "Super Motion", [("bar", own)], f"{own:.1f} s"), row("fframes", "FFrames", [("dark", compile_s), ("bar", render)], f"{compile_s + render:.1f} s")]))
 
     return {
-        "setup": ("Ready for the first render", "Installing into an empty folder, downloads included. Less is better.", [("", setup)]),
-        "first": ("First render of three larger demos", "Dark part: FFrames compiling the demo. The others have no compile step. Super Motion: unreleased work. Less is better.", first),
-        "ports": ("All 22 demos added up", "Dark part: FFrames compiling after an edit. One run each. Super Motion: unreleased work. Less is better.", ports),
-        "time": ("Time", "Five scenes added up, tuned settings. Less is better.", [("", time)]),
+        "setup": ("Ready for the first render", "Installing into an empty folder, downloads included. Shorter is faster.", [("", setup)]),
+        "first": ("First render of three larger demos", "Dark part: FFrames compiling the demo. The others have no compile step. Super Motion: unreleased work. Shorter is faster.", first),
+        "ports": ("All 22 demos added up", "Dark part: FFrames compiling after an edit. One run each. Super Motion: unreleased work. Shorter is faster.", ports),
+        "start": ("From nothing to five finished videos", "Install, compile and render, measured separately and added up. Shorter is faster.", [("", start)]),
+        "time": ("Time", "Five scenes added up, tuned. FFrames' first compile of 87 s is not in its bar. Shorter is faster.", [("", time)]),
         "memory": ("Peak memory", "The heaviest scene of each tool, tuned settings. Less is better.", [("", memory)]),
         "disk": ("Disk space", "The installed tool. Hatched: the FFmpeg it brings. Less is better.", [("", disk)]),
-        "scenes": ("Time for each scene", "Tuned settings. Less is better.", by_scene),
-        "demos": ("Every later render of the same demos", "Nothing to compile any more. Tuned, x264 medium. Super Motion: unreleased work. Less is better.", by_demo),
+        "scenes": ("Render time for each scene", "Tuned. FFrames' first compile is not in these bars. Shorter is faster.", by_scene),
+        "demos": ("Every later render of the same demos", "Nothing to compile any more. Tuned, x264 medium. Super Motion: unreleased work. Shorter is faster.", by_demo),
     }
 
 
@@ -140,7 +151,7 @@ def draw(key, chart, theme, narrow):
 
     y = pad + 20
     text(pad, y, 21, c["text"], title, 650)
-    words, lines = about.replace("Less is better", "Less\u00a0is\u00a0better").split(" "), [""]
+    words, lines = about.replace("Less is better", "Less\u00a0is\u00a0better").replace("Shorter is faster", "Shorter\u00a0is\u00a0faster").split(" "), [""]
     for word in words:
         if len(lines[-1]) + len(word) > (54 if narrow else 110):
             lines.append("")

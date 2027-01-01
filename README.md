@@ -87,7 +87,7 @@ Five short scenes on Google Colab: NVIDIA A100, 12 logical CPUs, 31 December 202
 </picture>
 </p>
 
-- Super Motion is fastest in four scenes and FFrames is fastest in `long`, on both tracks. Overall the two are close: with FFrames' compile check taken out (about 0.3 s each time, while `cargo` confirms nothing changed), their tuned totals are the same to within 0.1 s.
+- Super Motion is fastest in four scenes and FFrames is fastest in `long`, on both tracks. FFrames' first compile, 87 s for the five scenes, is not in these times; [with it](#scenes), Super Motion is 2.9 times faster overall. For renders after that the two are close: with FFrames' compile check taken out (about 0.3 s each time, while `cargo` confirms nothing changed), their tuned totals are the same to within 0.1 s.
 - In the [three larger demos](#demos), Super Motion is first with the compile counted. Once FFrames has finished its 102 to 132 s of compiling, its render alone is the fastest and Super Motion is second.
 - Tuned, Super Motion's total is 2.1 times faster than HyperFrames and 2.4 times faster than Remotion. On default settings it is 2.1 and 4.9 times.
 - In `title`, HyperFrames uses a little less memory than Super Motion: 1.2 GiB against 1.3 GiB.
@@ -161,7 +161,18 @@ Think a tool is set up badly? Open a pull request against its folder in [`tools/
 
 ### Scenes
 
-Seconds from starting the command to a finished file, median of 5 runs. Lower is better; the fastest is bold.
+All five scenes, counting everything from an empty folder: install, FFrames' compile, and every render.
+
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/start-dark-phone.svg">
+  <source media="(max-width: 600px)" srcset="docs/charts/start-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/start-dark.svg">
+  <img src="docs/charts/start-light.svg" alt="From an empty folder to five finished videos: Super Motion 55.0 s, HyperFrames 107.6 s, Remotion 122.6 s, FFrames 146.9 s with 87.2 s of compile" width="100%">
+</picture>
+</p>
+
+Each scene on its own, once everything is installed and compiled. Super Motion is fastest in four of the five. Seconds from starting the command to a finished file, median of 5 runs. Lower is better; the fastest is bold.
 
 <p>
 <picture>
@@ -183,6 +194,8 @@ Seconds from starting the command to a finished file, median of 5 runs. Lower is
 | footage | 300 | **13.77** | 14.13 | 21.71 | 31.52 |
 | long | 1800 | 19.10 | **17.69** | 46.47 | 46.41 |
 | **Total** | 2550 | 45.56 | 47.20 | 95.35 | 110.49 |
+| First compile, once for all five | | none | 87.17 | none | none |
+| **Total with the first compile** | | **45.56** | 134.37 | 95.35 | 110.49 |
 | FFrames total without its compile check | | | 45.53 | | |
 
 </details>
@@ -198,6 +211,8 @@ Seconds from starting the command to a finished file, median of 5 runs. Lower is
 | footage | 300 | **14.57** | 15.63 | 22.43 | 58.66 |
 | long | 1800 | 19.60 | **17.23** | 47.01 | 73.18 |
 | **Total** | 2550 | 47.37 | 49.70 | 98.44 | 232.09 |
+| First compile, once for all five | | none | 87.17 | none | none |
+| **Total with the first compile** | | **47.37** | 136.87 | 98.44 | 232.09 |
 | FFrames total without its compile check | | | 48.05 | | |
 
 </details>
