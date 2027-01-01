@@ -2,8 +2,10 @@
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/brand/banner-dark-phone.webp">
   <source media="(max-width: 600px)" srcset="docs/brand/banner-light-phone.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/banner-dark.webp">
-  <img src="docs/brand/banner-light.webp" alt="Super Motion Benchmarks: a violet runner crosses from one drawing style into another" width="100%">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/brand/banner-dark.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/brand/banner-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/banner-dark-motion.webp">
+  <img src="docs/brand/banner-light-motion.webp" alt="Super Motion Benchmarks: a violet runner crosses from one drawing style into another" width="100%">
 </picture>
 </p>
 
@@ -291,5 +293,7 @@ Raw data: [all four tools, with Super Motion 0.2.3](results/demos/c84544c9ddb2-2
 The rendered videos are not in the repository because of their size. Their SHA-256 sums are in the run files.
 
 ## Credits
+
+The banner, the charts and the demo pictures on this page are rendered by Super Motion. Source: [the banner](docs/brand/supermotion), [the charts](docs/charts/supermotion) and [the demos](demos/README.md).
 
 FFrames and its examples are by Dmitriy Kovalenko and the FFrames authors, under the [MIT licence](demos/LICENSE-FFRAMES). [demos/ASSETS.md](demos/ASSETS.md) lists the fonts, sounds and pictures of the demos with their licences. The scenes use Inter, under the [SIL Open Font License](assets/fonts/Inter-OFL.txt).
