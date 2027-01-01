@@ -19,7 +19,6 @@ DEMOS_NEXT_RUN = "demos/c84544c9ddb2-2026-12-31-1934"
 TOOLS = [("supermotion", "Super Motion"), ("fframes", "FFrames"), ("hyperframes", "HyperFrames"), ("remotion", "Remotion")]
 SCENES = ["title", "cards", "effects", "footage", "long"]
 DEMOS = ["arm", "svg-in-3d", "neon-triangle"]
-PORTS = "fframes-demos/2027-01-01.json"
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 THEMES = {
     "light": dict(surface="#faf8ff", text="#1b1626", soft="#554e68", line="#d9d2ec", own="#5b2bd0", own_end="#8b5cf6", grey="#9c99a4", dark="#55515e", edge="#55515e"),
@@ -49,14 +48,22 @@ def charts():
     def tuned(tool):
         return {scene: scenes[f"{tool}__{scene}__tuned"] for scene in SCENES}
 
-    time, memory, disk, by_scene, by_demo = [], [], [], [], []
+    logs = [(ROOT / f"results/setup-cost/pass{i}/setup/fframes__install.log").read_text() for i in (1, 2, 3)]
+    first_compile = median(float(re.search(r"cargo build --release --locked took ([\d.]+) s", log)[1]) for log in logs)
+
+    def bars(tool, render):
+        compile_s = first_compile if tool == "fframes" else 0
+        return ([("dark", compile_s)] if compile_s else []) + [("bar", render)], compile_s + render
+
+    def render_s(job):
+        return job["wall"]["median"] - ((job["compile"] or {}).get("median") or 0)
+
+    time, memory, disk, by_scene = [], [], [], []
     split = load("setup-cost-supermotion/disk-split.json")["tools"]
     for tool, name in TOOLS:
         runs = tuned(tool)
-        total = sum(job["wall"]["median"] for job in runs.values())
-        compile_s = sum((job["compile"] or {}).get("median") or 0 for job in runs.values())
-        parts = [("dark", compile_s), ("bar", total - compile_s)] if compile_s else [("bar", total)]
-        time.append(row(tool, name, parts, f"{total:.2f} s", f"dark part: compile check, {compile_s:.2f} s" if compile_s else ""))
+        parts, total = bars(tool, sum(render_s(job) for job in runs.values()))
+        time.append(row(tool, name, parts, f"{total:.2f} s", f"dark part: compile, {first_compile:.2f} s" if tool == "fframes" else "no compile step"))
 
         scene, most = max(((s, job["pss_mib"] / 1024) for s, job in runs.items()), key=lambda pair: pair[1])
         memory.append(row(tool, name, [("bar", most)], f"{most:.1f} GiB", f"in the {scene} scene"))
@@ -67,29 +74,13 @@ def charts():
         disk.append(row(tool, name, [("bar", own)] + ([("hatch", ffmpeg)] if ffmpeg else []), f"{own:.2f} + {ffmpeg:.2f} GB" if ffmpeg else f"{own:.2f} GB", "tool + its FFmpeg" if ffmpeg else "uses the system's FFmpeg"))
 
     for scene in SCENES:
-        rows = [(tool, name, scenes[f"{tool}__{scene}__tuned"]["wall"]["median"]) for tool, name in TOOLS]
-        best = min(s for _, _, s in rows)
-        by_scene.append((scene, [row(tool, name, [("bar", s)], f"{s:.2f} s" + (", fastest" if s == best else "")) for tool, name, s in rows]))
+        rows = []
+        for tool, name in TOOLS:
+            parts, total = bars(tool, render_s(scenes[f"{tool}__{scene}__tuned"]))
+            rows.append(row(tool, name, parts, f"{total:.2f} s"))
+        by_scene.append((scene, rows))
 
     demos, demos_next = jobs(DEMOS_RUN), jobs(DEMOS_NEXT_RUN)
-    for demo in DEMOS:
-        rows = [(tool, name, (demos_next if tool == "supermotion" else demos)[f"{tool}__{demo}__tuned"]["wall"]["median"]) for tool, name in TOOLS]
-        by_demo.append((demo, [row(tool, name, [("bar", s)], f"{s:.2f} s") for tool, name, s in rows]))
-
-    setup = []
-    for tool, name in TOOLS:
-        folder = "setup-cost-supermotion" if tool == "supermotion" else "setup-cost"
-        seconds = median(load(f"{folder}/pass{i}/setup.json")["results"][tool]["install_wall_s"] for i in (1, 2, 3))
-        setup.append(row(tool, name, [("bar", seconds)], f"{seconds:.1f} s", "first compile included" if tool == "fframes" else "no compile step"))
-
-    logs = [(ROOT / f"results/setup-cost/pass{i}/setup/fframes__install.log").read_text() for i in (1, 2, 3)]
-    first_compile = median(float(re.search(r"cargo build --release --locked took ([\d.]+) s", log)[1]) for log in logs)
-    start = []
-    for (tool, name), install in zip(TOOLS, setup):
-        seconds = install["parts"][0][1] + sum(job["wall"]["median"] for job in tuned(tool).values())
-        compile_s = first_compile if tool == "fframes" else 0
-        start.append(row(tool, name, ([("dark", compile_s)] if compile_s else []) + [("bar", seconds - compile_s)], f"{seconds:.1f} s", f"dark part: compile, {compile_s:.1f} s" if compile_s else "no compile step"))
-
     compiled = load(f"{DEMOS_RUN}/fframes-compile.json")["demos"]
     first = []
     for demo in DEMOS:
@@ -100,21 +91,12 @@ def charts():
             rows.append(row(tool, name, ([("dark", compile_s)] if compile_s else []) + [("bar", render)], f"{compile_s + render:.2f} s"))
         first.append((demo, rows))
 
-    ports = []
-    for machine in load(PORTS)["machines"].values():
-        own, compile_s, render = (sum(demo[key] for demo in machine["demos"].values()) for key in ("supermotion_s", "fframes_compile_s", "fframes_render_s"))
-        ports.append((machine["label"], [row("supermotion", "Super Motion", [("bar", own)], f"{own:.1f} s"), row("fframes", "FFrames", [("dark", compile_s), ("bar", render)], f"{compile_s + render:.1f} s")]))
-
     return {
-        "setup": ("Ready for the first render", "Installing into an empty folder, downloads included. Shorter is faster.", [("", setup)]),
-        "first": ("First render of three larger demos", "Dark part: FFrames compiling the demo. The others have no compile step. Super Motion: unreleased work. Shorter is faster.", first),
-        "ports": ("All 22 demos added up", "Dark part: FFrames compiling after an edit. One run each. Super Motion: unreleased work. Shorter is faster.", ports),
-        "start": ("From nothing to five finished videos", "Install, compile and render, measured separately and added up. Shorter is faster.", [("", start)]),
-        "time": ("Time", "Five scenes added up, tuned. FFrames' first compile of 87 s is not in its bar. Shorter is faster.", [("", time)]),
+        "first": ("First render of three larger demos", "Dark part: FFrames' first compile. Super Motion: unreleased work. Shorter is faster.", first),
+        "time": ("Time", "Five scenes added up, tuned settings. Dark part: FFrames' first compile. Shorter is faster.", [("", time)]),
         "memory": ("Peak memory", "The heaviest scene of each tool, tuned settings. Less is better.", [("", memory)]),
         "disk": ("Disk space", "The installed tool. Hatched: the FFmpeg it brings. Less is better.", [("", disk)]),
-        "scenes": ("Render time for each scene", "Tuned. FFrames' first compile is not in these bars. Shorter is faster.", by_scene),
-        "demos": ("Every later render of the same demos", "Nothing to compile any more. Tuned, x264 medium. Super Motion: unreleased work. Shorter is faster.", by_demo),
+        "scenes": ("Time for each scene", "Tuned settings. Dark part: FFrames' first compile. Shorter is faster.", by_scene),
     }
 
 

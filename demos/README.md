@@ -4,7 +4,7 @@ Three demos are ported to all four tools and measured with the full method. Anot
 
 The scenes in `scenes/` are small and exact. These are real pieces, for 3D, shaders and sound. All were first made for [FFrames](https://github.com/dmtrKovalenko/fframes) by Dmitriy Kovalenko and the FFrames authors, and are used under its [MIT licence](LICENSE-FFRAMES).
 
-[All 22 demos](#all-22-demos) · [Times](#times) · [The three measured demos](#the-three-measured-demos) · [Rules](#rules) · [What is not equal](#what-is-not-equal) · [Media](#media)
+[All 22 demos](#all-22-demos) · [The three measured demos](#the-three-measured-demos) · [Rules](#rules) · [What is not equal](#what-is-not-equal) · [Media](#media)
 
 ## All 22 demos
 
@@ -49,89 +49,6 @@ The other 12 show photos, video or artwork that we do not store here, so they ha
 | [Shader mode](shader-mode/supermotion) | A tour of shader effects, with a catalogue and titles.<br><sub>1920x1080, 30 fps, 932 frames</sub> |
 | [Teej podcast](teej-podcast/supermotion) | Two camera recordings side by side with a moving chapter list.<br><sub>1920x1080, 24 fps, 7200 frames</sub> |
 | [TikTok](tiktok/supermotion) | A vertical voice clip with audio bars, captions and a goose.<br><sub>1080x1920, 60 fps, 3070 frames</sub> |
-
-## Times
-
-Super Motion against FFrames, measured on 1 January 2027 on two machines. This is a lighter test than the one for [the three measured demos](#the-three-measured-demos).
-
-<p>
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../docs/charts/ports-dark-phone.svg">
-  <source media="(max-width: 600px)" srcset="../docs/charts/ports-light-phone.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="../docs/charts/ports-dark.svg">
-  <img src="../docs/charts/ports-light.svg" alt="All 22 demos added up. NVIDIA A100: Super Motion 388.1 s, FFrames 826.2 s with 254.2 s of compile. M3 Max: 101.9 s against 210.2 s with 96.6 s of compile" width="100%">
-</picture>
-</p>
-
-- One run per demo and tool, so small gaps mean little.
-- FFrames compile is a recompile after an edit: the demo's own build output is deleted first, its libraries are already built, and no compiler cache is used. The very first compile, libraries included, takes longer: 102 to 132 s for the three demos we timed.
-- Super Motion has no compile step. Bundling the scene is inside its time.
-- Both encode with x264, CRF 18, preset `veryfast`, yuv420p, and paint on the GPU.
-- Super Motion is 0.2.4 with changes that are not released yet, so these times cannot be repeated with a published build. They will be measured again with the next release. FFrames is 1.5.1-rc.54.
-
-Seconds. Lower is better; the faster total is bold.
-
-**NVIDIA A100** (Google Colab, 12 logical CPUs)
-
-| Demo | Frames | Super Motion | FFrames compile | FFrames render | FFrames total |
-|---|---:|---:|---:|---:|---:|
-| [anamorphic-video](anamorphic-video/supermotion) | 30 | **0.87** | 6.22 | 1.02 | 7.24 |
-| [arm](arm/supermotion) | 2216 | 46.47 | 8.94 | 20.24 | **29.18** |
-| [audio-announce](audio-announce/supermotion) | 1418 | **12.94** | 7.06 | 13.34 | 20.40 |
-| [beta](beta/supermotion) | 1920 | **17.30** | 6.87 | 21.05 | 27.92 |
-| [captions](captions/supermotion) | 240 | **1.67** | 6.49 | 1.82 | 8.31 |
-| [conference-splash-screen](conference-splash-screen/supermotion) | 185 | **5.19** | 8.47 | 2.72 | 11.19 |
-| [fframes-intro](fframes-intro/supermotion) | 7650 | **77.73** | 9.48 | 76.10 | 85.58 |
-| [hello-world](hello-world/supermotion) | 900 | **4.83** | 6.31 | 5.04 | 11.35 |
-| [lottie](lottie/supermotion) | 1080 | **11.46** | 6.78 | 8.68 | 15.46 |
-| [low-poly-art](low-poly-art/supermotion) | 600 | **3.34** | 91.34 | 4.53 | 95.87 |
-| [made-of-motion](made-of-motion/supermotion) | 489 | **9.62** | 13.85 | 17.03 | 30.88 |
-| [marketing](marketing/supermotion) | 1310 | **9.18** | 7.14 | 8.72 | 15.86 |
-| [neon-triangle](neon-triangle/supermotion) | 360 | **3.13** | 6.18 | 2.63 | 8.82 |
-| [pixel-memory](pixel-memory/supermotion) | 5880 | **40.90** | 13.33 | 244.19 | 257.53 |
-| [podcast](podcast/supermotion) | 3600 | **13.13** | 6.58 | 14.15 | 20.74 |
-| [ripple](ripple/supermotion) | 576 | **19.78** | 7.06 | 31.41 | 38.47 |
-| [shader-mode](shader-mode/supermotion) | 932 | **14.45** | 9.58 | 8.32 | 17.89 |
-| [shaders](shaders/supermotion) | 240 | **2.89** | 6.30 | 3.13 | 9.43 |
-| [signal-lab](signal-lab/supermotion) | 720 | **3.63** | 6.85 | 4.05 | 10.90 |
-| [svg-in-3d](svg-in-3d/supermotion) | 240 | 8.95 | 6.49 | 2.38 | **8.87** |
-| [teej-podcast](teej-podcast/supermotion) | 7200 | **66.64** | 6.67 | 67.63 | 74.30 |
-| [tiktok](tiktok/supermotion) | 3070 | **13.99** | 6.23 | 13.78 | 20.01 |
-
-**Apple M3 Max** (macOS, a laptop in daily use, measured while it was quiet)
-
-| Demo | Frames | Super Motion | FFrames compile | FFrames render | FFrames total |
-|---|---:|---:|---:|---:|---:|
-| [anamorphic-video](anamorphic-video/supermotion) | 30 | **0.56** | 3.24 | 0.20 | 3.44 |
-| [arm](arm/supermotion) | 2216 | 13.50 | 4.34 | 6.91 | **11.25** |
-| [audio-announce](audio-announce/supermotion) | 1418 | **3.20** | 2.89 | 2.90 | 5.78 |
-| [beta](beta/supermotion) | 1920 | **5.14** | 2.66 | 4.06 | 6.72 |
-| [captions](captions/supermotion) | 240 | **0.54** | 2.38 | 0.31 | 2.69 |
-| [conference-splash-screen](conference-splash-screen/supermotion) | 185 | **1.75** | 3.42 | 0.73 | 4.15 |
-| [fframes-intro](fframes-intro/supermotion) | 7650 | 20.47 | 4.10 | 16.13 | **20.23** |
-| [hello-world](hello-world/supermotion) | 900 | **1.38** | 3.09 | 0.78 | 3.87 |
-| [lottie](lottie/supermotion) | 1080 | **3.00** | 2.74 | 2.31 | 5.05 |
-| [low-poly-art](low-poly-art/supermotion) | 600 | **1.03** | 31.31 | 0.91 | 32.23 |
-| [made-of-motion](made-of-motion/supermotion) | 489 | **2.94** | 4.94 | 3.90 | 8.84 |
-| [marketing](marketing/supermotion) | 1310 | **2.77** | 2.80 | 3.24 | 6.04 |
-| [neon-triangle](neon-triangle/supermotion) | 360 | **1.59** | 2.50 | 0.50 | 3.00 |
-| [pixel-memory](pixel-memory/supermotion) | 5880 | **10.50** | 5.20 | 33.11 | 38.30 |
-| [podcast](podcast/supermotion) | 3600 | **3.70** | 2.40 | 2.53 | 4.92 |
-| [ripple](ripple/supermotion) | 576 | **4.29** | 2.59 | 6.92 | 9.51 |
-| [shader-mode](shader-mode/supermotion) | 932 | **4.16** | 3.55 | 1.90 | 5.45 |
-| [shaders](shaders/supermotion) | 240 | **0.82** | 2.55 | 0.78 | 3.32 |
-| [signal-lab](signal-lab/supermotion) | 720 | **1.11** | 2.53 | 0.70 | 3.23 |
-| [svg-in-3d](svg-in-3d/supermotion) | 240 | **1.18** | 2.37 | 0.55 | 2.92 |
-| [teej-podcast](teej-podcast/supermotion) | 7200 | **14.64** | 2.42 | 21.50 | 23.93 |
-| [tiktok](tiktok/supermotion) | 3070 | **3.67** | 2.59 | 2.78 | 5.37 |
-
-- **Super Motion loses two demos on each machine:** `arm` and `svg-in-3d` on the A100, `arm` and `fframes-intro` on the M3 Max.
-- **Without the compile, FFrames is often faster.** Counting only the render, it wins 9 of 22 demos on the A100 and 17 of 22 on the M3 Max.
-- `pixel-memory` is the largest single part of FFrames' total on both machines: 258 s and 38 s.
-- `low-poly-art` is won mostly on compile time: FFrames compiles the whole drawing into its program.
-- On the M3 Max we also ran 0.2.4 without the unreleased changes. It lost `arm`, `audio-announce`, `beta` and `marketing`, and ran out of memory in `ripple`.
-
-Raw data: [results/fframes-demos/2027-01-01.json](../results/fframes-demos/2027-01-01.json).
 
 ## The three measured demos
 
