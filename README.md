@@ -88,7 +88,7 @@ Five short scenes on Google Colab: NVIDIA A100, 12 logical CPUs, 31 December 202
 </p>
 
 - Super Motion is fastest in four scenes and FFrames is fastest in `long`, on both tracks. Overall the two are close: with FFrames' compile check taken out (about 0.3 s each time, while `cargo` confirms nothing changed), their tuned totals are the same to within 0.1 s.
-- In the [three larger demos](#demos), FFrames renders fastest once its 102 to 132 s of compiling is done, and Super Motion is second.
+- In the [three larger demos](#demos), Super Motion is first with the compile counted. Once FFrames has finished its 102 to 132 s of compiling, its render alone is the fastest and Super Motion is second.
 - Tuned, Super Motion's total is 2.1 times faster than HyperFrames and 2.4 times faster than Remotion. On default settings it is 2.1 and 4.9 times.
 - In `title`, HyperFrames uses a little less memory than Super Motion: 1.2 GiB against 1.3 GiB.
 - HyperFrames 0.10.84 cannot set the x264 preset. It uses `faster`, which is less work than the `medium` the others use, so its times are flattered slightly.
@@ -236,6 +236,24 @@ An FFrames video is a Rust program, so it needs a Rust toolchain and a compile b
 
 Three larger pieces: a robot arm, vector artwork in 3D and a shader. All three are FFrames' own demos, rebuilt in the other tools ([rules and differences](demos/README.md)). Same machine and method, median of 3 runs.
 
+First render, compile included, in seconds. Lower is better; the fastest is bold.
+
+| Demo | Super Motion (next version) | FFrames compile | FFrames render | FFrames total | HyperFrames | Remotion |
+|---|---:|---:|---:|---:|---:|---:|
+| arm | **58.04** | 132.18 | 46.25 | 178.43 | 78.09 | 78.77 |
+| svg-in-3d | **5.48** | 128.21 | 4.55 | 132.76 | 13.26 | 15.67 |
+| neon-triangle | **6.72** | 102.17 | 5.63 | 107.81 | 13.87 | 12.57 |
+
+- **With the compile counted, Super Motion is first in all three.** FFrames has to compile each demo before its first render, and the other tools do not.
+- Once compiled, FFrames is fastest in every demo and table, and Super Motion is second.
+- In the arm, tuned, FFrames uses the most memory: 6.8 GiB at its peak. Super Motion uses 2.3 GiB, HyperFrames 3.3 GiB and Remotion 3.2 GiB.
+- The Super Motion column is unreleased work: 0.2.3 with [this patch](tools/supermotion/next.patch). It ran about four hours after the others, on the same machine. Released 0.2.3, tuned, took 132.46 s, 12.84 s and 6.64 s, and one of its three measured arm renders failed.
+- Two scene files changed between those runs. The 3D demos now use 4x antialiasing like the other tools, where they drew four times the pixels before, and the arm keeps its particle data in `computed`. That lets Super Motion run the scene's code on several threads. It also slightly shortens the blur on the sparks in 47 of the 2216 frames. Without `computed`, the arm took 52.17 s with `veryfast`.
+- Super Motion's tuned setting came from one sweep pass and turned out slightly slower than its default.
+
+<details>
+<summary>Render times only, without the compile, and the size of the arm video</summary>
+
 <p>
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/charts/demos-dark-phone.svg">
@@ -244,16 +262,6 @@ Three larger pieces: a robot arm, vector artwork in 3D and a shader. All three a
   <img src="docs/charts/demos-light.svg" alt="Tuned time for three larger demos. FFrames is fastest in all three and Super Motion, in an unreleased version, is second. The tables below have every value" width="100%">
 </picture>
 </p>
-
-- These are render times only. Before its first render FFrames compiles each demo, which the other tools do not need: 132.18 s for `arm`, 128.21 s for `svg-in-3d` and 102.17 s for `neon-triangle`. [With the compile counted](#before-the-first-render), Super Motion is first in all three.
-- Once compiled, FFrames is fastest in every demo and table, and Super Motion is second.
-- In the arm, tuned, FFrames uses the most memory: 6.8 GiB at its peak. Super Motion uses 2.3 GiB, HyperFrames 3.3 GiB and Remotion 3.2 GiB.
-- The Super Motion column is unreleased work: 0.2.3 with [this patch](tools/supermotion/next.patch). It ran about four hours after the others, on the same machine. Released 0.2.3, tuned, took 132.46 s, 12.84 s and 6.64 s, and one of its three measured arm renders failed.
-- Two scene files changed between those runs. The 3D demos now use 4x antialiasing like the other tools, where they drew four times the pixels before, and the arm keeps its particle data in `computed`. That lets Super Motion run the scene's code on several threads. It also slightly shortens the blur on the sparks in 47 of the 2216 frames. Without `computed`, the arm took 52.17 s with `veryfast`.
-- Super Motion's tuned setting came from one sweep pass and turned out slightly slower than its default.
-
-<details>
-<summary>All demo times, and the size of the arm video</summary>
 
 **Tuned**
 
