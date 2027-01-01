@@ -92,7 +92,8 @@ Rendered by Super Motion from the ports in [demos](demos/README.md). Click one f
 <td width="50%" valign="top"><a href="demos/shaders/supermotion"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/images/shaders.webp"><img src="demos/images/shaders-motion.webp" alt="a glossy coloured ring turning over moving clouds" width="100%"></picture></a><br><a href="demos/shaders/supermotion">Shaders</a></td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><a href="demos/ripple/supermotion"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/images/ripple-wide.webp"><img src="demos/images/ripple-motion.webp" alt="two koi in a green pond that turns into an ink drawing" width="100%"></picture></a><br><a href="demos/ripple/supermotion">Ripple</a></td>
+<td width="50%" valign="top"><a href="demos/move-play"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/images/move-play.webp"><img src="demos/images/move-play-motion.webp" alt="3D letters drop onto a shelf and spell MOVE, burst away, and land again as PLAY" width="100%"></picture></a><br><a href="demos/move-play">Move, play</a>, made for this page</td>
+<td width="50%" valign="top"><a href="demos/ripple/supermotion"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/images/ripple-wide.webp"><img src="demos/images/ripple-motion.webp" alt="two koi in a green pond that turns into an ink drawing" width="100%"></picture></a><br><a href="demos/ripple/supermotion">Ripple</a></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="demos/svg-in-3d/supermotion"><picture><source media="(prefers-reduced-motion: reduce)" srcset="demos/images/svg-in-3d.webp"><img src="demos/images/svg-in-3d-motion.webp" alt="a 3D monitor turning, with a drawn interface on its screen" width="100%"></picture></a><br><a href="demos/svg-in-3d/supermotion">SVG in 3D</a></td>
