@@ -76,7 +76,7 @@ Measured on Google Colab: NVIDIA A100, 12 logical CPUs, 31 December 2026. Times 
 </p>
 
 - Super Motion is first in all five scenes and in all three larger demos.
-- It is also first in all 22 of FFrames' own demos that we ported, one run each: 388 s in total against 3,679 s. [Every demo](demos/README.md#times).
+- It is also first in all 22 of FFrames' own demos that we ported, 349 s in total against 3,679 s. [Every demo](demos/README.md#times).
 - For the five scenes, Super Motion is 2.9 times faster than FFrames, 2.1 times faster than HyperFrames and 2.4 times faster than Remotion. On default settings it is 2.9, 2.1 and 4.9 times.
 - The tables under [Every number](#every-number) list FFrames' compile and render separately.
 - In `title`, HyperFrames uses a little less memory than Super Motion: 1.2 GiB against 1.3 GiB.
